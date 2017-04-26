@@ -6,6 +6,8 @@ defmodule AwesomeApiV2.Router do
   end
 
   scope "/api", AwesomeApiV2 do
+    resources "/users", UserController, except: [:new, :edit]
+
     pipe_through :api
   end
 end
