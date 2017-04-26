@@ -1,8 +1,6 @@
 defmodule AwesomeApiV2.Endpoint do
   use Phoenix.Endpoint, otp_app: :awesome_api_v2
 
-  socket "/socket", AwesomeApiV2.UserSocket
-
   # Serve at "/" the static files from "priv/static" directory.
   #
   # You should set gzip to true if you are running phoenix.digest
@@ -32,8 +30,8 @@ defmodule AwesomeApiV2.Endpoint do
   # this means its contents can be read but not tampered with.
   # Set :encryption_salt if you would also like to encrypt it.
   plug Plug.Session,
-    store: :cookie,
-    key: "_awesome_api_v2_key",
+    store:        :cookie,
+    key:          "_awesome_api_v2_key",
     signing_salt: "QXRYlBHq"
 
   plug AwesomeApiV2.Router
