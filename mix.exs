@@ -38,7 +38,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:gettext, "~> 0.11"},
       {:cowboy, "~> 1.0"},
       {:nebula, "0.1.1"},
-      {:comeonin, "~> 3.0"}
+      {:comeonin, "~> 3.0"},
+      {:crutches, "~> 1.0.0"}
     ]
   end
 
