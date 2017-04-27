@@ -19,6 +19,7 @@ defmodule AwesomeApiV2.ProfileControllerTest do
   test "creates and renders resource when data is valid", %{conn: conn} do
     conn = post conn, profile_path(conn, :create), user: @valid_attrs
     assert json_response(conn, 201)["id"]
+    refute json_response(conn, 201)["password"]
     assert Repo.get_by(AwesomeApiV2.User, %{ email: "some@example.com" })
   end
 
