@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.ErrorView do
   use AwesomeApiV2.Web, :view
 
   def render("404.json", _assigns) do
-    %{errors: %{detail: "Page not found"}}
+    %{ errors: %{ detail: "Page not found" } }
   end
 
   def render("500.json", _assigns) do
