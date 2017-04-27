@@ -6,9 +6,9 @@ defmodule AwesomeApiV2.Router do
   end
 
   scope "/api", AwesomeApiV2 do
-    resources "/users", UserController, except: [:new, :edit]
+    resources "/users", UserController, only: [:index, :show]
 
-    resources "/profile", ProfileController, singleton: true
+    resources "/profile", ProfileController, singleton: true, only: [:create, :update, :show]
 
     pipe_through :api
   end
