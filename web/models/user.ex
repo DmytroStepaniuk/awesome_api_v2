@@ -8,6 +8,7 @@ defmodule AwesomeApiV2.User do
     field :last_name,           :string
     field :birthday,            Ecto.DateTime
     field :password_digest,     :string
+    field :password,            :string, virtual: true
 
     timestamps()
   end
