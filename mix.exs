@@ -40,7 +40,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:nebula,         "0.1.1"},
       {:comeonin,       "~> 3.0"},
       {:crutches,       "~> 1.0.0"},
-      {:cors_plug,      "~> 1.1"}
+      {:cors_plug,      "~> 1.2"}
     ]
   end
 
