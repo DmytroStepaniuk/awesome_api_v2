@@ -10,6 +10,8 @@ defmodule AwesomeApiV2.Router do
 
     resources "/profile", ProfileController, singleton: true, only: [:create, :update, :show]
 
+    resources "/session", SessionController, singleton: true, only: [:create]
+
     pipe_through :api
   end
 end

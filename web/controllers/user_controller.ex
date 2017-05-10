@@ -3,6 +3,8 @@ defmodule AwesomeApiV2.UserController do
 
   alias AwesomeApiV2.User
 
+  plug AwesomeApiV2.AuthenticateUser
+
   def index(conn, _params) do
     users = Repo.all(User)
     render(conn, "index.json", users: users)
