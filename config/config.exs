@@ -13,7 +13,7 @@ config :awesome_api_v2,
 config :awesome_api_v2, AwesomeApiV2.Endpoint,
   url: [host: "localhost"],
   secret_key_base: "NNae+KHj8/Wf+luSEoELCdQsFu63FhInmS0px4UEdofGUd2BqOamXNI0HIlttpgB",
-  render_errors: [view: AwesomeApiV2.ErrorView, accepts: ~w(json)],
+  render_errors: [view: AwesomeApiV2.ErrorView, accepts: ~w(html json)],
   pubsub: [name: AwesomeApiV2.PubSub,
            adapter: Phoenix.PubSub.PG2]
 

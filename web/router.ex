@@ -1,6 +1,22 @@
 defmodule AwesomeApiV2.Router do
   use AwesomeApiV2.Web, :router
 
+  pipeline :browser do
+    plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_flash
+    plug :protect_from_forgery
+    plug :put_secure_browser_headers
+  end
+
+  scope "/", AwesomeApiV2 do
+    pipe_through :browser # Use the default browser stack
+
+    get "/", ChatController, :index
+
+    # get "/", PageController, :index
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
   end

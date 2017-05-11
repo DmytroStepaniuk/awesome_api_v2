@@ -1,6 +1,8 @@
 defmodule AwesomeApiV2.Endpoint do
   use Phoenix.Endpoint, otp_app: :awesome_api_v2
 
+  socket "/socket", AwesomeApiV2.UserSocket
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # You should set gzip to true if you are running phoenix.digest
@@ -19,7 +21,11 @@ defmodule AwesomeApiV2.Endpoint do
   plug Plug.Logger
 
   plug Plug.Parsers,
-    parsers: [:urlencoded, :multipart, :json],
+    parsers: [
+      :urlencoded,
+      :multipart,
+      :json
+    ],
     pass: ["*/*"],
     json_decoder: Poison
 
