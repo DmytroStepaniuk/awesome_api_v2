@@ -25,3 +25,17 @@ config :logger, :console,
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.
 import_config "#{Mix.env}.exs"
+
+config :exq,
+  name:                   Exq,
+  host:                   "127.0.0.1",
+  port:                   6379,
+  # password:              "optional_redis_auth",
+  namespace:              "exq",
+  concurrency:            1 #:infinite,
+  queues:                 ["default, mailers"],
+  poll_timeout:           50,
+  scheduler_poll_timeout: 200,
+  scheduler_enable:       true,
+  max_retries:            25,
+  shutdown_timeout:       5000
