@@ -65,7 +65,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:exq_ui,              "~> 0.8.6"},
       {:bamboo,              "~> 0.8"},
       {:bamboo_smtp,         "~> 1.3.0"},
-      {:dotenv,              "~> 2.1.0"}
+      {:dotenv,              "~> 2.1.0"},
+      {:exrm,                "~> 1.0.8"}
     ]
   end
 
