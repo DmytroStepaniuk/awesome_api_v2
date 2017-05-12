@@ -30,4 +30,8 @@ defmodule AwesomeApiV2.Router do
 
     pipe_through :api
   end
+
+  if Mix.env == :dev do
+    forward "/sent_emails", Bamboo.EmailPreviewPlug
+  end
 end

@@ -5,6 +5,8 @@
 # is restricted to this project.
 use Mix.Config
 
+require Logger
+
 # General application configuration
 config :awesome_api_v2,
   ecto_repos: [AwesomeApiV2.Repo]
@@ -49,15 +51,12 @@ config :exq,
   shutdown_timeout:       5000,
   start_on_application:   true
 
-
-
 config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter:  Bamboo.SMTPAdapter,
-  # adapter:  Bamboo.LocalAdapter,
-  server:   "smtp.gmail.com",
+  server:   System.get_env("SMTP_SERVER"),
   port:     587, # 1025,
-  username: "dev@mlsdev.com", # SYSTEM.get_env("SMTP_USERNAME"),
-  password: "mD92]#H'",       # SYSTEM.get_env("SMTP_PASSWORD"),
-  tls:      :always,# :if_available, # can be `:always` or `:never`
+  username: System.get_env("SMTP_USERNAME"),
+  password: System.get_env("SMTP_PASSWORD"),
+  tls:      :if_available, # can be `:always` or `:never`
   ssl:      false, # can be `true`
-  retries:  1
+  retries:  String.to_integer(System.get_env("SMTP_RETRIES_COUNT") || "1")
