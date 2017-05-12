@@ -5,8 +5,6 @@
 # is restricted to this project.
 use Mix.Config
 
-require Logger
-
 # General application configuration
 config :awesome_api_v2,
   ecto_repos: [AwesomeApiV2.Repo]
