@@ -32,7 +32,7 @@ config :exq,
   port:                   6379,
   # password:              "optional_redis_auth",
   namespace:              "exq",
-  concurrency:            1 #:infinite,
+  concurrency:            1, #:infinite,
   queues:                 ["default, mailers"], # [{"default", 10_000}, {"mailers", 10}]
   poll_timeout:           50,
   scheduler_poll_timeout: 200,
