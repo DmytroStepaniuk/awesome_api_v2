@@ -20,7 +20,8 @@ defmodule AwesomeApiV2.Mixfile do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: { AwesomeApiV2, [] },
+      mod:          { AwesomeApiV2, [] },
+      # applications: app_list(Mix.env)
       applications: [
         :phoenix,
         :phoenix_pubsub,
@@ -32,10 +33,34 @@ defmodule AwesomeApiV2.Mixfile do
         :comeonin,
         :exq,
         :bamboo,
-        :bamboo_smtp
+        :bamboo_smtp,
+        :dotenv
       ]
     ]
   end
+
+  # defp app_list(:dev), do: [:dotenv | app_list]
+
+  # defp app_list(_), do: app_list
+
+  # #
+  # # Commot app list
+  # #
+  # defp app_list do
+  #   [
+  #     :phoenix,
+  #     :phoenix_pubsub,
+  #     :cowboy,
+  #     :logger,
+  #     :gettext,
+  #     :phoenix_ecto,
+  #     :postgrex,
+  #     :comeonin,
+  #     :exq,
+  #     :bamboo,
+  #     :bamboo_smtp
+  #   ]
+  # end
 
   # Specifies which paths to compile per environment.
   defp elixirc_paths(:test), do: ["lib", "web", "test/support"]
@@ -74,9 +99,19 @@ defmodule AwesomeApiV2.Mixfile do
   # See the documentation for `Mix` for more info on aliases.
   defp aliases do
     [
-      "ecto.setup": ["ecto.create", "ecto.migrate", "run priv/repo/seeds.exs"],
-      "ecto.reset": ["ecto.drop", "ecto.setup"],
-      "test": ["ecto.create --quiet", "ecto.migrate", "test"]
+      "ecto.setup": [
+        "ecto.create",
+        "ecto.migrate",
+        "run priv/repo/seeds.exs"
+      ],
+      "ecto.reset": [
+        "ecto.drop",
+        "ecto.setup"
+        ],
+      "test": [
+        "ecto.create --quiet",
+        "ecto.migrate", "test"
+      ]
     ]
   end
 end
