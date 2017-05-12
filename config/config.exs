@@ -40,14 +40,20 @@ config :exq,
   port:                   6379,
   # password:              "optional_redis_auth",
   namespace:              "exq",
-  concurrency:            1, #:infinite,
-  queues:                 ["default, mailers"], # [{"default", 10_000}, {"mailers", 10}]
-  poll_timeout:           50,
-  scheduler_poll_timeout: 200,
-  scheduler_enable:       true,
+  concurrency:            50, #:infinite,
+  queues:                 ["default"], # [{"default", 10_000}, {"mailers", 10}]
+  # poll_timeout:           50,
+  # scheduler_poll_timeout: 200,
+  # scheduler_enable:       true,
   max_retries:            25,
-  shutdown_timeout:       5000,
+  # shutdown_timeout:       5000,
+  max_retries:            25,
   start_on_application:   true
+
+# config :exq_ui,
+#   web_port:      4040,
+#   web_namespace: "",
+#   server:        true
 
 config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter:  Bamboo.SMTPAdapter,

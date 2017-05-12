@@ -32,6 +32,7 @@ defmodule AwesomeApiV2.Mixfile do
         :postgrex,
         :comeonin,
         :exq,
+        :exq_ui,
         :bamboo,
         :bamboo_smtp
       ]
@@ -61,6 +62,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:cors_plug,           "~> 1.2"},               #
       {:secure_random,       "~> 0.2"},               # SecureRandom
       {:exq,                 "~> 0.8.6"},             # background processing
+      {:exq_ui,              "~> 0.8.6"},
       {:bamboo,              "~> 0.8"},
       {:bamboo_smtp,         "~> 1.3.0"},
       {:dotenv,              "~> 2.1.0"}

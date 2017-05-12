@@ -3,7 +3,7 @@ defmodule AwesomeApiV2.RoomChannel do
 
   def join("rooms:lobby", message, socket) do
     Process.flag(:trap_exit, true)
-    send(self, {:after_join, message})
+    send(self(), {:after_join, message})
     {:ok, socket}
   end
 

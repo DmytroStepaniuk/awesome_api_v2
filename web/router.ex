@@ -14,7 +14,7 @@ defmodule AwesomeApiV2.Router do
 
     get "/", ChatController, :index
 
-    # get "/", PageController, :index
+    get "/page", PageController, :index
   end
 
   pipeline :api do
@@ -29,6 +29,19 @@ defmodule AwesomeApiV2.Router do
     resources "/session", SessionController, singleton: true, only: [:create]
 
     pipe_through :api
+  end
+
+  pipeline :exq do
+    plug :accepts, ["html"]
+    plug :fetch_session
+    plug :fetch_flash
+    plug :put_secure_browser_headers
+    plug ExqUi.RouterPlug, namespace: "exq"
+  end
+
+  scope "/exq", ExqUi do
+    pipe_through :exq
+    forward "/", RouterPlug.Router, :index
   end
 
   if Mix.env == :dev do
