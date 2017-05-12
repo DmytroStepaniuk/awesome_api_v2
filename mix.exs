@@ -29,7 +29,8 @@ defmodule AwesomeApiV2.Mixfile do
         :gettext,
         :phoenix_ecto,
         :postgrex,
-        :comeonin
+        :comeonin,
+        :exq
       ]
     ]
   end
