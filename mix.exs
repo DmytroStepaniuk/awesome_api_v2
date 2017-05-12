@@ -30,7 +30,9 @@ defmodule AwesomeApiV2.Mixfile do
         :phoenix_ecto,
         :postgrex,
         :comeonin,
-        :exq
+        :exq,
+        :bamboo,
+        :bamboo_smtp
       ]
     ]
   end
@@ -57,7 +59,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:crutches,            "~> 1.0.0"},             #
       {:cors_plug,           "~> 1.2"},               #
       {:secure_random,       "~> 0.2"},               # SecureRandom
-      {:exq,                 "~> 0.8.6"}              # background processing
+      {:exq,                 "~> 0.8.6"},             # background processing
+      {:bamboo,              github: "thoughtbot/bamboo"}
     ]
   end
 
