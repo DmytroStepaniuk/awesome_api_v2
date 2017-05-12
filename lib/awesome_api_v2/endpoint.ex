@@ -40,5 +40,7 @@ defmodule AwesomeApiV2.Endpoint do
     key:          "_awesome_api_v2_key",
     signing_salt: "QXRYlBHq"
 
+  plug CORSPlug
+
   plug AwesomeApiV2.Router
 end
