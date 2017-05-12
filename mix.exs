@@ -61,7 +61,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:secure_random,       "~> 0.2"},               # SecureRandom
       {:exq,                 "~> 0.8.6"},             # background processing
       {:bamboo,              "~> 0.8"},
-      {:bamboo_smtp,         "~> 1.3.0"}
+      {:bamboo_smtp,         "~> 1.3.0"},
+      {:dotenv,              "~> 2.1.0"}
     ]
   end
 
