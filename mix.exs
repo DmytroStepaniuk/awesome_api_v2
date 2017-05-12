@@ -55,7 +55,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:comeonin,            "~> 3.0"},
       {:crutches,            "~> 1.0.0"},
       {:cors_plug,           "~> 1.2"},
-      {:secure_random,       "~> 0.2"}
+      {:secure_random,       "~> 0.2"},
+      {:exq,                 "~> 0.8.6"}
     ]
   end
 
