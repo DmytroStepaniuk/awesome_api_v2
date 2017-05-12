@@ -60,7 +60,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:cors_plug,           "~> 1.2"},               #
       {:secure_random,       "~> 0.2"},               # SecureRandom
       {:exq,                 "~> 0.8.6"},             # background processing
-      {:bamboo,              github: "thoughtbot/bamboo"}
+      {:bamboo,              "~> 0.8"},
+      {:bamboo_smtp,         "~> 1.3.0"}
     ]
   end
 

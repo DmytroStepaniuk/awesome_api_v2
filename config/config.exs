@@ -31,6 +31,9 @@ config :logger, :console,
 # of this file so it overrides the configuration defined above.
 import_config "#{Mix.env}.exs"
 
+#
+# EXQ
+#
 config :exq,
   name:                   Exq,
   host:                   "127.0.0.1",
@@ -45,3 +48,16 @@ config :exq,
   max_retries:            25,
   shutdown_timeout:       5000,
   start_on_application:   true
+
+
+
+config :awesome_api_v2, AwesomeApiV2.Mailer,
+  adapter:  Bamboo.SMTPAdapter,
+  # adapter:  Bamboo.LocalAdapter,
+  server:   "smtp.gmail.com",
+  port:     587, # 1025,
+  username: "dev@mlsdev.com", # SYSTEM.get_env("SMTP_USERNAME"),
+  password: "mD92]#H'",       # SYSTEM.get_env("SMTP_PASSWORD"),
+  tls:      :always,# :if_available, # can be `:always` or `:never`
+  ssl:      false, # can be `true`
+  retries:  1
