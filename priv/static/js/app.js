@@ -1480,26 +1480,6 @@ var _socket = require("./socket");
 var _socket2 = _interopRequireDefault(_socket);
 
 function _interopRequireDefault(obj) { return obj && obj.__esModule ? obj : { default: obj }; }
-
-// Brunch automatically concatenates all files in your
-// watched paths. Those paths can be configured at
-// config.paths.watched in "brunch-config.js".
-//
-// However, those files will only be executed if
-// explicitly imported. The only exception are files
-// in vendor, which are never wrapped in imports and
-// therefore are always executed.
-
-// Import dependencies
-//
-// If you no longer want to use a dependency, remember
-// to also remove its path from "config.paths.watched".
-Gossip.init(_socket2.default);
-
-// Import local files
-//
-// Local files can be imported directly using relative
-// paths "./socket" or full ones "web/static/js/socket".
 });
 
 ;require.register("web/static/js/socket.js", function(exports, require, module) {
@@ -1511,9 +1491,7 @@ Object.defineProperty(exports, "__esModule", {
 
 var _phoenix = require("phoenix");
 
-// let socket = new Socket("/socket", {params: {token: window.userToken}})
-
-var socket = new _phoenix.Socket("/socket");
+var socket = new _phoenix.Socket("/socket", { params: { token: window.userToken } });
 
 // When you connect, you'll often need to authenticate the client.
 // For example, imagine you have an authentication plug, `MyAuth`,
@@ -1567,10 +1545,29 @@ var socket = new _phoenix.Socket("/socket");
 socket.connect();
 
 // Now that you are connected, you can join channels with a topic:
-// let channel = socket.channel("topic:subtopic", {})
-// channel.join()
-//   .receive("ok", resp => { console.log("Joined successfully", resp) })
-//   .receive("error", resp => { console.log("Unable to join", resp) })
+var channel = socket.channel("lobby", {});
+var list = $('#message-list');
+var message = $('#message');
+var name = $('#name');
+
+message.on('keypress', function (event) {
+  if (event.keyCode == 13) {
+    console.log(event);
+    channel.push('new_message', { name: name.val(), message: message.val() });
+    message.val('');
+  }
+});
+
+channel.on('new_message', function (payload) {
+  list.append("<b>" + (payload.name || 'Anonymous') + ":</b> " + payload.message + "<br>");
+  list.prop({ scrollTop: list.prop("scrollHeight") });
+});
+
+channel.join().receive("ok", function (resp) {
+  console.log("Joined successfully", resp);
+}).receive("error", function (resp) {
+  console.log("Unable to join", resp);
+});
 
 exports.default = socket;
 });

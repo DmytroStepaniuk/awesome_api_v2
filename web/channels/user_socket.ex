@@ -2,7 +2,9 @@ defmodule AwesomeApiV2.UserSocket do
   use Phoenix.Socket
 
   ## Channels
-  channel "room:*", AwesomeApiV2.RoomChannel
+  # channel "room:*", AwesomeApiV2.RoomChannel
+
+  channel "lobby", AwesomeApiV2.LobbyChannel
 
   ## Transports
   transport :websocket, Phoenix.Transports.WebSocket
