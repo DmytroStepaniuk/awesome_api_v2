@@ -22,13 +22,13 @@ defmodule AwesomeApiV2.Router do
   end
 
   scope "/api", AwesomeApiV2 do
+    pipe_through :api
+
     resources "/users", UserController, only: [:index, :show]
 
     resources "/profile", ProfileController, singleton: true, only: [:create, :update, :show]
 
     resources "/session", SessionController, singleton: true, only: [:create]
-
-    pipe_through :api
   end
 
   pipeline :exq do

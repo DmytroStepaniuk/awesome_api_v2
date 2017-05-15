@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.PageController do
   use AwesomeApiV2.Web, :controller
 
   def index(conn, _params) do
-    {:ok, jid} = Exq.enqueue_in(Exq, "default", 15, "WelcomeJob", ["stepaniuk@mlsdev.com", "D.S."])
+    {:ok, _jid} = Exq.enqueue_in(Exq, "default", 15, "WelcomeJob", ["stepaniuk@mlsdev.com", "D.S."])
 
     render conn, "index.html"
   end

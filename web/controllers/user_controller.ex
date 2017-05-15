@@ -5,10 +5,17 @@ defmodule AwesomeApiV2.UserController do
 
   plug AwesomeApiV2.AuthenticateUser
 
-  def index(conn, _params) do
-    users = Repo.all(User)
+  def index(conn, params) do
+    collection = AwesomeApiV2.UserSearcher.search_by(conn, params)
 
-    render(conn, "index.json", users: users)
+    render(
+      conn, "index.json",
+      collection:    collection.entries,
+      page_number:   collection.page_number,
+      page_size:     collection.page_size,
+      total_pages:   collection.total_pages,
+      total_entries: collection.total_entries
+    )
   end
 
   def show(conn, %{"id" => id}) do
