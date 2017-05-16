@@ -1,22 +1,13 @@
 defmodule AwesomeApiV2.SessionController do
   use AwesomeApiV2.Web, :controller
 
-  require Logger
-
-  alias AwesomeApiV2.Session
-
-  alias AwesomeApiV2.User
+  alias AwesomeApiV2.{ Session, User }
 
   import Comeonin.Bcrypt, only: [checkpw: 2, dummy_checkpw: 0]
 
   def create(conn, %{"user" => user_params}) do
-
-    Logger.info "------------------"
-    Logger.info user_params["email"]
-    Logger.info user_params["password"]
-    Logger.info "------------------"
-
     user = Repo.get_by(User, email: user_params["email"])
+
     cond do
       user && checkpw(user_params["password"], user.password_digest) ->
         session_changeset = Session.create_changeset(%Session{}, %{user_id: user.id})
