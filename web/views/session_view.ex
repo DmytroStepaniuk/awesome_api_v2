@@ -6,7 +6,7 @@ defmodule AwesomeApiV2.SessionView do
   end
 
   def render("session.json", %{session: session}) do
-    %{token: session.token}
+    %{token: session.vlue}
   end
 
   def render("error.json", _assigns) do

@@ -10,8 +10,7 @@ defmodule AwesomeApiV2.ProfileView do
       id:         user.id,
       email:      user.email,
       first_name: user.first_name,
-      last_name:  user.last_name,
-      birthday:   user.birthday
+      last_name:  user.last_name
     }
   end
 
