@@ -21,7 +21,7 @@ defmodule AwesomeApiV2.Router do
     plug :accepts, ["json"]
   end
 
-  scope "/api", AwesomeApiV2 do
+  scope "/phoenix/api", AwesomeApiV2 do
     pipe_through :api
 
     resources "/users", UserController, only: [:index, :show]
