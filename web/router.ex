@@ -9,7 +9,7 @@ defmodule AwesomeApiV2.Router do
     plug :put_secure_browser_headers
   end
 
-  scope "/", AwesomeApiV2 do
+  scope "/phoenix", AwesomeApiV2 do
     pipe_through :browser # Use the default browser stack
 
     get "/", ChatController, :index
@@ -31,18 +31,18 @@ defmodule AwesomeApiV2.Router do
     resources "/session", SessionController, singleton: true, only: [:create]
   end
 
-  pipeline :exq do
-    plug :accepts, ["html"]
-    plug :fetch_session
-    plug :fetch_flash
-    plug :put_secure_browser_headers
-    plug ExqUi.RouterPlug, namespace: "exq"
-  end
+  # pipeline :exq do
+  #   plug :accepts, ["html"]
+  #   plug :fetch_session
+  #   plug :fetch_flash
+  #   plug :put_secure_browser_headers
+  #   plug ExqUi.RouterPlug, namespace: "exq"
+  # end
 
-  scope "/exq", ExqUi do
-    pipe_through :exq
-    forward "/", RouterPlug.Router, :index
-  end
+  # scope "/exq", ExqUi do
+  #   pipe_through :exq
+  #   forward "/", RouterPlug.Router, :index
+  # end
 
   if Mix.env == :dev do
     forward "/sent_emails", Bamboo.EmailPreviewPlug
