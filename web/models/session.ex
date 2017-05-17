@@ -5,9 +5,7 @@ defmodule AwesomeApiV2.Session do
     field :value, :string
     belongs_to :user, AwesomeApiV2.User
 
-    field :created_at,          Ecto.DateTime
-
-    # timestamps()
+    timestamps([{inserted_at: :created_at}])
   end
 
   @doc """

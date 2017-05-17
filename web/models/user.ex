@@ -10,8 +10,6 @@ defmodule AwesomeApiV2.User do
     field :password_digest,     :string
     field :password,            :string, virtual: true
 
-    field :created_at,          Ecto.DateTime
-
-    # timestamps()
+    timestamps([{inserted_at: :created_at}])
   end
 end
