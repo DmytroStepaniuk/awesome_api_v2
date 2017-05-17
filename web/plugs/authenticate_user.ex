@@ -28,7 +28,7 @@ defmodule AwesomeApiV2.AuthenticateUser do
   defp parse_token(_no_token_provided), do: :error
 
   defp find_session_by_token(token) do
-    case Repo.one(from s in Session, where: s.token == ^token) do
+    case Repo.one(from s in Session, where: s.value == ^token) do
       nil -> :error
       session -> {:ok, session}
     end

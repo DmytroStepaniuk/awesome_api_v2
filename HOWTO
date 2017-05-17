@@ -33,7 +33,7 @@ curl -X GET --header "Content-Type: application/json" --header "Accept: applicat
 
 
 
-curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"c258fe3c-f4ca-483e-bb44-27c9554f62fb\"" "https://chat.mlsdev.com/api/session" | jq .
+curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"cSs5U2lZeGlDa1h6N0JBcUtiQzEwQT09\"" "https://chat.mlsdev.com/phoenix/api/session" | jq .
 
 
 
