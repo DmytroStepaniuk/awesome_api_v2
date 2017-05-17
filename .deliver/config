@@ -12,7 +12,7 @@ DELIVER_TO="/srv/nginx/awesome_api_v2"
 
 AUTO_VERSION="git-revision+branch-unless-master"
 
-RELEASE_STORE="/srv/nginx/awesome_api_v2/releases"
+RELEASE_STORE="www-data@chat.mlsdev.com:/srv/nginx/awesome_api_v2/releases"
 
 GIT_CLEAN_PATHS="_build rel priv/generated"
 
