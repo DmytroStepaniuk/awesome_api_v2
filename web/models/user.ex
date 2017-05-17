@@ -10,6 +10,6 @@ defmodule AwesomeApiV2.User do
     field :password_digest,     :string
     field :password,            :string, virtual: true
 
-    timestamps([{inserted_at: :created_at}])
+    timestamps([{:inserted_at,:created_at}])
   end
 end

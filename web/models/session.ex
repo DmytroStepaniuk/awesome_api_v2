@@ -5,7 +5,7 @@ defmodule AwesomeApiV2.Session do
     field :value, :string
     belongs_to :user, AwesomeApiV2.User
 
-    timestamps([{inserted_at: :created_at}])
+    timestamps([{:inserted_at,:created_at}])
   end
 
   @doc """
