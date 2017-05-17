@@ -47,7 +47,7 @@ config :exq,
 
 
 config :exq_ui,
-  web_port:      4000,
+  web_port:      4040,
   web_namespace: "/exq_ui",
   server:        true
 
