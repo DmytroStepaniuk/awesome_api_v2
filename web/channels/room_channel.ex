@@ -1,6 +1,8 @@
 defmodule AwesomeApiV2.RoomChannel do
   use AwesomeApiV2.Web, :channel
 
+  require Logger
+
   def join("rooms:lobby", message, socket) do
     Process.flag(:trap_exit, true)
     send(self(), {:after_join, message})
@@ -13,11 +15,23 @@ defmodule AwesomeApiV2.RoomChannel do
 
   def handle_info({:after_join, msg}, socket) do
     broadcast! socket, "user:entered", %{user: msg["user"]}
+
     push socket, "join", %{status: "connected"}
+
     {:noreply, socket}
   end
 
-  def terminate(_reason, _socket) do
+  #
+  # added
+  #
+  def handle_info(:ping, socket) do
+    push socket, "new:msg", %{user: "SYSTEM", body: "ping"}
+
+    {:noreply, socket}
+  end
+
+  def terminate(reason, _socket) do
+    Logger.debug "> leave #{inspect reason}"
     :ok
   end
 

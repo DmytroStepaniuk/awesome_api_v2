@@ -27,10 +27,6 @@ config :logger, :console,
   format: "$time $metadata[$level] $message\n",
   metadata: [:request_id]
 
-# Import environment specific config. This must remain at the bottom
-# of this file so it overrides the configuration defined above.
-import_config "#{Mix.env}.exs"
-
 #
 # EXQ
 #
@@ -45,15 +41,15 @@ config :exq,
   # poll_timeout:           50,
   # scheduler_poll_timeout: 200,
   # scheduler_enable:       true,
-  # start_on_application:   true,
+  start_on_application:   false,
   max_retries:            25
   # shutdown_timeout:       5000,
 
 
-# config :exq_ui,
-#   web_port:      4040,
-#   web_namespace: "",
-#   server:        true
+config :exq_ui,
+  web_port:      4000,
+  web_namespace: "/exq_ui",
+  server:        true
 
 config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter:  Bamboo.SMTPAdapter,
@@ -64,3 +60,9 @@ config :awesome_api_v2, AwesomeApiV2.Mailer,
   tls:      :if_available, # can be `:always` or `:never`
   ssl:      false, # can be `true`
   retries:  String.to_integer(System.get_env("SMTP_RETRIES_COUNT") || "1")
+
+
+
+# Import environment specific config. This must remain at the bottom
+# of this file so it overrides the configuration defined above.
+import_config "#{Mix.env}.exs"

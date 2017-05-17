@@ -1,7 +1,15 @@
 defmodule AwesomeApiV2.UserView do
   use AwesomeApiV2.Web, :view
 
-  def render("index.json", %{collection: collection, page_number: page_number, page_size: page_size, total_pages: total_pages, total_entries: total_entries}) do
+  def render(
+    "index.json", %{
+      collection: collection,
+      page_number: page_number,
+      page_size: _page_size,
+      total_pages: total_pages,
+      total_entries: _total_entries
+      }
+    ) do
     %{
       collection:   render_many(collection, AwesomeApiV2.UserView, "user.json"),
       total_pages:  total_pages,
