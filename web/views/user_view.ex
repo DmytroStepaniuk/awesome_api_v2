@@ -31,8 +31,7 @@ defmodule AwesomeApiV2.UserView do
       email:           user.email,
       first_name:      user.first_name,
       last_name:       user.last_name,
-      birthday:        user.birthday,
-      created_at:      NaiveDateTime.to_iso8601(user.inserted_at)
+      created_at:      NaiveDateTime.to_iso8601(user.created_at)
     }
   end
 end

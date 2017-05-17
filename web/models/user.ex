@@ -2,14 +2,16 @@ defmodule AwesomeApiV2.User do
   use AwesomeApiV2.Web, :model
 
   schema "users" do
-    field :searchable_fullname, :string
+    field :username,            :string
     field :email,               :string
     field :first_name,          :string
     field :last_name,           :string
-    field :birthday,            Ecto.DateTime
+    # field :birthday,            Ecto.DateTime
     field :password_digest,     :string
     field :password,            :string, virtual: true
 
-    timestamps()
+    field :created_at,          Ecto.DateTime
+
+    # timestamps()
   end
 end
