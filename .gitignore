@@ -22,3 +22,5 @@ node_modules/
 # redis dump
 dump.rdb
 .deliver/releases/
+
+priv/static
