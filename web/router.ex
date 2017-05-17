@@ -9,7 +9,7 @@ defmodule AwesomeApiV2.Router do
     plug :put_secure_browser_headers
   end
 
-  scope "/phoenix", AwesomeApiV2 do
+  scope "/", AwesomeApiV2 do
     pipe_through :browser # Use the default browser stack
 
     get "/", ChatController, :index
