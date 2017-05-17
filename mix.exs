@@ -74,7 +74,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:bamboo_smtp,         "~> 1.3.0"},
       {:dotenv,              "~> 2.1.0"},
       {:scrivener_ecto,      "~> 1.0"},
-      {:edeliver, "~> 1.4.2"},
+      {:edeliver,            "~> 1.4.2"},
       {:distillery,          ">= 0.8.0", warn_missing: false},
     ]
   end
