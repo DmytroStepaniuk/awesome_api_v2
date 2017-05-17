@@ -35,7 +35,13 @@ defmodule AwesomeApiV2.Mixfile do
         :exq_ui,
         :bamboo,
         :bamboo_smtp,
-        :scrivener_ecto
+        :scrivener_ecto,
+        :cors_plug,
+        :crutches,
+        :elixir_make,
+        :phoenix_html,
+        :secure_random,
+        :edeliver
       ]
     ]
   end
@@ -67,7 +73,9 @@ defmodule AwesomeApiV2.Mixfile do
       {:bamboo,              "~> 0.8"},
       {:bamboo_smtp,         "~> 1.3.0"},
       {:dotenv,              "~> 2.1.0"},
-      {:scrivener_ecto,      "~> 1.0"}
+      {:scrivener_ecto,      "~> 1.0"},
+      {:edeliver, "~> 1.4.2"},
+      {:distillery,          ">= 0.8.0", warn_missing: false},
     ]
   end
 
