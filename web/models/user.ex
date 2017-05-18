@@ -6,9 +6,13 @@ defmodule AwesomeApiV2.User do
     field :email,               :string
     field :first_name,          :string
     field :last_name,           :string
-    # field :birthday,            Ecto.DateTime
     field :password_digest,     :string
     field :password,            :string, virtual: true
+    field :online,              :boolean, default: false
+    field :avatar_file_name,    :string
+    field :avatar_content_type, :string
+    field :avatar_file_size,    :string
+    field :avatar_updated_at,   :string
 
     timestamps([{:inserted_at,:created_at}])
   end
