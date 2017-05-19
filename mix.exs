@@ -41,7 +41,12 @@ defmodule AwesomeApiV2.Mixfile do
         :elixir_make,
         :phoenix_html,
         :secure_random,
-        :edeliver
+        :edeliver,
+        :ex_aws,
+        :hackney,
+        :poison,
+        :arc,
+        :arc_ecto
       ]
     ]
   end
@@ -76,6 +81,13 @@ defmodule AwesomeApiV2.Mixfile do
       {:scrivener_ecto,      "~> 1.0"},
       {:edeliver,            "~> 1.4.2"},
       {:distillery,          ">= 0.8.0", warn_missing: false},
+      {:arc,                 "~> 0.8.0"},
+      {:arc_ecto,            "~> 0.7.0"},
+      {:ex_aws,              "~> 1.1"},
+      {:hackney,             "~> 1.6"},
+      # {:poison,              "~> 3.1"},
+      {:sweet_xml,           "~> 0.6"},
+      {:inflex,              "~> 1.8.1"}              # An Elixir library for handling word inflections.
     ]
   end
 

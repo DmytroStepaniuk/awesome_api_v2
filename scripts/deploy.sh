@@ -14,6 +14,7 @@ if [ "$_environment" = "production" ]; then
   mix edeliver restart production
   # mix edeliver migrate production
   mix edeliver restart production
+  mix edeliver version production
   mix edeliver ping production
 fi
 
@@ -23,5 +24,6 @@ if [ "$_environment" = "staging" ]; then
   mix edeliver restart staging --mix-env=staging
   # mix edeliver migrate staging --mix-env=staging
   mix edeliver restart staging --mix-env=staging
+  mix edeliver version production --mix-env=staging
   mix edeliver ping staging --mix-env=staging
 fi

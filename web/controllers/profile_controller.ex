@@ -10,14 +10,23 @@ defmodule AwesomeApiV2.ProfileController do
   end
 
   def create(conn, %{ "user" => profile_params } ) do
-    changeset = AwesomeApiV2.Profile.registration_changeset(%AwesomeApiV2.User{}, profile_params)
-
-    case Repo.insert(changeset) do
-      { :ok, user } ->
+    case AwesomeApiV2.Profile.create(conn, profile_params) do
+      #
+      # actualy is  -->   %{send_welcome_email: send_welcome_email, user: user}
+      #
+      { :ok, %{user: user} } ->
         conn
         |> put_status(:created)
         |> put_resp_header("location", profile_path(conn, :show))
         |> render("show.json", user: user)
+      {:error, :user, changeset, %{}} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> render(AwesomeApiV2.ChangesetView, "error.json", changeset: changeset)
+      {:error, :send_welcome_email, changeset, %{}} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> json(%{errors: %{ welcome_email: ["sending failed"] } })
       { :error, changeset } ->
         conn
         |> put_status(:unprocessable_entity)

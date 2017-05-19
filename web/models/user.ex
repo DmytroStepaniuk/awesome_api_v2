@@ -1,5 +1,6 @@
 defmodule AwesomeApiV2.User do
   use AwesomeApiV2.Web, :model
+  use Arc.Ecto.Schema
 
   schema "users" do
     field :username,            :string
@@ -9,11 +10,18 @@ defmodule AwesomeApiV2.User do
     field :password_digest,     :string
     field :password,            :string, virtual: true
     field :online,              :boolean, default: false
-    field :avatar_file_name,    :string
+    field :avatar_file_name,    AwesomeApiV2.Avatar.Type
     field :avatar_content_type, :string
     field :avatar_file_size,    :string
     field :avatar_updated_at,   :string
 
-    timestamps([{:inserted_at,:created_at}])
+    timestamps([{:inserted_at, :created_at}])
   end
+
+  def upload_changeset(model, params \\ :invalid) do
+   model
+     |> cast(params, [])
+     |> cast_attachments(params, [:avatar_file_name])
+     |> validate_required([:avatar_file_name])
+   end
 end

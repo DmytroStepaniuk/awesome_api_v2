@@ -1,8 +1,25 @@
 defmodule AwesomeApiV2.Profile do
+  require Logger
+
+  def create(conn, profile_params \\ :empty) do
+    user_changeset = registration_changeset(%AwesomeApiV2.User{}, profile_params)
+
+    multi =
+      Ecto.Multi.new                                                  |>
+      Ecto.Multi.insert(:user, user_changeset)                        |>
+      Ecto.Multi.run(:send_welcome_email, &send_welcome_email(&1))
+
+    AwesomeApiV2.Repo.transaction multi
+  end
+
+  #
+  # RPIVATE METHODS
+  #
+
   @doc """
   Builds a changeset based on the `model` and `params`.
   """
-  def registration_changeset(model, params \\ :empty) do
+  defp registration_changeset(model, params \\ :empty) do
     model
       |> Ecto.Changeset.cast(params, create_params())
       |> generate_searchable_fullname
@@ -12,6 +29,14 @@ defmodule AwesomeApiV2.Profile do
       |> Ecto.Changeset.validate_required([:email, :first_name, :password])
       |> Ecto.Changeset.unique_constraint(:email)
       |> put_password_hash
+  end
+
+  def send_welcome_email(%{ user: user }) do
+    # Exq.enqueue_in(Exq, "default", 15, "WelcomeJob", [user.email, "#{ user.first_name } #{ user.last_name }"])
+
+    Exq.enqueue(Exq, "default", WelcomeJob, [user.email, "#{ user.first_name } #{ user.last_name }"])
+
+    {:ok, "ok"}
   end
 
   defp put_password_hash(changeset) do
