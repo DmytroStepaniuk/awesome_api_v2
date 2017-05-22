@@ -86,7 +86,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:ex_aws,              "~> 1.1"},
       {:hackney,             "~> 1.6"},
       # {:poison,              "~> 3.1"},
-      {:sweet_xml,           "~> 0.6"},
+      {:sweet_xml,           "~> 0.6"},               # some depency?
       {:inflex,              "~> 1.8.1"}              # An Elixir library for handling word inflections.
     ]
   end
