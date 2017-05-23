@@ -87,7 +87,9 @@ defmodule AwesomeApiV2.Mixfile do
       {:hackney,             "~> 1.6"},
       # {:poison,              "~> 3.1"},
       {:sweet_xml,           "~> 0.6"},               # some depency?
-      {:inflex,              "~> 1.8.1"}              # An Elixir library for handling word inflections.
+      {:inflex,              "~> 1.8.1"},             # An Elixir library for handling word inflections.
+      {:phoenix_swagger,     "~> 0.6.2"},
+      {:ex_json_schema,      "~> 0.5"} # optional
     ]
   end
 
@@ -111,7 +113,8 @@ defmodule AwesomeApiV2.Mixfile do
       "test": [
         "ecto.create --quiet",
         "ecto.migrate", "test"
-      ]
+      ],
+      "swagger": ["phx.swagger.generate priv/static/swagger.json"]
     ]
   end
 end
