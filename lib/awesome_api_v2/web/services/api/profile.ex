@@ -1,0 +1,66 @@
+defmodule AwesomeApiV2.Web.Profile do
+  require Logger
+
+  def create(conn, profile_params \\ :empty) do
+    user_changeset = registration_changeset(%AwesomeApiV2.Web.User{}, profile_params)
+
+    multi =
+      Ecto.Multi.new                                                  |>
+      Ecto.Multi.insert(:user, user_changeset)                        |>
+      Ecto.Multi.run(:send_welcome_email, &send_welcome_email(&1))
+
+    AwesomeApiV2.Repo.transaction multi
+  end
+
+  #
+  # RPIVATE METHODS
+  #
+
+  @doc """
+  Builds a changeset based on the `model` and `params`.
+  """
+  defp registration_changeset(model, params \\ :empty) do
+    model
+      |> Ecto.Changeset.cast(params, create_params())
+      |> generate_searchable_fullname
+      |> Ecto.Changeset.validate_length(:email, min: 1, max: 255)
+      |> Ecto.Changeset.validate_format(:email, ~r/@/)
+      |> Ecto.Changeset.validate_length(:password, min: 6)
+      |> Ecto.Changeset.validate_required([:email, :first_name, :password])
+      |> Ecto.Changeset.unique_constraint(:email)
+      |> put_password_hash
+  end
+
+  def send_welcome_email(%{ user: user }) do
+    # Exq.enqueue_in(Exq, "default", 15, "WelcomeJob", [user.email, "#{ user.first_name } #{ user.last_name }"])
+
+    Exq.enqueue(Exq, "default", WelcomeJob, [user.email, "#{ user.first_name } #{ user.last_name }"])
+
+    {:ok, "ok"}
+  end
+
+  defp put_password_hash(changeset) do
+    #
+    # TODO: em?
+    #
+    case changeset do
+      %Ecto.Changeset{ valid?: true, changes: %{ password: password } } -> Ecto.Changeset.put_change(
+        changeset, :password_digest, Comeonin.Bcrypt.hashpwsalt(password)
+      )
+      _ -> changeset
+    end
+  end
+
+  defp generate_searchable_fullname(changeset) do
+    case changeset do
+      %Ecto.Changeset{ valid?: true, changes: %{ first_name: first_name, last_name: last_name } } -> Ecto.Changeset.put_change(
+        changeset, :username, "#{ first_name } #{ last_name } #{ first_name }"
+      )
+      _ -> changeset
+    end
+  end
+
+  defp create_params do
+    [:email, :first_name, :last_name, :password, :username]
+  end
+end

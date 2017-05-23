@@ -10,11 +10,11 @@ config :awesome_api_v2,
   ecto_repos: [AwesomeApiV2.Repo]
 
 # Configures the endpoint
-config :awesome_api_v2, AwesomeApiV2.Endpoint,
+config :awesome_api_v2, AwesomeApiV2.Web.Endpoint,
   url: [host: "localhost"],
   secret_key_base: "NNae+KHj8/Wf+luSEoELCdQsFu63FhInmS0px4UEdofGUd2BqOamXNI0HIlttpgB",
   render_errors: [
-    view: AwesomeApiV2.ErrorView,
+    view: AwesomeApiV2.Web.ErrorView,
     accepts: ~w(html json)
   ],
   pubsub: [
@@ -51,7 +51,7 @@ config :exq_ui,
   web_namespace: "/exq_ui",
   server:        true
 
-config :awesome_api_v2, AwesomeApiV2.Mailer,
+config :awesome_api_v2, AwesomeApiV2.Web.Mailer,
   adapter:  Bamboo.SMTPAdapter,
   server:   System.get_env("SMTP_SERVER"),
   port:     587, # 1025,

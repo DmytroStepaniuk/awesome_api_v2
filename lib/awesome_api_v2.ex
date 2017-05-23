@@ -11,7 +11,7 @@ defmodule AwesomeApiV2 do
       # Start the Ecto repository
       supervisor(AwesomeApiV2.Repo, []),
       # Start the endpoint when the application starts
-      supervisor(AwesomeApiV2.Endpoint, []),
+      supervisor(AwesomeApiV2.Web.Endpoint, []),
       # Start your own worker by calling: AwesomeApiV2.Worker.start_link(arg1, arg2, arg3)
       # worker(AwesomeApiV2.Worker, [arg1, arg2, arg3]),
     ]

@@ -1,4 +1,4 @@
-defmodule AwesomeApiV2.ChannelCase do
+defmodule AwesomeApiV2.Web.ChannelCase do
   @moduledoc """
   This module defines the test case to be used by
   channel tests.
@@ -27,7 +27,7 @@ defmodule AwesomeApiV2.ChannelCase do
 
 
       # The default endpoint for testing
-      @endpoint AwesomeApiV2.Endpoint
+      @endpoint AwesomeApiV2.Web.Endpoint
     end
   end
 
