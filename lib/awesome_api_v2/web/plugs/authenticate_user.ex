@@ -1,7 +1,9 @@
 defmodule AwesomeApiV2.Web.AuthenticateUser do
   import Plug.Conn
 
-  alias AwesomeApiV2.Web.{Repo, User, Session}
+  alias AwesomeApiV2.Web.{User, Session}
+
+  alias AwesomeApiV2.{Repo}
 
   import Ecto.Query, only: [from: 2]
 
