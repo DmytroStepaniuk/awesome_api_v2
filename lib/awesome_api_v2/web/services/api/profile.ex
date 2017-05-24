@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.Web.Profile do
   require Logger
 
   def create(_conn, profile_params \\ :empty) do
-    user_changeset = registration_changeset(%AwesomeApiV2.Web.User{}, profile_params)
+    user_changeset = registration_changeset(profile_params)
 
     multi =
       Ecto.Multi.new                                                  |>
@@ -21,10 +21,10 @@ defmodule AwesomeApiV2.Web.Profile do
   #
 
   @doc """
-  Builds a changeset based on the `model` and `params`.
+  Builds a changeset based on the `%AwesomeApiV2.Web.User{}` and `params`.
   """
-  defp registration_changeset(model, params \\ :empty) do
-    model
+  defp registration_changeset(params \\ :empty) do
+    %AwesomeApiV2.Web.User{}
       |> Ecto.Changeset.cast(params, create_params())
       |> generate_searchable_fullname
       |> Ecto.Changeset.validate_length(:email, min: 1, max: 255)
