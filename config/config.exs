@@ -41,7 +41,7 @@ config :exq,
   # poll_timeout:           50,
   # scheduler_poll_timeout: 200,
   # scheduler_enable:       true,
-  start_on_application:   false,
+  # start_on_application:   false,
   max_retries:            25
   # shutdown_timeout:       5000,
 
