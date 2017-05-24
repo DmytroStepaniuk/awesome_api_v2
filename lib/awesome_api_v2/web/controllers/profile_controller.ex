@@ -37,9 +37,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
   def update(conn, %{"user" => user_params}) do
     user = current_user_of(conn)
 
-    changeset = User.changeset(user, user_params)
-
-    case Repo.update(changeset) do
+    case AwesomeApiV2.Web.Profile.update(conn, user, user_params) do
       {:ok, user} ->
         render(conn, "show.json", user: user)
       {:error, changeset} ->

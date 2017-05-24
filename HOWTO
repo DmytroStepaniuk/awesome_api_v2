@@ -33,7 +33,7 @@ curl -X GET --header "Content-Type: application/json" --header "Accept: applicat
 
 
 
-curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"cSs5U2lZeGlDa1h6N0JBcUtiQzEwQT09\"" "https://chat.mlsdev.com/phoenix/api/session" | jq .
+curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"cSs5U2lZeGlDa1h6N0JBcUtiQzEwQT09\"" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
 
 
@@ -42,9 +42,9 @@ curl -X GET --header "Content-Type: application/json" --header "Accept: applicat
 curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" -d "{
   \"user\": {
     \"password\": \"123123123\",
-    \"email\": \"test32@example.com\"
+    \"email\": \"test1@example.com\"
   }
-}" "https://chat.mlsdev.com/phoenix/api/session" | jq .
+}" "http://localhost:4000/phoenix/api/session" | jq .
 
 
 

@@ -1,5 +1,5 @@
 defmodule AwesomeApiV2.Web.WelcomeEmail do
-  use Bamboo.Phoenix, view: AwesomeApiV2.EmailView
+  use Bamboo.Phoenix, view: AwesomeApiV2.Web.EmailView
 
    def welcome_text_email(email_address) do
     new_email()
@@ -7,7 +7,7 @@ defmodule AwesomeApiV2.Web.WelcomeEmail do
     |> from("dev@mlsdev.com")
     |> subject("Welcome!")
     # |> text_body("Welcome to AwesomeApiV2")
-    |> put_text_layout({ AwesomeApiV2.LayoutView, "email.text" })
+    |> put_text_layout({ AwesomeApiV2.Web.LayoutView, "email.text" })
     |> render("welcome.text")
   end
 
@@ -17,7 +17,7 @@ defmodule AwesomeApiV2.Web.WelcomeEmail do
     |> from("dev@mlsdev.com")
     |> subject("Welcome!")
     |> html_body("<strong>Welcome<strong> to AwesomeApiV2")
-    |> put_html_layout({ AwesomeApiV2.LayoutView, "email.html" })
+    |> put_html_layout({ AwesomeApiV2.Web.LayoutView, "email.html" })
     |> render("welcome.html", user_name: user_name)
   end
 end

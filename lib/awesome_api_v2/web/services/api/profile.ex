@@ -1,7 +1,7 @@
 defmodule AwesomeApiV2.Web.Profile do
   require Logger
 
-  def create(conn, profile_params \\ :empty) do
+  def create(_conn, profile_params \\ :empty) do
     user_changeset = registration_changeset(%AwesomeApiV2.Web.User{}, profile_params)
 
     multi =
@@ -12,8 +12,8 @@ defmodule AwesomeApiV2.Web.Profile do
     AwesomeApiV2.Repo.transaction multi
   end
 
-  def update(conn, profile_params \\ :empty) do
-    update_changeset(%AwesomeApiV2.Web.User{}, profile_params) |> Repo.update
+  def update(conn, user, profile_params \\ :empty) do
+    update_changeset(user, profile_params) |> AwesomeApiV2.Repo.update
   end
 
   #
@@ -36,14 +36,14 @@ defmodule AwesomeApiV2.Web.Profile do
       |> put_password_hash
   end
 
-  defp update_changeset(model, params \\ :empty) do
-    model
+  defp update_changeset(user, params \\ :empty) do
+    user
       |> Ecto.Changeset.cast(params, update_params())
       |> generate_searchable_fullname
       |> Ecto.Changeset.validate_length(:email, min: 1, max: 255)
       |> Ecto.Changeset.validate_format(:email, ~r/@/)
       |> Ecto.Changeset.validate_length(:password, min: 6)
-      |> Ecto.Changeset.validate_required([:email, :first_name, :password])
+      |> Ecto.Changeset.validate_confirmation(:password, message: "does not match")
       |> Ecto.Changeset.unique_constraint(:email)
       |> put_password_hash
   end
