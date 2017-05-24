@@ -12,6 +12,10 @@ defmodule AwesomeApiV2.Web.Profile do
     AwesomeApiV2.Repo.transaction multi
   end
 
+  def update(conn, profile_params \\ :empty) do
+    update_changeset(%AwesomeApiV2.Web.User{}, profile_params) |> Repo.update
+  end
+
   #
   # RPIVATE METHODS
   #
@@ -22,6 +26,19 @@ defmodule AwesomeApiV2.Web.Profile do
   defp registration_changeset(model, params \\ :empty) do
     model
       |> Ecto.Changeset.cast(params, create_params())
+      |> generate_searchable_fullname
+      |> Ecto.Changeset.validate_length(:email, min: 1, max: 255)
+      |> Ecto.Changeset.validate_format(:email, ~r/@/)
+      |> Ecto.Changeset.validate_length(:password, min: 6)
+      |> Ecto.Changeset.validate_confirmation(:password, message: "does not match")
+      |> Ecto.Changeset.validate_required([:email, :first_name, :password])
+      |> Ecto.Changeset.unique_constraint(:email)
+      |> put_password_hash
+  end
+
+  defp update_changeset(model, params \\ :empty) do
+    model
+      |> Ecto.Changeset.cast(params, update_params())
       |> generate_searchable_fullname
       |> Ecto.Changeset.validate_length(:email, min: 1, max: 255)
       |> Ecto.Changeset.validate_format(:email, ~r/@/)
@@ -61,6 +78,10 @@ defmodule AwesomeApiV2.Web.Profile do
   end
 
   defp create_params do
-    [:email, :first_name, :last_name, :password, :username]
+    [:email, :first_name, :last_name, :password, :password_confirmation, :username]
+  end
+
+  defp update_params do
+    [:email, :first_name, :last_name, :password, :password_confirmation, :username]
   end
 end
