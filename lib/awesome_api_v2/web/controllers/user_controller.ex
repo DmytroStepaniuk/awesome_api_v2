@@ -1,9 +1,11 @@
-defmodule AwesomeApiV2.UserController do
+defmodule AwesomeApiV2.Web.UserController do
   use AwesomeApiV2.Web, :controller
 
   alias AwesomeApiV2.Web.User
 
   plug AwesomeApiV2.Web.AuthenticateUser
+
+  use AwesomeApiV2.Web.UsersSwagger
 
   def index(conn, params) do
     collection = AwesomeApiV2.Web.UserSearcher.search_by(conn, params)
