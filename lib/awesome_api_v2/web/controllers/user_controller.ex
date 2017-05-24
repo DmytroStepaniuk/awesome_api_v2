@@ -5,7 +5,7 @@ defmodule AwesomeApiV2.Web.UserController do
 
   plug AwesomeApiV2.Web.AuthenticateUser
 
-  use AwesomeApiV2.Web.UsersSwagger
+  # use AwesomeApiV2.Web.UsersSwagger
 
   def index(conn, params) do
     collection = AwesomeApiV2.Web.UserSearcher.search_by(conn, params)

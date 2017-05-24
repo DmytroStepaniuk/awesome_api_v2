@@ -1,4 +1,4 @@
-defmodule AwesomeApiV2 do
+defmodule AwesomeApiV2.Application do
   use Application
 
   # See http://elixir-lang.org/docs/stable/elixir/Application.html

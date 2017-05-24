@@ -31,12 +31,12 @@ defmodule AwesomeApiV2.Web.Router do
     resources "/session", SessionController, singleton: true, only: [:create]
   end
 
-  scope "/phoenix/api/swagger" do
+  # scope "/phoenix/api/swagger" do
     #
     # DOESNT WORK!!! WHYYY!????
     #
     # forward "/", PhoenixSwagger.Plug.SwaggerUI, otp_app: :awesome_api_v2, swagger_file: "swagger.json"
-  end
+  # end
 
   def swagger_info, do: %{ info: %{ version: "1.0", title: "AwesomeApiV2 App" } }
 
