@@ -32,7 +32,10 @@ defmodule AwesomeApiV2.Web.Router do
   end
 
   scope "/phoenix/api/swagger" do
-    # forward "/", Mod
+    #
+    # DOESNT WORK!!! WHYYY!????
+    #
+    # forward "/", PhoenixSwagger.Plug.SwaggerUI, otp_app: :awesome_api_v2, swagger_file: "swagger.json"
   end
 
   def swagger_info, do: %{ info: %{ version: "1.0", title: "AwesomeApiV2 App" } }
