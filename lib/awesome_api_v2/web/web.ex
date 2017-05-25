@@ -41,7 +41,7 @@ defmodule AwesomeApiV2.Web do
 
   def view do
     quote do
-      use Phoenix.View, root: "lib/my_app/web/templates", namespace: AwesomeApiV2.Web
+      use Phoenix.View, root: "lib/awesome_api_v2/web/templates", namespace: AwesomeApiV2.Web
 
       # Import convenience functions from controllers
       import Phoenix.Controller, only: [get_csrf_token: 0, get_flash: 2, view_module: 1]
