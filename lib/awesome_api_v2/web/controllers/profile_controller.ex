@@ -5,6 +5,8 @@ defmodule AwesomeApiV2.Web.ProfileController do
 
   plug :scrub_params, "user"             when action in [:create, :update]
 
+  action_fallback AwesomeApiV2.Web.FallbackController
+
   def show(conn, _opt) do
     render(conn, "show.json", user: current_user_of(conn))
   end
