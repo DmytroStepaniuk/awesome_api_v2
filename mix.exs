@@ -5,7 +5,7 @@ defmodule AwesomeApiV2.Mixfile do
     [
       app:             :awesome_api_v2,
       version:         "0.0.1",
-      elixir:          "~> 1.2",
+      elixir:          "~> 1.4",
       elixirc_paths:   elixirc_paths(Mix.env),
       compilers:       [:phoenix, :gettext] ++ Mix.compilers,
       build_embedded:  Mix.env == :prod,
@@ -21,7 +21,7 @@ defmodule AwesomeApiV2.Mixfile do
   def application do
     [
       mod:          {AwesomeApiV2.Application, []},
-      applications: [
+      extra_applications: [
         :dotenv,
         :phoenix,
         :phoenix_pubsub,
@@ -46,7 +46,8 @@ defmodule AwesomeApiV2.Mixfile do
         :hackney,
         :poison,
         :arc,
-        :arc_ecto
+        :arc_ecto,
+        :amqp
       ]
     ]
   end
@@ -89,7 +90,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:sweet_xml,           "~> 0.6"},               # some depency?
       {:inflex,              "~> 1.8.1"},             # An Elixir library for handling word inflections.
       {:phoenix_swagger,     "~> 0.6.2"},
-      {:ex_json_schema,      "~> 0.5"} # optional
+      {:ex_json_schema,      "~> 0.5"},               # optional
+      {:amqp,                "~> 0.2.2"}
     ]
   end
 

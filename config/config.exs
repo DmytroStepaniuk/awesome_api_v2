@@ -51,7 +51,7 @@ config :exq_ui,
   web_namespace: "/exq_ui",
   server:        true
 
-config :awesome_api_v2, AwesomeApiV2.Web.Mailer,
+config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter:  Bamboo.SMTPAdapter,
   server:   System.get_env("SMTP_SERVER"),
   port:     587, # 1025,
