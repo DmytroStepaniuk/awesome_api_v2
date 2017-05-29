@@ -1,10 +1,12 @@
 defmodule AwesomeApiV2.Web.UserSocket do
   use Phoenix.Socket
 
+  require Logger
+
   ## Channels
   # channel "room:*", AwesomeApiV2.RoomChannel
 
-  channel "lobby", AwesomeApiV2.Web.LobbyChannel
+  channel "*", AwesomeApiV2.Web.LobbyChannel
 
   ## Transports
   # transport :websocket, Phoenix.Transports.WebSocket
@@ -23,6 +25,12 @@ defmodule AwesomeApiV2.Web.UserSocket do
   # See `Phoenix.Token` documentation for examples in
   # performing token verification on connect.
   def connect(_params, socket) do
+    Logger.debug inspect _params
+
+    Logger.debug inspect socket
+
+    AwesomeApiV2.Web.Endpoint.broadcast("*", "new_message", %{})
+
     {:ok, socket}
   end
 
