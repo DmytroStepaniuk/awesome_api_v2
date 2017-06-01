@@ -44,6 +44,7 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   ssl:       false,
   database: "awesome_api_v2_dev",
   hostname: "localhost"
+  # extensions: [{Postgrex.Extensions.JSON, [library: nil]}],
 
 # ## SSL Support
 #
