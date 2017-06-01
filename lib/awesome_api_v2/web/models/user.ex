@@ -3,6 +3,8 @@ defmodule AwesomeApiV2.Web.User do
   use Arc.Ecto.Schema
 
   schema "users" do
+    has_many :messages,           AwesomeApiV2.Web.Message, foreign_key: :author_id
+
     field :username,              :string
     field :email,                 :string
     field :first_name,            :string

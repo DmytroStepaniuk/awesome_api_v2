@@ -29,6 +29,8 @@ defmodule AwesomeApiV2.Web.Router do
     resources "/profile", ProfileController, singleton: true, only: [:create, :update, :show]
 
     resources "/session", SessionController, singleton: true, only: [:create]
+
+    resources "/messages", MessageController
   end
 
   # scope "/phoenix/api/swagger" do
