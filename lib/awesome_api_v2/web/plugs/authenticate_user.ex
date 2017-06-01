@@ -5,7 +5,7 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
 
   alias AwesomeApiV2.{Repo}
 
-  import Ecto.Query, only: [from: 2]
+  import Ecto.Query
 
   def init(options), do: options
 
@@ -30,7 +30,7 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
   defp parse_token(_no_token_provided), do: :error
 
   defp find_session_by_token(token) do
-    case Repo.one(from s in Session, where: s.value == ^token) do
+    case Session |> where([sessions], sessions.value == ^token) |> Repo.one do
       nil -> :error
       session -> {:ok, session}
     end
