@@ -3,6 +3,13 @@ defmodule AwesomeApiV2.Web.RoomChannel do
 
   require Logger
 
+  def join(topic, message, socket) do
+    Process.flag(:trap_exit, true)
+    Process.register(self, String.to_atom(topic))
+    send(self, {:after_join, message})
+    {:ok, socket}
+  end
+
   def join("rooms:lobby", message, socket) do
     Process.flag(:trap_exit, true)
     send(self(), {:after_join, message})
@@ -19,6 +26,10 @@ defmodule AwesomeApiV2.Web.RoomChannel do
     push socket, "join", %{status: "connected"}
 
     {:noreply, socket}
+  end
+
+  def handle_in("boom", _message, _socket) do
+    raise "boom"
   end
 
   #

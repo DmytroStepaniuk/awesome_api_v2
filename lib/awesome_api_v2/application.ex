@@ -14,6 +14,8 @@ defmodule AwesomeApiV2.Application do
       supervisor(AwesomeApiV2.Web.Endpoint, []),
       # Start your own worker by calling: AwesomeApiV2.Worker.start_link(arg1, arg2, arg3)
       # worker(AwesomeApiV2.Worker, [arg1, arg2, arg3]),
+
+      supervisor(AwesomeApiV2.Web.Presence, []),
     ]
 
     # See http://elixir-lang.org/docs/stable/elixir/Supervisor.html

@@ -3,13 +3,10 @@ defmodule AwesomeApiV2.Web.UserSocket do
 
   require Logger
 
-  ## Channels
-  # channel "room:*", AwesomeApiV2.RoomChannel
+  import Ecto.Query, only: [from: 2]
 
-  channel "*", AwesomeApiV2.Web.LobbyChannel
+  channel "room:*", AwesomeApiV2.Web.ChatChannel, via: [:websocket]
 
-  ## Transports
-  # transport :websocket, Phoenix.Transports.WebSocket
   transport :websocket, Phoenix.Transports.WebSocket, timeout: 45_000
   transport :longpoll, Phoenix.Transports.LongPoll
 
@@ -24,14 +21,16 @@ defmodule AwesomeApiV2.Web.UserSocket do
   #
   # See `Phoenix.Token` documentation for examples in
   # performing token verification on connect.
-  def connect(_params, socket) do
-    Logger.debug inspect _params
-
+  def connect(params, socket) do
+    Logger.info "started connect ----------"
+    Logger.debug inspect params["token"]
     Logger.debug inspect socket
+    Logger.info "ended connect ----------"
 
-    AwesomeApiV2.Web.Endpoint.broadcast("*", "new_message", %{})
-
-    {:ok, socket}
+    case find_user(params) do
+      {:ok, user} -> {:ok, assign(socket, :current_user, user)}
+      _otherwise -> :error
+    end
   end
 
   # Socket id's are topics that allow you to identify all sockets for a given user:
@@ -45,4 +44,24 @@ defmodule AwesomeApiV2.Web.UserSocket do
   #
   # Returning `nil` makes this socket anonymous.
   def id(_socket), do: nil
+
+  defp find_user(params) do
+    with token = params["token"],
+      {:ok, session} <- find_session_by_token(token),
+    do: find_user_by_session(session)
+  end
+
+  defp find_session_by_token(token) do
+    case AwesomeApiV2.Repo.one(from s in AwesomeApiV2.Web.Session, where: s.value == ^token) do
+      nil -> :error
+      session -> {:ok, session}
+    end
+  end
+
+  defp find_user_by_session(session) do
+    case AwesomeApiV2.Repo.get(AwesomeApiV2.Web.User, session.user_id) do
+      nil -> :error
+      user -> {:ok, user}
+    end
+  end
 end
