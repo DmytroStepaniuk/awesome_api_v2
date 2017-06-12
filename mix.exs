@@ -22,7 +22,6 @@ defmodule AwesomeApiV2.Mixfile do
     [
       mod: {AwesomeApiV2.Application, []},
       extra_applications: [
-        # :dotenv,  # this tool doenst work :(
         :phoenix,
         :phoenix_pubsub,
         :cowboy,
@@ -69,29 +68,27 @@ defmodule AwesomeApiV2.Mixfile do
       {:postgrex,            ">= 0.0.0"},             #
       {:gettext,             "~> 0.11"},              #
       {:cowboy,              "~> 1.0"},               #
-      # {:nebula,              "0.1.1"},                # colored text in terminal
       {:comeonin,            "~> 3.0"},               #
       {:crutches,            "~> 1.0.0"},             #
       {:cors_plug,           "~> 1.2"},               #
       {:secure_random,       "~> 0.2"},               # SecureRandom
       {:exq,                 "~> 0.8.6"},             # background processing
-      {:exq_ui,              "~> 0.8.6"},
-      {:bamboo,              "~> 0.8"},
-      {:bamboo_smtp,         "~> 1.3.0"},
-      {:dotenv,              "~> 2.1.0"},
-      {:scrivener_ecto,      "~> 1.0"},
+      {:exq_ui,              "~> 0.8.6"},             # web ui for exq
+      {:bamboo,              "~> 0.8"},               # smtp
+      {:bamboo_smtp,         "~> 1.3.0"},             # smtp
+      {:scrivener_ecto,      "~> 1.0"},               # ?
       {:edeliver,            "~> 1.4.2"},             # deployment (rel/config.exs)
       {:distillery,          ">= 0.8.0", warn_missing: false},
-      {:arc,                 "~> 0.8.0"},
-      {:arc_ecto,            "~> 0.7.0"},
-      {:ex_aws,              "~> 1.1"},
-      {:hackney,             "~> 1.6"},
-      # {:poison,              "~> 3.1"},
+      {:arc,                 "~> 0.8.0"},             # image processing and storing
+      {:arc_ecto,            "~> 0.7.0"},             # deals with attachments inside ecto model
+      {:ex_aws,              "~> 1.1"},               # aws client
+      {:hackney,             "~> 1.6"},               # ?
+      # {:poison,              "~> 3.1"},               # ?
       {:sweet_xml,           "~> 0.6"},               # some depency?
       {:inflex,              "~> 1.8.1"},             # An Elixir library for handling word inflections.
-      {:phoenix_swagger,     "~> 0.6.2"},
+      {:phoenix_swagger,     "~> 0.6.2"},             # super-duper swagger documentation provided by elixir lang O_o
       {:ex_json_schema,      "~> 0.5"},               # optional
-      {:amqp,                "~> 0.2.2"}
+      {:amqp,                "~> 0.2.2"}              # se lib/mq to check the idea of micro-services architecture
     ]
   end
 
