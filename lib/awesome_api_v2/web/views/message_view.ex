@@ -11,6 +11,8 @@ defmodule AwesomeApiV2.Web.MessageView do
   end
 
   def render("message.json", %{message: message}) do
-    %{id: message.id}
+    %{
+      id: message.id
+    }
   end
 end

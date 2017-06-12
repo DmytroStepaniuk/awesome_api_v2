@@ -1,12 +1,27 @@
 defmodule AwesomeApiV2.Web.MessageController do
   use AwesomeApiV2.Web, :controller
 
+  plug AwesomeApiV2.Web.AuthenticateUser
+
   action_fallback AwesomeApiV2.Web.FallbackController
 
-  # def index(conn, _params) do
-  #   messages = Messages.list_messages()
-  #   render(conn, "index.json", messages: messages)
-  # end
+  def index(conn, params) do
+    current_user = current_user_of conn
+
+    chat_user = AwesomeApiV2.Web.Finders.ChatFinder.find_user_chat_by params["chat_id"], current_user.id
+
+    case chat_user do
+      nil ->
+        conn
+        |> put_status(403)
+        |> render(ErrorView, "403.json", %{message: "You are not able to get messages from this chat."})
+      %AwesomeApiV2.Web.ChatUser{} -> fn(_) ->
+        messages = AwesomeApiV2.Web.MessagesSearcher.search_by(conn, params, current_user.id)
+
+        render(conn, "index.json", messages: messages)
+      end
+    end
+  end
 
   # def create(conn, %{"message" => message_params}) do
   #   with {:ok, %Message{} = message} <- Messages.create_message(message_params) do
@@ -36,4 +51,11 @@ defmodule AwesomeApiV2.Web.MessageController do
   #     send_resp(conn, :no_content, "")
   #   end
   # end
+
+  #
+  # PRIVATE
+  #
+  defp current_user_of(conn) do
+    conn.assigns.current_user
+  end
 end

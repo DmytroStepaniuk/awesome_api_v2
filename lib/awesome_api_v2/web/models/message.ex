@@ -5,6 +5,7 @@ defmodule AwesomeApiV2.Web.Message do
   schema "messages" do
     belongs_to :chat,           AwesomeApiV2.Web.User
     belongs_to :author,         AwesomeApiV2.Web.User
+
     field :kind,                :integer, default: 0
     field :system_message_kind, :integer
     field :text,                :string

@@ -3,6 +3,8 @@ defmodule AwesomeApiV2.Web.Chat do
   use Arc.Ecto.Schema
 
   schema "chats" do
+    has_many :messages,     AwesomeApiV2.Web.Message
+
     has_many :chat_users,   AwesomeApiV2.Web.ChatUser
     has_many :users,        through: [:chat_users, :user]
 
@@ -16,3 +18,6 @@ end
 
 
 # m = AwesomeApiV2.Web.Chat |> where([chats], chats.id == ^2) |> preload([chat_users: :users]) |> AwesomeApiV2.Repo.one
+
+
+# AwesomeApiV2.Web.ChatUser |> where([chat_users], chat_users.chat_id == ^1) |> where([chat_users], chat_users.user_id == ^1) |> AwesomeApiV2.Repo.one

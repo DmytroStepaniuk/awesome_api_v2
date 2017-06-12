@@ -11,7 +11,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
     render(conn, "show.json", user: current_user_of(conn))
   end
 
-  def create(conn, %{ "user" => profile_params } ) do
+  def create(conn, %{ "user" => profile_params }) do
     case AwesomeApiV2.Web.Profile.create(conn, profile_params) do
       #
       # actualy is  -->   %{send_welcome_email: send_welcome_email, user: user}
