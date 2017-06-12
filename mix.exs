@@ -78,7 +78,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:bamboo_smtp,         "~> 1.3.0"},             # smtp
       {:scrivener_ecto,      "~> 1.0"},               # ?
       {:edeliver,            "~> 1.4.2"},             # deployment (rel/config.exs)
-      {:distillery,          ">= 0.8.0", warn_missing: false},
+      {:distillery,          ">= 0.8.0", warn_missing: false}, # mix release
       {:arc,                 "~> 0.8.0"},             # image processing and storing
       {:arc_ecto,            "~> 0.7.0"},             # deals with attachments inside ecto model
       {:ex_aws,              "~> 1.1"},               # aws client
@@ -91,7 +91,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:inflex,              "~> 1.8.1"},             # An Elixir library for handling word inflections.
       {:phoenix_swagger,     "~> 0.6.2"},             # super-duper swagger documentation provided by elixir lang O_o
       {:ex_json_schema,      "~> 0.5"},               # optional
-      {:amqp,                "~> 0.2.2"}              # se lib/mq to check the idea of micro-services architecture
+      {:amqp,                "~> 0.2.2"}              # see lib/mq to check the idea of micro-services architecture
     ]
   end
 
