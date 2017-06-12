@@ -83,7 +83,10 @@ defmodule AwesomeApiV2.Mixfile do
       {:arc_ecto,            "~> 0.7.0"},             # deals with attachments inside ecto model
       {:ex_aws,              "~> 1.1"},               # aws client
       {:hackney,             "~> 1.6"},               # ?
-      # {:poison,              "~> 3.1"},               # ?
+      #
+      # ATTENTION! overrided!
+      #
+      {:poison,              "~> 3.1", override: true}, # Poison is a new JSON library for Elixir focusing on wicked-fast speed without sacrificing simplicity, completeness, or correctness.
       {:sweet_xml,           "~> 0.6"},               # some depency?
       {:inflex,              "~> 1.8.1"},             # An Elixir library for handling word inflections.
       {:phoenix_swagger,     "~> 0.6.2"},             # super-duper swagger documentation provided by elixir lang O_o
