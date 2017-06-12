@@ -14,12 +14,10 @@ defmodule AwesomeApiV2.Web.MessageController do
       nil ->
         conn
         |> put_status(403)
-        |> render(ErrorView, "403.json", %{message: "You are not able to get messages from this chat."})
-      %AwesomeApiV2.Web.ChatUser{} -> fn(_) ->
-        messages = AwesomeApiV2.Web.MessagesSearcher.search_by(conn, params, current_user.id)
+        |> render(AwesomeApiV2.Web.ErrorView, "403.json", %{message: "You are not able to get messages from this chat."})
 
-        render(conn, "index.json", messages: messages)
-      end
+      %AwesomeApiV2.Web.ChatUser{} ->
+        render(conn, "index.json", messages: collection(conn, params, current_user.id))
     end
   end
 
@@ -32,10 +30,11 @@ defmodule AwesomeApiV2.Web.MessageController do
   #   end
   # end
 
-  # def show(conn, %{"id" => id}) do
-  #   message = Messages.get_message!(id)
-  #   render(conn, "show.json", message: message)
-  # end
+  def show(conn, %{"id" => id}) do
+    message = Messages.get_message!(id)
+
+    render(conn, "show.json", message: message)
+  end
 
   # def update(conn, %{"id" => id, "message" => message_params}) do
   #   message = Messages.get_message!(id)
@@ -57,5 +56,9 @@ defmodule AwesomeApiV2.Web.MessageController do
   #
   defp current_user_of(conn) do
     conn.assigns.current_user
+  end
+
+  defp collection(conn, params, current_user_id) do
+    AwesomeApiV2.Web.MessagesSearcher.search_by conn, params, current_user_id
   end
 end

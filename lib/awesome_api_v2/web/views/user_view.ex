@@ -30,8 +30,8 @@ defmodule AwesomeApiV2.Web.UserView do
       id:              user.id,
       email:           user.email,
       first_name:      user.first_name,
-      last_name:       user.last_name,
-      created_at:      NaiveDateTime.to_iso8601(user.created_at)
+      last_name:       user.last_name
+      # created_at:      NaiveDateTime.to_iso8601(user.created_at)
     }
   end
 end

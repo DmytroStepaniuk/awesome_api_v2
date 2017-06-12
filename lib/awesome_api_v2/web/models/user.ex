@@ -4,6 +4,9 @@ defmodule AwesomeApiV2.Web.User do
 
   schema "users" do
     has_many :messages,           AwesomeApiV2.Web.Message, foreign_key: :author_id
+    has_many :chat_users,         AwesomeApiV2.Web.ChatUser
+    has_many :chats,              through: [:chat_users, :chat]
+
 
     field :username,              :string
     field :email,                 :string
@@ -18,7 +21,7 @@ defmodule AwesomeApiV2.Web.User do
     field :avatar_file_size,      :string
     field :avatar_updated_at,     :string
 
-    timestamps([{:inserted_at, :created_at}])
+    # timestamps([{:inserted_at, :created_at}])
   end
 
   def upload_changeset(model, params \\ :invalid) do
@@ -28,3 +31,5 @@ defmodule AwesomeApiV2.Web.User do
      |> validate_required([:avatar_file_name])
    end
 end
+
+# r = AwesomeApiV2.Web.User |> where([users], users.id == ^1) |> preload([:chats]) |> AwesomeApiV2.Repo.one

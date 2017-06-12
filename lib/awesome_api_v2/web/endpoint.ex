@@ -15,12 +15,9 @@ defmodule AwesomeApiV2.Web.Endpoint do
     # at: "/uploads", from: Path.expand('./uploads'), gzip: false,
     only: ~w(css fonts images js favicon.ico robots.txt)
 
-
   # Code reloading can be explicitly enabled under the
   # :code_reloader configuration of your endpoint.
-  if code_reloading? do
-    plug Phoenix.CodeReloader
-  end
+  if code_reloading?, do: plug Phoenix.CodeReloader
 
   plug Plug.RequestId
   plug Plug.Logger

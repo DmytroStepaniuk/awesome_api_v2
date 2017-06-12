@@ -12,7 +12,7 @@ defmodule AwesomeApiV2.Web.Router do
   scope "/phoenix", AwesomeApiV2.Web do
     pipe_through :browser # Use the default browser stack
 
-    get "/", ChatController, :index
+    # get "/", ChatController, :index
 
     get "/page", PageController, :index
   end
@@ -24,13 +24,15 @@ defmodule AwesomeApiV2.Web.Router do
   scope "/phoenix/api", AwesomeApiV2.Web do
     pipe_through :api
 
-    resources "/users", UserController, only: [:index, :show]
+    resources "/users",    UserController,    only: [:index, :show]
 
-    resources "/profile", ProfileController, singleton: true, only: [:create, :update, :show]
+    resources "/profile",  ProfileController, only: [:create, :update, :show], singleton: true
 
-    resources "/session", SessionController, singleton: true, only: [:create]
+    resources "/session",  SessionController, only: [:create],                 singleton: true
 
-    resources "/messages", MessageController
+    resources "/chats", ChatController do
+      resources "/messages", MessageController
+    end
   end
 
   # scope "/phoenix/api/swagger" do
