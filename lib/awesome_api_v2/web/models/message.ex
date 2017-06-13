@@ -6,6 +6,8 @@ defmodule AwesomeApiV2.Web.Message do
     belongs_to :chat,           AwesomeApiV2.Web.User
     belongs_to :author,         AwesomeApiV2.Web.User
 
+    has_many :message_users,    AwesomeApiV2.Web.MessageUser
+
     field :kind,                :integer, default: 0
     field :system_message_kind, :integer
     field :text,                :string
