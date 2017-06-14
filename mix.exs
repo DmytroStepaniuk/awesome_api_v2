@@ -61,20 +61,20 @@ defmodule AwesomeApiV2.Mixfile do
   defp deps do
     [
       {:phoenix,             "~> 1.3.0-rc"},          #
-      {:phoenix_pubsub,      "~> 1.0"},               #
-      {:phoenix_ecto,        "~> 3.0"},               #
+      {:phoenix_pubsub,      ">= 0.0.0"},             #
+      {:phoenix_ecto,        ">= 0.0.0"},             #
       {:phoenix_html,        "~> 2.6"},               #
       {:phoenix_live_reload, "~> 1.0", only: :dev},   # recompile assets on files changin
       {:postgrex,            ">= 0.0.0"},             #
-      {:gettext,             "~> 0.11"},              #
+      {:gettext,             ">= 0.0.0"},             #
       {:cowboy,              "~> 1.0"},               # SERVER
-      {:comeonin,            "~> 3.0"},               #
+      {:comeonin,            ">= 0.0.0"},             #
       {:crutches,            "~> 1.0.0"},             #
       {:cors_plug,           "~> 1.2"},               #
       {:secure_random,       "~> 0.2"},               # SecureRandom
-      {:exq,                 "~> 0.9"},             # background processing
-      {:exq_ui,              "~> 0.9"},             # web ui for exq
-      {:bamboo,              "~> 0.8"},               # smtp
+      {:exq,                 "~> 0.9"},               # background processing
+      {:exq_ui,              "~> 0.9"},               # web ui for exq
+      {:bamboo,              ">= 0.0.0"},             # smtp
       {:bamboo_smtp,         "~> 1.3.0"},             # smtp
       {:scrivener_ecto,      "~> 1.0"},               # ?
       {:edeliver,            "~> 1.4.2"},             # deployment (rel/config.exs)
