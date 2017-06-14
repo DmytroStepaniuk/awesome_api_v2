@@ -6,7 +6,7 @@ defmodule AwesomeApiV2.Web.MessageController do
   action_fallback AwesomeApiV2.Web.FallbackController
 
   def index(conn, params) do
-    current_user = current_user_of conn
+    current_user = conn.assigns.current_user
 
     chat_user = AwesomeApiV2.Web.Finders.ChatUserFinder.find_user_chat_by params["chat_id"], current_user.id
 
@@ -22,7 +22,7 @@ defmodule AwesomeApiV2.Web.MessageController do
   end
 
   def create(conn, params) do
-    current_user = current_user_of conn
+    current_user = conn.assigns.current_user
 
     chat_user = AwesomeApiV2.Web.Finders.ChatUserFinder.find_user_chat_by params["chat_id"], current_user.id
 
@@ -54,14 +54,10 @@ defmodule AwesomeApiV2.Web.MessageController do
     end
   end
 
-  # def show(conn, %{"id" => id}) do
-  #   message = Messages.get_message!(id)
-
-  #   render(conn, "show.json", message: message)
-  # end
-
   # def update(conn, %{"id" => id, "message" => message_params}) do
-  #   message = Messages.get_message!(id)
+  #   current_user = conn.assigns.current_user
+
+  #   message = AwesomeApiV2.Web.Finders.MessageFinder.find_by_id_and_user_id id, current_user.id
 
   #   with {:ok, %Message{} = message} <- Messages.update_message(message, message_params) do
   #     render(conn, "show.json", message: message)
@@ -78,10 +74,6 @@ defmodule AwesomeApiV2.Web.MessageController do
   #
   # PRIVATE
   #
-  defp current_user_of(conn) do
-    conn.assigns.current_user
-  end
-
   defp collection(conn, params, current_user_id) do
     AwesomeApiV2.Web.MessagesSearcher.search_by conn, params, current_user_id
   end

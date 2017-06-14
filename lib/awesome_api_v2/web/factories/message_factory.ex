@@ -5,7 +5,7 @@ defmodule AwesomeApiV2.Web.MessageFactory do
   ...
   """
   def create(conn, current_user, chat, message_params \\ %{}) do
-    message_changeset = AwesomeApiV2.Web.Builders.Changesets.MessageChangesetBuilder.build(current_user, chat, message_params)
+    message_changeset = AwesomeApiV2.Web.Builders.Changesets.CreateMessageChangesetBuilder.build(current_user, chat, message_params)
 
     multi =
       Ecto.Multi.new                                 |>

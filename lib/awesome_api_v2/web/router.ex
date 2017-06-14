@@ -31,7 +31,7 @@ defmodule AwesomeApiV2.Web.Router do
     resources "/session",  SessionController, only: [:create],                 singleton: true
 
     resources "/chats", ChatController do
-      resources "/messages", MessageController
+      resources "/messages", MessageController, only: [:index, :create]
     end
   end
 

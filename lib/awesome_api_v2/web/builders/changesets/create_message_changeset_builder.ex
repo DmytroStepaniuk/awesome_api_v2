@@ -1,10 +1,11 @@
-defmodule AwesomeApiV2.Web.Builders.Changesets.MessageChangesetBuilder do
+defmodule AwesomeApiV2.Web.Builders.Changesets.CreateMessageChangesetBuilder do
   alias AwesomeApiV2.Web.Message
 
   def build(current_user, chat, params \\ %{}) do
     %Message{}
       |> put_author_id(current_user.id)
       |> Ecto.Changeset.cast(params, [:text, :author_id])
+      |> Ecto.Changeset.validate_length(:text, min: 1)
       |> generate_message_users(chat)
   end
 
