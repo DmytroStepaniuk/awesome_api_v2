@@ -70,9 +70,9 @@ defmodule AwesomeApiV2.Mixfile do
       {:cowboy,              "~> 1.0"},               # SERVER
       {:comeonin,            ">= 0.0.0"},             #
       {:crutches,            "~> 1.0.0"},             #
-      {:cors_plug,           "~> 1.2"},               #
+      {:cors_plug,           ">= 0.0.0"},             #
       {:secure_random,       "~> 0.2"},               # SecureRandom
-      {:exq,                 "~> 0.9"},               # background processing
+      {:exq,                 ">= 0.0.0"},             # background processing
       {:exq_ui,              "~> 0.9"},               # web ui for exq
       {:bamboo,              ">= 0.0.0"},             # smtp
       {:bamboo_smtp,         "~> 1.3.0"},             # smtp
