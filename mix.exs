@@ -1,6 +1,8 @@
 defmodule AwesomeApiV2.Mixfile do
   use Mix.Project
 
+  @project_url "no url lol :D"
+
   def project do
     [
       app:             :awesome_api_v2,
@@ -11,7 +13,20 @@ defmodule AwesomeApiV2.Mixfile do
       build_embedded:  Mix.env == :prod,
       start_permanent: Mix.env == :prod,
       aliases:         aliases(),
-      deps:            deps()
+      deps:            deps(),
+      docs: [
+        extras: ["README.md"]
+        main:   "readme",
+      ],
+      description: "AwesomeApiV2 has no certain purpose to get everythig done. Its just test project." <>
+        " To explore phoenix and elixir tools.",
+      package: [
+        maintainers: ["Dmytro Stepaniuk"],
+        licenses:    ["MIT"],
+        links:       %{"Gitlab" => @project_url}
+      ],
+      source_url:   @project_url,
+      homepage_url: @project_url
     ]
   end
 
