@@ -1,12 +1,13 @@
 defmodule AwesomeApiV2.Mixfile do
   use Mix.Project
 
-  @project_url "no url lol :D"
+  @project_version "0.0.7"
+  @project_url     "no url lol :D"
 
   def project do
     [
       app:             :awesome_api_v2,
-      version:         "0.0.7",
+      version:         @project_version,
       elixir:          "~> 1.4",
       elixirc_paths:   elixirc_paths(Mix.env),
       compilers:       [:phoenix, :gettext] ++ Mix.compilers,
@@ -15,18 +16,27 @@ defmodule AwesomeApiV2.Mixfile do
       aliases:         aliases(),
       deps:            deps(),
       docs: [
-        extras: ["README.md"]
-        main:   "readme",
+        extras: ["README.md"],
+        main:   "readme"
       ],
-      description: "AwesomeApiV2 has no certain purpose to get everythig done. Its just test project." <>
-        " To explore phoenix and elixir tools.",
+      description: "AwesomeApiV2 has no certain purpose to get everythig done. Its just test project. " <>
+                   "To explore phoenix and elixir tools.",
       package: [
         maintainers: ["Dmytro Stepaniuk"],
         licenses:    ["MIT"],
         links:       %{"Gitlab" => @project_url}
       ],
       source_url:   @project_url,
-      homepage_url: @project_url
+      homepage_url: @project_url,
+      test_coverage: [
+        tool:      ExCoveralls,
+        test_task: "espec"
+      ],
+      preferred_cli_env: [
+        "coveralls":        :test,
+        "coveralls.detail": :test,
+        # "coveralls.post":   :test,
+        "coveralls.html":   :test]
     ]
   end
 
@@ -106,7 +116,9 @@ defmodule AwesomeApiV2.Mixfile do
       {:inflex,              ">= 0.0.0"},             # An Elixir library for handling word inflections.
       {:phoenix_swagger,     ">= 0.0.0"},             # super-duper swagger documentation provided by elixir lang O_o
       {:ex_json_schema,      ">= 0.0.0"},             # optional
-      {:amqp,                ">= 0.0.0"}              # see lib/mq to check the idea of micro-services architecture
+      {:amqp,                ">= 0.0.0"},             # see lib/mq to check the idea of micro-services architecture
+      {:excoveralls,         ">= 0.0.0", only: :test},# An elixir library that reports test coverage statistics, with the option to post to coveralls.io service
+      {:espec,               ">= 0.0.0", only: :test} # ESpec is inspired by RSpec and the main idea is to be close to its perfect DSL.
     ]
   end
 
