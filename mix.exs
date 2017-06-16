@@ -36,7 +36,10 @@ defmodule AwesomeApiV2.Mixfile do
         "coveralls":        :test,
         "coveralls.detail": :test,
         # "coveralls.post":   :test,
-        "coveralls.html":   :test]
+        "coveralls.html":   :test
+        ],
+      # spec_paths: ["spec"], # by default
+      # spec_pattern: "*_spec.exs" # by default
     ]
   end
 
@@ -118,7 +121,8 @@ defmodule AwesomeApiV2.Mixfile do
       {:ex_json_schema,      ">= 0.0.0"},             # optional
       {:amqp,                ">= 0.0.0"},             # see lib/mq to check the idea of micro-services architecture
       {:excoveralls,         ">= 0.0.0", only: :test},# An elixir library that reports test coverage statistics, with the option to post to coveralls.io service
-      {:espec,               ">= 0.0.0", only: :test} # ESpec is inspired by RSpec and the main idea is to be close to its perfect DSL.
+      {:espec,               ">= 0.0.0", only: :test},# ESpec is inspired by RSpec and the main idea is to be close to its perfect DSL.
+      {:espec_phoenix,       ">= 0.0.0", only: :test} # ESpec.Phoenix is a lightweight wrapper around ESpec which brings BDD to Phoenix web framework.
     ]
   end
 

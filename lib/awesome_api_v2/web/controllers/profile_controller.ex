@@ -8,7 +8,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
   action_fallback AwesomeApiV2.Web.FallbackController
 
   def show(conn, _opt) do
-    render(conn, "show.json", user: current_user_of(conn))
+    render(conn, "show.json", user: conn.assigns.current_user)
   end
 
   def create(conn, %{ "user" => profile_params }) do
@@ -37,7 +37,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
   end
 
   def update(conn, %{"user" => user_params}) do
-    user = current_user_of(conn)
+    user = conn.assigns.current_user
 
     case AwesomeApiV2.Web.Profile.update(conn, user, user_params) do
       {:ok, user} ->
@@ -52,14 +52,8 @@ defmodule AwesomeApiV2.Web.ProfileController do
   def delete(conn, _opt) do
     # Here we use delete! (with a bang) because we expect
     # it to always work (and if it does not, it will raise).
-    Repo.delete!(current_user_of(conn))
+    Repo.delete!(conn.assigns.current_user)
 
     send_resp(conn, :no_content, "")
-  end
-
-  # PRIVATE METHODS
-
-  defp current_user_of(conn) do
-    conn.assigns.current_user
   end
 end

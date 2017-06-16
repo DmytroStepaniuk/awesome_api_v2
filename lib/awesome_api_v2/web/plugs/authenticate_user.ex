@@ -19,8 +19,7 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
   defp find_user(conn) do
     with auth_header = get_req_header(conn, "authorization"),
       {:ok, token  } <- parse_token(auth_header),
-      {:ok, session} <- find_session_by_token(token),
-    do: find_user_by_session(session)
+      {:ok, session} <- find_session_by_token(token), do: find_user_by_session(session)
   end
 
   defp parse_token(["Token token=" <> token]) do
@@ -31,7 +30,7 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
 
   defp find_session_by_token(token) do
     case Session |> where([sessions], sessions.value == ^token) |> Repo.one do
-      nil -> :error
+      nil     -> :error
       session -> {:ok, session}
     end
   end
