@@ -2,19 +2,49 @@
 
 # https://github.com/maorleger/tracker2x2/blob/2dcf4682692dacf203e5971c9ac453ca90845b46/spec/controllers/auth_controller_spec.exs
 
+# https://github.com/phoenixframework/phoenix/blob/master/lib/phoenix/test/conn_test.ex
+
 defmodule AwesomeApiV2.ProfileControllerSpec do
-  use ESpec.Phoenix, async: true, controller: AwesomeApiV2.Web.ProfileController
+  use ESpec.Phoenix, controller: AwesomeApiV2.Web.ProfileController
 
-  import Plug.Test
+  let :current_user do
+    %AwesomeApiV2.Web.User{
+      id:         34,
+      email:      "user@example.com",
+      first_name: "first_name",
+      last_name:  "last_name"
+    }
+  end
 
-  let :conn, do: assign(build_conn, :current_user, :current_user)
+  let :conn do
+    build_conn()
+      |> assign(:current_user, current_user())
+      |> put_req_header("accept", "application/json")
+  end
 
   describe "with logged user" do
     let :response do
-      conn
-        |> get( profile_path build_conn, :show )
+      conn()
+        |> get( profile_path conn(), :show )
     end
 
-    it "to not raise error", do: expect(response.status).to eq 401
+    before do
+      allow AwesomeApiV2.Web.AuthenticateUser |> to(accept :call, fn(conn, _) -> conn end)
+    end
+
+    # before do
+      # allow AwesomeApiV2.Web.ProfileView |> to(accept(:render, fn("show.json", _) -> :rendering_is_here end))
+    # end
+
+    it "status should be ok", do: expect(response().status).to eq 200
+
+    it "lets check the response" do
+      profile = json_response(response(), 200)
+
+      expect profile["id"]         |> to(eq current_user().id)
+      expect profile["email"]      |> to(eq current_user().email)
+      expect profile["first_name"] |> to(eq current_user().first_name)
+      expect profile["last_name"]  |> to(eq current_user().last_name)
+    end
   end
 end
