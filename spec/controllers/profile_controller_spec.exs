@@ -7,44 +7,66 @@
 defmodule AwesomeApiV2.ProfileControllerSpec do
   use ESpec.Phoenix, controller: AwesomeApiV2.Web.ProfileController
 
-  let :current_user do
-    %AwesomeApiV2.Web.User{
-      id:         34,
-      email:      "user@example.com",
-      first_name: "first_name",
-      last_name:  "last_name"
-    }
+  describe "show.json" do
+    let :current_user do
+      %AwesomeApiV2.Web.User{
+        id:         34,
+        email:      "user@example.com",
+        first_name: "first_name",
+        last_name:  "last_name"
+      }
+    end
+
+    context "user is authorized" do
+      let :conn do
+        build_conn()
+          |> assign(:current_user, current_user())
+          |> put_req_header("accept", "application/json")
+      end
+
+      let :response do
+        conn()
+          |> get( profile_path conn(), :show )
+      end
+
+      before do
+        allow AwesomeApiV2.Web.AuthenticateUser |> to(accept :call, fn(conn, _) -> conn end)
+      end
+
+      # before do
+        # allow AwesomeApiV2.Web.ProfileView |> to(accept(:render, fn("show.json", _) -> :rendering_is_here end))
+      # end
+
+      it "status should be ok", do: expect(response().status).to eq 200
+
+      it "lets check the response" do
+        profile = json_response(response(), 200)
+
+        expect profile["id"]         |> to(eq current_user().id)
+        expect profile["email"]      |> to(eq current_user().email)
+        expect profile["first_name"] |> to(eq current_user().first_name)
+        expect profile["last_name"]  |> to(eq current_user().last_name)
+      end
+    end
+
+    context "without authorization" do
+      let :conn do
+        build_conn()
+          |> put_req_header("accept", "application/json")
+      end
+
+      let :response do
+        conn()
+          |> get( profile_path conn(), :show )
+      end
+
+      it "status should be not authorized", do: expect(response().status).to eq 401
+    end
   end
 
-  let :conn do
-    build_conn()
-      |> assign(:current_user, current_user())
-      |> put_req_header("accept", "application/json")
-  end
-
-  describe "with logged user" do
-    let :response do
-      conn()
-        |> get( profile_path conn(), :show )
-    end
-
-    before do
-      allow AwesomeApiV2.Web.AuthenticateUser |> to(accept :call, fn(conn, _) -> conn end)
-    end
-
-    # before do
-      # allow AwesomeApiV2.Web.ProfileView |> to(accept(:render, fn("show.json", _) -> :rendering_is_here end))
-    # end
-
-    it "status should be ok", do: expect(response().status).to eq 200
-
-    it "lets check the response" do
-      profile = json_response(response(), 200)
-
-      expect profile["id"]         |> to(eq current_user().id)
-      expect profile["email"]      |> to(eq current_user().email)
-      expect profile["first_name"] |> to(eq current_user().first_name)
-      expect profile["last_name"]  |> to(eq current_user().last_name)
-    end
+  describe "create.json" do
+    #
+    # ...
+    #
   end
 end
