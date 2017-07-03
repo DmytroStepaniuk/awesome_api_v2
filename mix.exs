@@ -1,7 +1,7 @@
 defmodule AwesomeApiV2.Mixfile do
   use Mix.Project
 
-  @project_version "0.0.7"
+  @project_version "0.0.8"
   @project_url     "no url lol :D"
 
   def project do
