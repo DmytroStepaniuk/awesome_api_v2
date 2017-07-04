@@ -22,7 +22,7 @@ defmodule AwesomeApiV2.Web.MessageFactory do
         message: %{
           id:      message.id,
           text:    message.text,
-          status:  'sent',
+          status:  "sent",
           deleted: false, # by current_user, stores in MessageUser, supposed to be...
           author: %{
             id:       current_user.id,
