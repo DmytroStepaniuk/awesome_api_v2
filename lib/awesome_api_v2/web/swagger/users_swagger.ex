@@ -6,14 +6,14 @@ defmodule AwesomeApiV2.Web.UsersSwagger do
       def swagger_definitions do
         %{
           User: swagger_schema do
-            title "User"
+            title       "User"
             description "A user of the app"
             properties do
-              id :integer, "User ID"
-              name :string, "User name", required: true
-              email :string, "Email address", format: :email, required: true
-              inserted_at :string, "Creation timestamp", format: :datetime
-              updated_at :string, "Update timestamp", format: :datetime
+              id          :integer, "User ID"
+              name        :string,  "User name",                            required: true
+              email       :string,  "Email address",      format: :email,   required: true
+              inserted_at :string,  "Creation timestamp", format: :datetime
+              updated_at  :string,  "Update timestamp",   format: :datetime
             end
             example %{
               id: 123,
