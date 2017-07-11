@@ -50,3 +50,17 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 
 
 
+
+
+ATTACHMENTS!!
+
+(example in Mac)
+curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Desktop/veslo2.png" "http://localhost:4000/phoenix/api/profile/avatar"
+
+
+
+
+
+
+
+
