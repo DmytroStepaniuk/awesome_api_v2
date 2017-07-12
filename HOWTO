@@ -27,8 +27,6 @@ curl -X PATCH --header "Content-Type: application/json" --header "Authorization:
 }" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
 
-
-
 curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" "http://localhost:4000/api/users" | jq .
 
 
@@ -48,19 +46,10 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 }" "https://chat.mlsdev.com/phoenix/api/session" | jq .
 
 
-
-
-
-
 ATTACHMENTS!!
 
 (example in Mac)
-curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Desktop/veslo2.png" "http://localhost:4000/phoenix/api/profile/avatar"
-
-
-
-
-
+curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Desktop/veslo2.png" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\"" "http://localhost:4000/phoenix/api/profile/avatar"
 
 
 
