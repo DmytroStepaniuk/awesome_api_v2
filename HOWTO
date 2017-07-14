@@ -51,5 +51,8 @@ ATTACHMENTS!!
 (example in Mac)
 curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Desktop/veslo2.png" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\"" "http://localhost:4000/phoenix/api/profile/avatar"
 
+curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"631a07e6-d483-4bef-9d22-bc13a2da9aaa\"" "http://localhost:4000/phoenix/api/profile" | jq .
+
+
 
 
