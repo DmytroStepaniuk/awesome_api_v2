@@ -1,7 +1,7 @@
 defmodule AwesomeApiV2.Mixfile do
   use Mix.Project
 
-  @project_version "0.0.9"
+  @project_version "0.0.10"
   @project_url     "no url lol :D"
 
   def project do
@@ -123,6 +123,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:excoveralls,         ">= 0.0.0", only: :test},# An elixir library that reports test coverage statistics, with the option to post to coveralls.io service
       {:espec,               ">= 0.0.0", only: :test},# ESpec is inspired by RSpec and the main idea is to be close to its perfect DSL.
       {:espec_phoenix,       ">= 0.0.0", only: :test} # ESpec.Phoenix is a lightweight wrapper around ESpec which brings BDD to Phoenix web framework.
+      # {:decorator,           ">= 0.0.0"}              # A function decorator is a "@decorate" annotation that is put just before a function definition
     ]
   end
 
