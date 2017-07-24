@@ -122,8 +122,9 @@ defmodule AwesomeApiV2.Mixfile do
       {:amqp,                ">= 0.0.0"},             # see lib/mq to check the idea of micro-services architecture
       {:excoveralls,         ">= 0.0.0", only: :test},# An elixir library that reports test coverage statistics, with the option to post to coveralls.io service
       {:espec,               ">= 0.0.0", only: :test},# ESpec is inspired by RSpec and the main idea is to be close to its perfect DSL.
-      {:espec_phoenix,       ">= 0.0.0", only: :test} # ESpec.Phoenix is a lightweight wrapper around ESpec which brings BDD to Phoenix web framework.
+      {:espec_phoenix,       ">= 0.0.0", only: :test},# ESpec.Phoenix is a lightweight wrapper around ESpec which brings BDD to Phoenix web framework.
       # {:decorator,           ">= 0.0.0"}              # A function decorator is a "@decorate" annotation that is put just before a function definition
+      {:faker,               ">= 0.0.0", only: :test}
     ]
   end
 
