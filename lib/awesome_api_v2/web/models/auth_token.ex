@@ -1,0 +1,31 @@
+defmodule AwesomeApiV2.Web.AuthToken do
+  use AwesomeApiV2.Web, :model
+
+  schema "auth_tokens" do
+    field      :value,      :string
+    field      :push_token, :string
+    field      :online,     :boolean, default: false
+    belongs_to :user,       AwesomeApiV2.Web.User
+
+    timestamps([{ :inserted_at, :created_at }])
+  end
+
+  @doc """
+  Builds a changeset based on the `struct` and `params`.
+  """
+  def changeset(struct, params \\ %{}) do
+    struct
+    |> cast(params, [:value, :user_id])
+    |> validate_required([:user_id])
+  end
+
+  def create_changeset(struct, params \\ %{}) do
+    struct
+    |> changeset(params)
+    |> put_change(:value, SecureRandom.urlsafe_base64())
+  end
+end
+
+# r = AwesomeApiV2.Web.AuthToken |> where([auth_tokens], auth_tokens.id == ^2) |> AwesomeApiV2.Repo.one
+
+# r = AwesomeApiV2.Web.AuthToken |> limit(1) |> AwesomeApiV2.Repo.one

@@ -26,6 +26,10 @@ defmodule AwesomeApiV2.Web.Router do
 
     resources "/users",    UserController,    only: [:index, :show]
 
+    scope "/profile" do
+      resources "/avatar",  Profile.AvatarController, only: [:create, :update, :destroy], singleton: true
+    end
+
     resources "/profile",  ProfileController, only: [:create, :update, :show], singleton: true
 
     resources "/session",  SessionController, only: [:create],                 singleton: true

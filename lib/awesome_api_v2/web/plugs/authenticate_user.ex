@@ -1,18 +1,17 @@
 defmodule AwesomeApiV2.Web.AuthenticateUser do
   import Plug.Conn
+  import Ecto.Query
 
-  alias AwesomeApiV2.Web.{User, Session}
+  alias AwesomeApiV2.Web.{User, Session, AuthToken}
 
   alias AwesomeApiV2.{Repo}
-
-  import Ecto.Query
 
   def init(options), do: options
 
   def call(conn, _opts) do
     case find_user(conn) do
       {:ok, user} -> assign(conn, :current_user, user)
-      _otherwise -> auth_error!(conn)
+      _otherwise  -> auth_error!(conn)
     end
   end
 
@@ -26,10 +25,14 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
     {:ok, String.replace(token, "\"", "")}
   end
 
+  defp parse_token(["Bearer " <> token]) do
+    {:ok, String.replace(token, "\"", "")}
+  end
+
   defp parse_token(_no_token_provided), do: :error
 
   defp find_session_by_token(token) do
-    case Session |> where([sessions], sessions.value == ^token) |> Repo.one do
+    case AuthToken |> where([sessions], sessions.value == ^token) |> Repo.one do
       nil     -> :error
       session -> {:ok, session}
     end
@@ -37,7 +40,7 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
 
   defp find_user_by_session(session) do
     case Repo.get(User, session.user_id) do
-      nil -> :error
+      nil  -> :error
       user -> {:ok, user}
     end
   end

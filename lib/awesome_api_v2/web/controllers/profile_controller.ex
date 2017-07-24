@@ -8,7 +8,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
   action_fallback AwesomeApiV2.Web.FallbackController
 
   def show(conn, _opt) do
-    render(conn, "show.json", user: conn.assigns.current_user)
+    render(conn, AwesomeApiV2.Web.UserView, "profile.json", user: conn.assigns.current_user)
   end
 
   def create(conn, %{ "user" => profile_params }) do
@@ -20,7 +20,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
         conn
         |> put_status(:created)
         |> put_resp_header("location", profile_path(conn, :show))
-        |> render("show.json", user: user)
+        |> render(AwesomeApiV2.Web.UserView, "profile.json", user: conn.assigns.current_user)
       {:error, :user, changeset, %{}} ->
         conn
         |> put_status(:unprocessable_entity)

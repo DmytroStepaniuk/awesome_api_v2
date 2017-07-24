@@ -23,3 +23,5 @@ defmodule AwesomeApiV2.Web.Session do
     |> put_change(:value, SecureRandom.urlsafe_base64())
   end
 end
+
+# r = AwesomeApiV2.Web.Session |> where([sessions], sessions.id == ^2) |> AwesomeApiV2.Repo.one

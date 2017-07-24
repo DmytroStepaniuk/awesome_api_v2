@@ -1,7 +1,7 @@
 defmodule AwesomeApiV2.Web.SessionController do
   use AwesomeApiV2.Web, :controller
 
-  alias AwesomeApiV2.Web.{ Session, User }
+  alias AwesomeApiV2.Web.{ Session, User, AuthToken }
 
   import Comeonin.Bcrypt, only: [checkpw: 2, dummy_checkpw: 0]
 
@@ -10,8 +10,10 @@ defmodule AwesomeApiV2.Web.SessionController do
 
     cond do
       user && checkpw(user_params["password"], user.password_digest) ->
-        session_changeset = Session.create_changeset(%Session{}, %{user_id: user.id})
+        session_changeset = AuthToken.create_changeset(%Session{}, %{user_id: user.id})
+
         {:ok, session} = Repo.insert(session_changeset)
+
         conn
         |> put_status(:created)
         |> render("show.json", session: session)

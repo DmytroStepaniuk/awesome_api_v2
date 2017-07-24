@@ -13,13 +13,13 @@ use Mix.Config
 # which you typically run after static files are built.
 
 config :awesome_api_v2, AwesomeApiV2.Web.Endpoint,
-  # http: [port: {:system, "PORT"}],
-  http: [ip: {127, 0, 0, 1}, port: 4000],
-  # url: [host: "localhost", port: 80],
+  # http:                  [port: {:system, "PORT"}],
+  http:                  [ip: {127, 0, 0, 1}, port: 4000],
+  # url:                   [host: "localhost", port: 80],
   cache_static_manifest: "priv/static/cache_manifest.json",
-  server: true,
-  root: ".",
-  version: Mix.Project.config[:version]
+  server:                true,
+  root:                  ".",
+  version:               Mix.Project.config[:version]
 
 # config :awesome_api_v2, AwesomeApiV2.Web.Endpoint,
 #   http: [
