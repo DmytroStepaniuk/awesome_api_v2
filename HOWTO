@@ -54,5 +54,15 @@ curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Desktop/veslo2.png" --header
 curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"631a07e6-d483-4bef-9d22-bc13a2da9aaa\"" "http://localhost:4000/phoenix/api/profile" | jq .
 
 
+# --------------------------------------------------------------------------
+
+
+import Ecto.Query
+current_user = AwesomeApiV2.Web.User |> limit(1) |> AwesomeApiV2.Repo.one
+AwesomeApiV2.Web.UserView.render("show.json", %{ user: current_user })
+
+
+AwesomeApiV2.Web.User.Avatar.url({ current_user.avatar_file_name, current_user}, :medium)
+
 
 
