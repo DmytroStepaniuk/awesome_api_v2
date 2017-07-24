@@ -25,3 +25,6 @@ dump.rdb
 .deliver/releases/
 
 priv/static
+
+# For avatars testing purposes
+users/
