@@ -1,7 +1,7 @@
-# defmodule AwesomeApiV2.Repo.Migrations.CreateAwesomeApiV2.ChatUsers do
-#   use Ecto.Migration
+defmodule AwesomeApiV2.Repo.Migrations.CreateAwesomeApiV2.ChatUsers do
+  use Ecto.Migration
 
-#   def change do
+  def change do
 #     create table(:chat_users) do
 #       add :chat_id, references(:chats, on_delete: :nothing)
 #       add :user_id, references(:users, on_delete: :nothing)
@@ -14,5 +14,5 @@
 #       timestamps([{:inserted_at, :created_at}])
 #     end
 
-#   end
-# end
+  end
+end
