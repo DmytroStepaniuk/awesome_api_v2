@@ -13,7 +13,8 @@ defmodule AwesomeApiV2.ProfileControllerSpec do
         id:         34,
         email:      "user@example.com",
         first_name: "first_name",
-        last_name:  "last_name"
+        last_name:  "last_name",
+        created_at: NaiveDateTime.utc_now
       }
     end
 
