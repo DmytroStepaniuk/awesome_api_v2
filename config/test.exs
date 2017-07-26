@@ -14,7 +14,7 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   adapter:    Ecto.Adapters.Postgres,
   # username: "postgres",
   # password: "postgres",
-  database:   "awesome_api_v2_test",
+  database:   "mlsdev-chat_test",
   hostname:   "localhost",
   pool:       Ecto.Adapters.SQL.Sandbox
 
