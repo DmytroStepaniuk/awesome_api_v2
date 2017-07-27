@@ -17,6 +17,8 @@ defmodule AwesomeApiV2.Web.User do
     has_many :chat_users,         AwesomeApiV2.Web.ChatUser
     has_many :chats,              through: [:chat_users, :chat]
 
+    has_many :auth_tokens,        AwesomeApiV2.Web.AuthToken
+
     field :username,              :string
     field :email,                 :string
     field :first_name,            :string

@@ -12,9 +12,27 @@ defmodule AwesomeApiV2.Web.Builders.Changesets.CreateUserChangesetBuilder do
       |> Ecto.Changeset.validate_required([:email, :first_name, :password])
       |> Ecto.Changeset.unique_constraint(:email)
       |> put_password_hash
+      |> generate_session_for_user
   end
 
   defp permitted_params do
     [:email, :first_name, :last_name, :password, :password_confirmation, :username]
+  end
+
+  #
+  # RPIVATE METHODS
+  #
+  defp generate_session_for_user(changeset) do
+    case changeset do
+      %Ecto.Changeset{ valid?: true } ->
+        Ecto.Changeset.put_assoc(
+          changeset,
+          :auth_tokens,
+          [
+            %AwesomeApiV2.Web.AuthToken{ value: SecureRandom.urlsafe_base64 }
+          ]
+        )
+      _ -> changeset
+    end
   end
 end

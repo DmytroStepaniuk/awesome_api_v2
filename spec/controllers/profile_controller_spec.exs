@@ -7,6 +7,8 @@
 defmodule AwesomeApiV2.ProfileControllerSpec do
   use ESpec.Phoenix, controller: AwesomeApiV2.Web.ProfileController
 
+  import Logger
+
   describe "show.json" do
     let :current_user do
       %AwesomeApiV2.Web.User{
@@ -66,8 +68,33 @@ defmodule AwesomeApiV2.ProfileControllerSpec do
   end
 
   describe "create.json" do
-    #
-    # ...
-    #
+    let :conn do
+      build_conn()
+        |> put_req_header("accept", "application/json")
+    end
+
+    let :response do
+      conn()
+        |> post( profile_path(conn(), :create), [
+          user: %{
+            first_name: Faker.Name.first_name,
+            last_name:  Faker.Name.last_name,
+            email:      Faker.Internet.email,
+            password:   SecureRandom.urlsafe_base64(3)
+          }
+        ]
+      )
+    end
+
+    it "status should be ok", do: expect(response().status).to eq 200
+
+    it "lets check the response" do
+      profile = json_response(response(), 200)
+
+      expect profile["id"]         |> to(eq current_user().id)
+      expect profile["email"]      |> to(eq current_user().email)
+      expect profile["first_name"] |> to(eq current_user().first_name)
+      expect profile["last_name"]  |> to(eq current_user().last_name)
+    end
   end
 end

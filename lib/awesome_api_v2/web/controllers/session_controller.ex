@@ -10,7 +10,7 @@ defmodule AwesomeApiV2.Web.SessionController do
 
     cond do
       user && checkpw(user_params["password"], user.password_digest) ->
-        session_changeset = AuthToken.create_changeset(%Session{}, %{user_id: user.id})
+        session_changeset = AuthToken.create_changeset(%AuthToken{}, %{user_id: user.id})
 
         {:ok, session} = Repo.insert(session_changeset)
 

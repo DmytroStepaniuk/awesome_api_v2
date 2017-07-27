@@ -16,11 +16,11 @@ defmodule AwesomeApiV2.Web.ProfileController do
       #
       # actualy is  -->   %{send_welcome_email: send_welcome_email, user: user}
       #
-      { :ok, %{user: user} } ->
+      { :ok, %{ user: user } } ->
         conn
         |> put_status(:created)
         |> put_resp_header("location", profile_path(conn, :show))
-        |> render(AwesomeApiV2.Web.UserView, "profile.json", user: conn.assigns.current_user)
+        |> render(AwesomeApiV2.Web.UserView, "profile_with_session.json", user: user)
       {:error, :user, changeset, %{}} ->
         conn
         |> put_status(:unprocessable_entity)

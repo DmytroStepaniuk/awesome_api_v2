@@ -43,6 +43,15 @@ defmodule AwesomeApiV2.Web.UserView do
     }
   end
 
+  def render("profile_with_session.json", %{ user: user }) do
+    %{
+      user:    render("profile.json", %{ user: user }),
+      session: %{
+        value: List.first(user.auth_tokens).value
+      }
+    }
+  end
+
   defp render_user_avatar(user) do
     case user.avatar_file_name do
       nil     -> nil

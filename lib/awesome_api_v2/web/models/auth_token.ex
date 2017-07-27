@@ -2,10 +2,11 @@ defmodule AwesomeApiV2.Web.AuthToken do
   use AwesomeApiV2.Web, :model
 
   schema "auth_tokens" do
+    belongs_to :user,       AwesomeApiV2.Web.User
+
     field      :value,      :string
     field      :push_token, :string
     field      :online,     :boolean, default: false
-    belongs_to :user,       AwesomeApiV2.Web.User
 
     timestamps([{ :inserted_at, :created_at }])
   end
