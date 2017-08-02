@@ -8,7 +8,7 @@ defmodule AwesomeApiV2.Mixfile do
     [
       app:             :awesome_api_v2,
       version:         @project_version,
-      elixir:          "~> 1.5",
+      elixir:          "~> 1.4",
       elixirc_paths:   elixirc_paths(Mix.env),
       compilers:       [:phoenix, :gettext] ++ Mix.compilers,
       build_embedded:  Mix.env == :prod,
