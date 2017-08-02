@@ -9,6 +9,7 @@ fi
 _environment="$1"
 
 if [ "$_environment" = "production" ]; then
+  mix deps.clean --all && mix deps.get
   mix edeliver build release
   mix edeliver deploy release to production
   mix edeliver restart production
@@ -19,6 +20,7 @@ if [ "$_environment" = "production" ]; then
 fi
 
 if [ "$_environment" = "staging" ]; then
+  mix deps.clean --all && mix deps.get
   mix edeliver build release --branch=staging --mix-env=staging
   mix edeliver deploy release to staging --mix-env=staging
   mix edeliver restart staging --mix-env=staging
