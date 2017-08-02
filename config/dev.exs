@@ -51,4 +51,4 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   #
   # resolve conflicts with rails
   #
-  migration_source: "schema_migrations"
+  migration_source: "phoenix_schema_migrations"
