@@ -40,6 +40,8 @@ defmodule AwesomeApiV2.Web.Router do
   end
 
   scope "/phoenix/api/swagger" do
+    pipe_through :api
+
     forward "/", PhoenixSwagger.Plug.SwaggerUI, otp_app: :awesome_api_v2, swagger_file: "swagger.json"
   end
 
