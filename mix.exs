@@ -8,7 +8,7 @@ defmodule AwesomeApiV2.Mixfile do
     [
       app:             :awesome_api_v2,
       version:         @project_version,
-      elixir:          "~> 1.4",
+      elixir:          "~> 1.5",
       elixirc_paths:   elixirc_paths(Mix.env),
       compilers:       [:phoenix, :gettext] ++ Mix.compilers,
       build_embedded:  Mix.env == :prod,
@@ -75,6 +75,7 @@ defmodule AwesomeApiV2.Mixfile do
         :arc,
         :arc_ecto,
         :amqp
+        # :ex_machina
       ]
     ]
   end
@@ -125,7 +126,11 @@ defmodule AwesomeApiV2.Mixfile do
       {:espec_phoenix,       ">= 0.0.0", only: :test},# ESpec.Phoenix is a lightweight wrapper around ESpec which brings BDD to Phoenix web framework.
       # {:decorator,           ">= 0.0.0"}              # A function decorator is a "@decorate" annotation that is put just before a function definition
       {:faker,               ">= 0.0.0", only: :test},
-      {:bcrypt_elixir,       ">= 0.0.0"}
+      {:bcrypt_elixir,       ">= 0.0.0"},
+      #
+      # TODO: delme ?!
+      #
+      {:ex_machina,          ">= 0.0.0", only: :test} # ExMachina makes it easy to create test data and associations
     ]
   end
 
