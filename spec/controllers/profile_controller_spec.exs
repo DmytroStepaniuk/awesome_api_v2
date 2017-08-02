@@ -6,20 +6,18 @@
 
 defmodule AwesomeApiV2.ProfileControllerSpec do
   use ESpec.Phoenix, controller: AwesomeApiV2.Web.ProfileController
-
-  import Logger
+import Logger
+  let :current_user do
+    %AwesomeApiV2.Web.User{
+      id:       34,
+      email:      Faker.Internet.email,
+      first_name: Faker.Name.first_name,
+      last_name:  Faker.Name.last_name,
+      created_at: NaiveDateTime.utc_now
+    }
+  end
 
   describe "show.json" do
-    let :current_user do
-      %AwesomeApiV2.Web.User{
-        id:         34,
-        email:      "user@example.com",
-        first_name: "first_name",
-        last_name:  "last_name",
-        created_at: NaiveDateTime.utc_now
-      }
-    end
-
     context "user is authorized" do
       let :conn do
         build_conn()
@@ -67,34 +65,79 @@ defmodule AwesomeApiV2.ProfileControllerSpec do
     end
   end
 
-  describe "create.json" do
+  describe "create.json [sucess]" do
     let :conn do
       build_conn()
         |> put_req_header("accept", "application/json")
     end
 
+    let :password do
+      SecureRandom.urlsafe_base64(3)
+    end
+
+    let :params do
+      %{
+        first_name:            Faker.Name.first_name,
+        last_name:             Faker.Name.last_name,
+        email:                 Faker.Internet.email,
+        password:              password(),
+        password_confirmation: password()
+      }
+    end
+
     let :response do
       conn()
         |> post( profile_path(conn(), :create), [
-          user: %{
-            first_name: Faker.Name.first_name,
-            last_name:  Faker.Name.last_name,
-            email:      Faker.Internet.email,
-            password:   SecureRandom.urlsafe_base64(3)
-          }
+          user: params()
         ]
       )
     end
 
-    it "status should be ok", do: expect(response().status).to eq 200
+    it "status should be ok", do: expect(response().status).to eq 201
 
     it "lets check the response" do
-      profile = json_response(response(), 200)
+      profile = json_response(response(), 201)
 
-      expect profile["id"]         |> to(eq current_user().id)
-      expect profile["email"]      |> to(eq current_user().email)
-      expect profile["first_name"] |> to(eq current_user().first_name)
-      expect profile["last_name"]  |> to(eq current_user().last_name)
+      expect profile["user"]["id"]         |> to_not(be_nil())
+      expect profile["user"]["email"]      |> to(eq params().email)
+      expect profile["user"]["first_name"] |> to(eq params().first_name)
+      expect profile["user"]["last_name"]  |> to(eq params().last_name)
+      expect profile["user"]["created_at"] |> to_not(be_nil())
+      expect profile["user"]["password"]   |> to(be_nil())
+    end
+  end
+
+  describe "create.json [errors]" do
+    let :conn do
+      build_conn()
+        |> put_req_header("accept", "application/json")
+    end
+
+    let :params do
+      %{
+        first_name:            Faker.Name.first_name,
+        last_name:             Faker.Name.last_name,
+        email:                 nil,
+        password:              SecureRandom.urlsafe_base64(3),
+        password_confirmation: SecureRandom.urlsafe_base64(3)
+      }
+    end
+
+    let :response do
+      conn()
+        |> post( profile_path(conn(), :create), [
+          user: params()
+        ]
+      )
+    end
+
+    it "status should be ok", do: expect(response().status).to eq 422
+
+    let :errors, do: json_response response(), 422
+
+    it "lets check the response" do
+      expect errors()["errors"]["email"]                 |> to_not(be_nil())
+      expect errors()["errors"]["password_confirmation"] |> to_not(be_nil())
     end
   end
 end
