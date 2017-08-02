@@ -1,14 +1,14 @@
 defmodule AwesomeApiV2.Mixfile do
   use Mix.Project
 
-  @project_version "0.0.12"
+  @project_version "0.0.13"
   @project_url     "no url lol :D"
 
   def project do
     [
       app:             :awesome_api_v2,
       version:         @project_version,
-      elixir:          "~> 1.4",
+      elixir:          "~> 1.5",
       elixirc_paths:   elixirc_paths(Mix.env),
       compilers:       [:phoenix, :gettext] ++ Mix.compilers,
       build_embedded:  Mix.env == :prod,
