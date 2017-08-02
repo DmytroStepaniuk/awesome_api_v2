@@ -11,13 +11,19 @@ config :logger, level: :warn
 
 # Configure your database
 config :awesome_api_v2, AwesomeApiV2.Repo,
-  adapter:    Ecto.Adapters.Postgres,
-  # username: "postgres",
-  # password: "postgres",
-  database:   "mlsdev-chat_test",
-  hostname:   "localhost",
-  pool:       Ecto.Adapters.SQL.Sandbox
+  adapter:          Ecto.Adapters.Postgres,
+  # username:       "postgres",
+  # password:       "postgres",
+  database:         "mlsdev-chat_test",
+  hostname:         "localhost",
+  pool:             Ecto.Adapters.SQL.Sandbox,
+  migration_source: "phoenix_schema_migrations"
 
 # comeonin allows us to speed up our tests by turning down the encryption
 config :comeonin, :bcrypt_log_rounds, 4
 config :comeonin, :pbkdf2_rounds, 1
+
+# SMTP
+config :awesome_api_v2, AwesomeApiV2.Mailer,
+  adapter:  Bamboo.TestAdapter
+
