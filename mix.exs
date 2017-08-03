@@ -107,7 +107,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:bamboo_smtp,         ">= 0.0.0"},             # smtp
       {:scrivener_ecto,      ">= 0.0.0"},             # ?
       {:edeliver,            ">= 0.0.0"},             # deployment (rel/config.exs)
-      {:distillery,          ">= 0.0.0", warn_missing: false}, # mix release
+      {:distillery,          ">= 0.0.0", warn_missing: false, runtime: false}, # mix release
       {:arc,                 ">= 0.0.0"},             # image processing and storing
       {:arc_ecto,            ">= 0.0.0"},             # deals with attachments inside ecto model
       {:ex_aws,              ">= 0.0.0"},             # aws client
@@ -119,6 +119,9 @@ defmodule AwesomeApiV2.Mixfile do
       {:poison,              ">= 0.0.0", override: true}, # Poison is a new JSON library for Elixir focusing on wicked-fast speed without sacrificing simplicity, completeness, or correctness.
       {:sweet_xml,           ">= 0.0.0"},             # some depency?
       {:inflex,              ">= 0.0.0"},             # An Elixir library for handling word inflections.
+      #
+      # FIXME :(
+      #
       {:phoenix_swagger,     ">= 0.0.0"},             # super-duper swagger documentation provided by elixir lang O_o
       {:ex_json_schema,      ">= 0.0.0"},             # optional
       {:amqp,                ">= 0.0.0"},             # see lib/mq to check the idea of micro-services architecture
