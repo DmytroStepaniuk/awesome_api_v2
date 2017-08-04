@@ -40,6 +40,13 @@ defmodule AwesomeApiV2.Mixfile do
         ],
       # spec_paths: ["spec"], # by default
       # spec_pattern: "*_spec.exs" # by default
+      docs: [
+        main:   "AwesomeApiV2 & co", # The main page in the docs
+        # logo:   "path/to/logo.png",
+        extras: [
+          "README.md"
+        ]
+      ]
     ]
   end
 
@@ -130,11 +137,12 @@ defmodule AwesomeApiV2.Mixfile do
       {:espec_phoenix,       ">= 0.0.0", only: :test},# ESpec.Phoenix is a lightweight wrapper around ESpec which brings BDD to Phoenix web framework.
       # {:decorator,           ">= 0.0.0"}              # A function decorator is a "@decorate" annotation that is put just before a function definition
       {:faker,               ">= 0.0.0", only: :test},
-      {:bcrypt_elixir,       ">= 0.0.0"}
+      {:bcrypt_elixir,       ">= 0.0.0"},
       #
       # TODO: delme ?!
       #
       # {:ex_machina,          ">= 0.0.0", only: :test} # ExMachina makes it easy to create test data and associations
+      {:ex_doc, "~> 0.14", only: :dev, runtime: false}  # ExDoc is a tool to generate documentation for your Elixir projects.
     ]
   end
 
