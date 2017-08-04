@@ -52,3 +52,6 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   # resolve conflicts with rails
   #
   migration_source: "phoenix_schema_migrations"
+
+config :awesome_api_v2, AwesomeApiV2.Mailer,
+  adapter: Bamboo.LocalAdapter
