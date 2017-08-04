@@ -33,13 +33,14 @@ defmodule AwesomeApiV2.Web.UserView do
 
   def render("profile.json", %{ user: user }) do
     %{
-      id:         user.id,
-      email:      user.email,
-      first_name: user.first_name,
-      last_name:  user.last_name,
-      username:   user.username,
-      avatar:     render_user_avatar(user),
-      created_at: NaiveDateTime.to_iso8601(user.created_at)
+      id:                   user.id,
+      email:                user.email,
+      first_name:           user.first_name,
+      last_name:            user.last_name,
+      username:             user.username,
+      avatar:               render_user_avatar(user),
+      unreaded_chats_count: 0,
+      created_at:           NaiveDateTime.to_iso8601(user.created_at)
     }
   end
 
