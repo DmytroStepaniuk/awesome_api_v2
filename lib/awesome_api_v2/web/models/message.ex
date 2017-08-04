@@ -2,6 +2,8 @@ defmodule AwesomeApiV2.Web.Message do
   use AwesomeApiV2.Web, :model
   use Arc.Ecto.Schema
 
+  # @before_compile @on_definition @after_compile
+
   schema "messages" do
     belongs_to :chat,           AwesomeApiV2.Web.User
     belongs_to :author,         AwesomeApiV2.Web.User
@@ -12,7 +14,10 @@ defmodule AwesomeApiV2.Web.Message do
     field :system_message_kind, :integer
     field :text,                :string
 
-    timestamps([{:inserted_at, :created_at}])
+    timestamps([
+      {:inserted_at, :created_at},
+      {:updated_at,  :updated_at}
+    ])
   end
 
   @doc """
