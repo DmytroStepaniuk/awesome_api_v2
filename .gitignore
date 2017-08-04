@@ -30,3 +30,6 @@ priv/static
 users/
 
 cover/
+
+# Ignore ex_doc stuff
+doc/
