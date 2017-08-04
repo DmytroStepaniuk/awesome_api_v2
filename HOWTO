@@ -27,6 +27,14 @@ curl -X PATCH --header "Content-Type: application/json" --header "Authorization:
 }" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
 
+
+curl -X PATCH --header "Content-Type: application/json" --header "Authorization: Token token=\"NEcydTBXY2gwS3dVc041TTRVL3NTUT09\""  --header "Accept: application/json" -d "{
+    \"push_token\": \"123123123\",
+    \"device_type\": \"ios\"
+}" "http://localhost:4000/phoenix/api/session" | jq .
+
+
+
 curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" "http://localhost:4000/api/users" | jq .
 
 
