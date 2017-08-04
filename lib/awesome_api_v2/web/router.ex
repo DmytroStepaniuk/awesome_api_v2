@@ -32,7 +32,7 @@ defmodule AwesomeApiV2.Web.Router do
 
     resources "/profile",  ProfileController, only: [:create, :update, :show],            singleton: true
 
-    resources "/session",  SessionController, only: [:create, :delete],                   singleton: true
+    resources "/session",  SessionController, only: [:create, :update, :delete],          singleton: true
 
     resources "/chats", ChatController do
       resources "/messages", MessageController, only: [:index, :create]
