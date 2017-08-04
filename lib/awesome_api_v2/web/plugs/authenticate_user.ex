@@ -33,11 +33,11 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
      end
   end
 
-  @doc """
-    Parse two different type of authorization value.
-    Authorization: Token token="blablabla"
-    Authorization: Bearer "blablabla"
-  """
+  #
+  # Parse two different type of authorization value.
+  # Authorization: Token token="blablabla"
+  # Authorization: Bearer "blablabla"
+  #
   defp parse_token(["Token token=" <> token]), do: { :ok, String.replace(token, "\"", "") }
   defp parse_token(["Bearer " <> token]),      do: { :ok, String.replace(token, "\"", "") }
   defp parse_token(_no_token_provided),        do: :error
