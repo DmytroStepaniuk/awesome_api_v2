@@ -4,9 +4,10 @@ defmodule AwesomeApiV2.Web.AuthToken do
   schema "auth_tokens" do
     belongs_to :user,       AwesomeApiV2.Web.User
 
-    field      :value,      :string
-    field      :push_token, :string
-    field      :online,     :boolean, default: false
+    field      :value,       :string
+    field      :push_token,  :string
+    field      :device_type, :string
+    field      :online,      :boolean, default: false
 
     timestamps([{ :inserted_at, :created_at }])
   end

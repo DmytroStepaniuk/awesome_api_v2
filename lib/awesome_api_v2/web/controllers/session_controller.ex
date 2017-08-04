@@ -6,7 +6,9 @@ defmodule AwesomeApiV2.Web.SessionController do
   import Comeonin.Bcrypt, only: [checkpw: 2, dummy_checkpw: 0]
 
   plug AwesomeApiV2.Web.AuthenticateUser when action in [:update, :delete]
-import Logger
+
+  # plug :scrub_params, "session"          when action in [:update] # have to be used
+
   def create(conn, %{"user" => user_params}) do
     user = Repo.get_by(User, email: user_params["email"])
 
@@ -31,9 +33,23 @@ import Logger
     end
   end
 
-  def delete(conn, _) do
-    Logger.debug inspect conn.assigns
+  def update(conn, session_params) do
+    result = AwesomeApiV2.Web.Builders.Changesets.UpdateSessionChangesetBuilder.build(
+      conn.assigns.current_session,
+      session_params
+    ) |> AwesomeApiV2.Repo.update
 
+    case result do
+      {:ok, session} ->
+        send_resp(conn, :ok, "")
+      {:error, changeset} ->
+        conn
+        |> put_status(:unprocessable_entity)
+        |> render(AwesomeApiV2.Web.ChangesetView, "error.json", changeset: changeset)
+    end
+  end
+
+  def delete(conn, _) do
     with {:ok, session} <- Repo.delete(conn.assigns.current_session) do
       send_resp(conn, :no_content, "")
     end

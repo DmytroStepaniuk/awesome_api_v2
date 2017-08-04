@@ -15,6 +15,9 @@ defmodule AwesomeApiV2.Web.Profile do
     AwesomeApiV2.Repo.transaction multi
   end
 
+  @doc """
+  Update current user. Not sure that it should be factory at all, so, TODO - decide how to perform it in better way.
+  """
   def update(conn, user, profile_params \\ :empty) do
     AwesomeApiV2.Web.Builders.Changesets.UpdateUserChangesetBuilder.build(user, profile_params) |> AwesomeApiV2.Repo.update
   end
