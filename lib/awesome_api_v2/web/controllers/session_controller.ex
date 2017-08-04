@@ -5,8 +5,8 @@ defmodule AwesomeApiV2.Web.SessionController do
 
   import Comeonin.Bcrypt, only: [checkpw: 2, dummy_checkpw: 0]
 
-  plug AwesomeApiV2.Web.AuthenticateUser when action in [:update, :destroy]
-
+  plug AwesomeApiV2.Web.AuthenticateUser when action in [:update, :delete]
+import Logger
   def create(conn, %{"user" => user_params}) do
     user = Repo.get_by(User, email: user_params["email"])
 
@@ -31,7 +31,9 @@ defmodule AwesomeApiV2.Web.SessionController do
     end
   end
 
-  def destroy(conn, _) do
+  def delete(conn, _) do
+    Logger.debug inspect conn.assigns
+
     with {:ok, session} <- Repo.delete(conn.assigns.current_session) do
       send_resp(conn, :no_content, "")
     end
