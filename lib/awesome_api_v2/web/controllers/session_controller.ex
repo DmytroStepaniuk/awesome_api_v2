@@ -14,7 +14,10 @@ defmodule AwesomeApiV2.Web.SessionController do
 
     cond do
       user && checkpw(user_params["password"], user.password_digest) ->
-        {:ok, session} = AuthToken.create_changeset(%AuthToken{}, %{user_id: user.id}) |> Repo.insert
+        auth_token_params = %{ user_id: user.id }
+
+        {:ok, session} = \
+          AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder(auth_token_params) |> Repo.insert
 
         conn
           |> put_status(:created)

@@ -1,3 +1,16 @@
 defmodule AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder do
-  alias AwesomeApiV2.Web.AuthToken
+  @moduledoc """
+    Module that is dedicated to build create changeset for AuthToken (Session) model
+  """
+
+  @shortdoc "AuthToken create changeset builder"
+
+  @doc """
+  Builds a changeset based on the `struct` and `params`.
+  """
+  def build(params \\ %{}) do
+    %AwesomeApiV2.Web.AuthToken{}
+    |> changeset(params)
+    |> put_change(:value, SecureRandom.urlsafe_base64())
+  end
 end
