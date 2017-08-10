@@ -1,3 +1,6 @@
+## 0.1.3
+  * first `policy` implementation
+
 ## 0.1.2
   * yep, `hackney` still broken
 
