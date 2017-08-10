@@ -41,6 +41,7 @@ defmodule AwesomeApiV2.Web.User do
     #
     field :avatar_updated_at,     Ecto.DateTime
 
+    # https://github.com/elixir-ecto/ecto/blob/v2.1.6/lib/ecto/schema.ex#L470
     timestamps([
       {:inserted_at, :created_at},
       {:updated_at,  :updated_at},
