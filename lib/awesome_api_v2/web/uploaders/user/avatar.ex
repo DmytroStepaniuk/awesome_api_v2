@@ -43,25 +43,25 @@ defmodule AwesomeApiV2.Web.User.Avatar do
   def storage_dir(style, { file, legacy }) do
     case legacy do
       %AwesomeApiV2.Web.User{} -> paperclip_url(style, legacy)
-      _                        -> _avatar_url_hash(style, legacy)
+      # _                        -> _avatar_url_hash(style, legacy)
     end
   end
 
-  defp _avatar_url_hash(style, legacy) do
-    ecto_date = case Mix.env do
-      :dev   -> legacy.created_at
-      :prod  -> legacy.created_at
-      :test  -> legacy.inserted_at
-    end
+  # defp _avatar_url_hash(style, legacy) do
+  #   ecto_date = case Mix.env do
+  #     :dev   -> legacy.created_at
+  #     :prod  -> legacy.created_at
+  #     :test  -> legacy.inserted_at
+  #   end
 
-    timestamp = AwesomeApiV2.Web.User.to_timestamp(ecto_date)
+  #   timestamp = AwesomeApiV2.Web.User.to_timestamp(ecto_date)
 
-    hash = "users/avatars/#{ legacy.id }/#{ style }/#{ timestamp }"
-      # |> _encode
-      |> String.downcase
+  #   hash = "users/avatars/#{ legacy.id }/#{ style }/#{ timestamp }"
+  #     # |> _encode
+  #     |> String.downcase
 
-    "users/#{ hash }/#{ legacy.id }/#{ style }"
-  end
+  #   "users/#{ hash }/#{ legacy.id }/#{ style }"
+  # end
 
   def paperclip_url(style, legacy) do
     coded = _storage_dir(style, legacy)

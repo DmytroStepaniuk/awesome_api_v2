@@ -12,9 +12,13 @@ defmodule AwesomeApiV2.Web.Chat do
 
     field :last_message_at, Ecto.DateTime
     field :name,            :string
-    field :private,         :boolean, default: false
+    # field :private,         :boolean, default: false
 
-    timestamps([{:inserted_at, :created_at}])
+    timestamps([
+      {:inserted_at, :created_at},
+      {:updated_at,  :updated_at},
+      {:type,        Ecto.DateTime}
+    ])
   end
 end
 

@@ -43,7 +43,8 @@ defmodule AwesomeApiV2.Web.User do
 
     timestamps([
       {:inserted_at, :created_at},
-      {:updated_at,  :updated_at}
+      {:updated_at,  :updated_at},
+      {:type,        Ecto.DateTime}
     ])
   end
 
@@ -72,6 +73,8 @@ end
 # import Ecto.Query
 
 # r = AwesomeApiV2.Web.User |> where([users], users.id == ^1) |> preload([:chats]) |> AwesomeApiV2.Repo.one
+
+# r = AwesomeApiV2.Web.User |> where([users], users.id == ^1) |> AwesomeApiV2.Repo.one
 
 # r = AwesomeApiV2.Web.User |> where([users], users.id == ^1) |> AwesomeApiV2.Repo.one
 
