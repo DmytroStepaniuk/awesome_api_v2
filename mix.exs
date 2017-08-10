@@ -119,7 +119,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:arc_ecto,            ">= 0.0.0"},             # deals with attachments inside ecto model
       {:ex_aws,              ">= 0.0.0"},             # aws client
       # {:hackney,             ">= 0.0.0"},             # used by bamboo
-      {:hackney,             "== 1.8.0", override: true},
+      {:hackney,             "== 1.8.0", override: true}, # workaround for some problem TODO: check me later
       #
       # ATTENTION! overrided!
       #
