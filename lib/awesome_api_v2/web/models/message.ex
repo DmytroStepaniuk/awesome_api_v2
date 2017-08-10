@@ -4,25 +4,6 @@ defmodule AwesomeApiV2.Web.Message do
 
   import AwesomeApiV2.Web.EnumsHelper
 
-  # @before_compile @on_definition @after_compile
-
-  schema "messages" do
-    belongs_to :chat,           AwesomeApiV2.Web.User
-    belongs_to :author,         AwesomeApiV2.Web.User
-
-    has_many :message_users,    AwesomeApiV2.Web.MessageUser
-
-    field :kind,                :integer, default: 0
-    field :system_message_kind, :integer
-    field :text,                :string
-
-    timestamps([
-      {:inserted_at, :created_at},
-      {:updated_at,  :updated_at},
-      {:type,        Ecto.DateTime}
-    ])
-  end
-
   enum "kind" do
     %{
       text:   1,
@@ -41,14 +22,24 @@ defmodule AwesomeApiV2.Web.Message do
     }
   end
 
-  @doc """
-  Builds a changeset based on the `struct` and `params`.
-  """
-  def changeset(params \\ %{}) do
-    %AwesomeApiV2.Web.Message{}
-      |> cast(params, [:text])
+  schema "messages" do
+    belongs_to :chat,           AwesomeApiV2.Web.User
+    belongs_to :author,         AwesomeApiV2.Web.User
+
+    has_many :message_users,    AwesomeApiV2.Web.MessageUser
+
+    field :kind,                :integer, default: 0
+    field :system_message_kind, :integer
+    field :text,                :string
+
+    timestamps([
+      {:inserted_at, :created_at},
+      {:updated_at,  :updated_at},
+      {:type,        Ecto.DateTime}
+    ])
   end
 end
 
 # import Ecto.Query
+
 # r = AwesomeApiV2.Web.Message |> limit(1) |> AwesomeApiV2.Repo.one

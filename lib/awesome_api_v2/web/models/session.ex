@@ -5,22 +5,11 @@ defmodule AwesomeApiV2.Web.Session do
     field      :value, :string
     belongs_to :user,  AwesomeApiV2.Web.User
 
-    # timestamps([{:inserted_at, :created_at}])
-  end
-
-  @doc """
-  Builds a changeset based on the `struct` and `params`.
-  """
-  def changeset(struct, params \\ %{}) do
-    struct
-    |> cast(params, [:value, :user_id])
-    |> validate_required([:user_id])
-  end
-
-  def create_changeset(struct, params \\ %{}) do
-    struct
-    |> changeset(params)
-    |> put_change(:value, SecureRandom.urlsafe_base64())
+    timestamps([
+      {:inserted_at, :created_at},
+      {:updated_at,  :updated_at},
+      {:type,        Ecto.DateTime}
+    ])
   end
 end
 

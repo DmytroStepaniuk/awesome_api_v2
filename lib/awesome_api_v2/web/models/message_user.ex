@@ -9,6 +9,12 @@ defmodule AwesomeApiV2.Web.MessageUser do
     field :deleted,             :boolean, default: false
     field :status,              :integer, default: 0
 
-    timestamps([{:inserted_at, :created_at}])
+    timestamps([
+      {:inserted_at, :created_at},
+      {:updated_at,  :updated_at},
+      {:type,        Ecto.DateTime}
+    ])
   end
 end
+
+

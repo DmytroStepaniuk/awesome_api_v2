@@ -9,7 +9,11 @@ defmodule AwesomeApiV2.Web.AuthToken do
     field      :device_type, :string
     field      :online,      :boolean, default: false
 
-    timestamps([{ :inserted_at, :created_at }])
+    timestamps([
+      {:inserted_at, :created_at},
+      {:updated_at,  :updated_at},
+      {:type,        Ecto.DateTime}
+    ])
   end
 
   @doc """
