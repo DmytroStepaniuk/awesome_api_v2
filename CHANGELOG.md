@@ -12,7 +12,7 @@ Sorry about missing versions :(
 * Sockets dancing
 * Swagger dancing
 * Project configuration dancing
-* [`ESpec`](https://youtu.be/WXv31OmnKqQ?t=1m13s)
+* [`ESpec`](https://youtu.be/WXv31OmnKqQ?t=1m14s)
 * Attachment processing O_o - wheeeehooo - it works!!
 * Ecto searchers o_O
 * Lots of ideas that dont work actually
