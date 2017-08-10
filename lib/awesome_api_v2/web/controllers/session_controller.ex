@@ -17,7 +17,7 @@ defmodule AwesomeApiV2.Web.SessionController do
         auth_token_params = %{ user_id: user.id }
 
         {:ok, session} = \
-          AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder(auth_token_params) |> Repo.insert
+          AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder.build(auth_token_params) |> Repo.insert
 
         conn
           |> put_status(:created)
