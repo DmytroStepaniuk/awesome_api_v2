@@ -11,7 +11,8 @@ defmodule AwesomeApiV2.Web.UserController do
     collection = AwesomeApiV2.Web.UserSearcher.search_by(conn, params)
 
     render(
-      conn, "index.json",
+      conn,
+      "index.json",
       collection:    collection.entries,
       page_number:   collection.page_number,
       page_size:     collection.page_size,

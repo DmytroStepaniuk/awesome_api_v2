@@ -1,7 +1,7 @@
 ## 0.0.15 :tada:
 
   * New idea about builders - AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder
-  *
+  * Tiny cleaning
 
 ## 0.0.14 :tada:
 
