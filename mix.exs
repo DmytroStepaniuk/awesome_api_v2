@@ -112,7 +112,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:exq_ui,              ">= 0.0.0"},             # web ui for exq
       {:bamboo,              ">= 0.0.0"},             # smtp
       {:bamboo_smtp,         ">= 0.0.0"},             # smtp
-      {:scrivener_ecto,      ">= 0.0.0"},             # ?
+      {:scrivener_ecto,      ">= 0.0.0"},             # Scrivener.Ecto allows you to paginate your Ecto queries with Scrivener.
       {:edeliver,            ">= 0.0.0"},             # deployment (rel/config.exs)
       {:distillery,          ">= 0.0.0", warn_missing: false, runtime: false}, # mix release
       {:arc,                 ">= 0.0.0"},             # image processing and storing
