@@ -1,6 +1,6 @@
 ## 0.1.0 :tada:
 
-  * New idea about builders - AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder
+  * New idea about builders - `AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder`
   * Tiny cleaning
   * Finally v0.1.0
 
