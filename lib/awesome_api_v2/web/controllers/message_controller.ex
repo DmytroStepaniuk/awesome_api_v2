@@ -3,38 +3,21 @@ defmodule AwesomeApiV2.Web.MessageController do
 
   plug AwesomeApiV2.Web.AuthenticateUser
 
+  plug AwesomeApiV2.Web.Policies.MessagesPolicy when action in [:index]
+
   action_fallback AwesomeApiV2.Web.FallbackController
 
   def index(conn, params) do
-    current_user = conn.assigns.current_user
-
-    chat_user = AwesomeApiV2.Web.Finders.ChatUserFinder.find_user_chat_by params["chat_id"], current_user.id
-
-    case chat_user do
-      nil ->
-        conn
-        |> put_status(403)
-        |> render(AwesomeApiV2.Web.ErrorView, "403.json", %{message: "You are not able to get messages from this chat."})
-
-      %AwesomeApiV2.Web.ChatUser{} ->
-        render(conn, "index.json", messages: collection(conn, params, current_user.id))
-    end
+    render(conn, "index.json", messages: collection(conn, params, conn.assigns.current_user.id))
   end
 
   def create(conn, params) do
-    chat_user = AwesomeApiV2.Web.Finders.ChatUserFinder.find_user_chat_by params["chat_id"], conn.assigns.current_user.id
-
-    #
-    # should be implemented like a `policy` :\
-    #
-    case chat_user do
-      nil ->
-        conn
-        |> put_status(403)
-        |> render(AwesomeApiV2.Web.ErrorView, "403.json", %{message: "You are not able to create messages to this chat."})
-    end
-
-    case AwesomeApiV2.Web.MessageFactory.create(conn, conn.assigns.current_user, chat_user.chat, params["message"]) do
+    case AwesomeApiV2.Web.MessageFactory.create(
+      conn,
+      conn.assigns.current_user,
+      conn.assigns.current_chat_user.chat,
+      params["message"]
+    ) do
       { :ok, %{message: message} } ->
         conn
         |> put_status(:created)

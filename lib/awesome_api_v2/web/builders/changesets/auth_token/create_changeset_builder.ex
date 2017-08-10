@@ -10,7 +10,7 @@ defmodule AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder 
   """
   def build(params \\ %{}) do
     %AwesomeApiV2.Web.AuthToken{}
-    |> Ecto.Changeset.changeset(params)
+    |> Ecto.Changeset.cast(params, [:push_token, :device_type])
     |> Ecto.Changeset.put_change(:value, SecureRandom.urlsafe_base64())
   end
 end

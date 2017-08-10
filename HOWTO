@@ -45,6 +45,9 @@ curl -X GET --header "Content-Type: application/json" --header "Accept: applicat
 curl -X DELETE --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"WmwweXVwUUt6OXp5ajk5MVhRY2Vhdz09\"" "http://localhost:400/api/phoenix/session" | jq .
 
 
+GET messages
+
+curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"631a07e6-d483-4bef-9d22-bc13a2da9aaa\"" "http://localhost:400/api/chats/1/messages" | jq .
 
 
 curl -X POST --header "Content-Type: application/json" --header "Accept: application/json" -d "{
