@@ -1,3 +1,6 @@
+## 0.1.2
+  * yep, `hackney` still broken
+
 ## 0.1.1 :tada:
 
   * dont lock `hackney` (attempt)
