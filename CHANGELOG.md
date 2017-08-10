@@ -1,3 +1,8 @@
+## 0.1.1 :tada:
+
+  * Comming soon...
+
+
 ## 0.1.0 :tada:
 
   * New idea about builders - `AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder`
