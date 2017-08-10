@@ -2,6 +2,8 @@ defmodule AwesomeApiV2.Web.Message do
   use AwesomeApiV2.Web, :model
   use Arc.Ecto.Schema
 
+  import AwesomeApiV2.Web.EnumsHelper
+
   # @before_compile @on_definition @after_compile
 
   schema "messages" do
@@ -20,6 +22,24 @@ defmodule AwesomeApiV2.Web.Message do
     ])
   end
 
+  enum "kind" do
+    %{
+      text:   1,
+      media:  2,
+      system: 3
+    }
+  end
+
+  enum "system_message_kind" do
+    %{
+      chat_updated:        1,
+      user_left_chat:      2,
+      user_banned:         3,
+      user_joined_chat:    4,
+      users_added_to_chat: 5
+    }
+  end
+
   @doc """
   Builds a changeset based on the `struct` and `params`.
   """
@@ -28,3 +48,6 @@ defmodule AwesomeApiV2.Web.Message do
       |> cast(params, [:text])
   end
 end
+
+# import Ecto.Query
+# r = AwesomeApiV2.Web.Message |> limit(1) |> AwesomeApiV2.Repo.one

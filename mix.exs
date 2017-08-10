@@ -142,7 +142,7 @@ defmodule AwesomeApiV2.Mixfile do
       # TODO: delme ?!
       #
       # {:ex_machina,          ">= 0.0.0", only: :test} # ExMachina makes it easy to create test data and associations
-      {:ex_doc, "~> 0.14", only: :dev, runtime: false}  # ExDoc is a tool to generate documentation for your Elixir projects.
+      {:ex_doc,              ">= 0.0.0", only: :dev, runtime: false} # ExDoc is a tool to generate documentation for your Elixir projects.
     ]
   end
 
