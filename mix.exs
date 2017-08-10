@@ -130,9 +130,6 @@ defmodule AwesomeApiV2.Mixfile do
       {:poison,              ">= 0.0.0", override: true}, # Poison is a new JSON library for Elixir focusing on wicked-fast speed without sacrificing simplicity, completeness, or correctness.
       {:sweet_xml,           ">= 0.0.0"},             # some depency?
       {:inflex,              ">= 0.0.0"},             # An Elixir library for handling word inflections.
-      #
-      # FIXME :(
-      #
       {:phoenix_swagger,     ">= 0.0.0"},             # super-duper swagger documentation provided by elixir lang O_o
       {:ex_json_schema,      ">= 0.0.0"},             # optional
       {:amqp,                ">= 0.0.0"},             # see lib/mq to check the idea of micro-services architecture
