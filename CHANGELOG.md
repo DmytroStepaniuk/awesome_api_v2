@@ -1,6 +1,7 @@
 ## 0.1.1 :tada:
 
-  * Comming soon...
+  * dont lock `hackney` (attempt)
+  * deps updating
 
 
 ## 0.1.0 :tada:
