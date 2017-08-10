@@ -46,9 +46,9 @@ defmodule AwesomeApiV2.Web.UserSocket do
   def id(_socket), do: nil
 
   defp find_user(params) do
-    with token = params["token"],
-      {:ok, session} <- find_session_by_token(token),
-    do: find_user_by_session(session)
+    with token = params["token"], { :ok, session } <- find_session_by_token(token) do
+      find_user_by_session(session)
+    end
   end
 
   defp find_session_by_token(token) do

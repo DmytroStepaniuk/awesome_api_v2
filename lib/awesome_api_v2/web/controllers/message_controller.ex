@@ -22,10 +22,11 @@ defmodule AwesomeApiV2.Web.MessageController do
   end
 
   def create(conn, params) do
-    current_user = conn.assigns.current_user
+    chat_user = AwesomeApiV2.Web.Finders.ChatUserFinder.find_user_chat_by params["chat_id"], conn.assigns.current_user.id
 
-    chat_user = AwesomeApiV2.Web.Finders.ChatUserFinder.find_user_chat_by params["chat_id"], current_user.id
-
+    #
+    # should be implemented like a `policy` :\
+    #
     case chat_user do
       nil ->
         conn
@@ -33,11 +34,11 @@ defmodule AwesomeApiV2.Web.MessageController do
         |> render(AwesomeApiV2.Web.ErrorView, "403.json", %{message: "You are not able to create messages to this chat."})
     end
 
-    case AwesomeApiV2.Web.MessageFactory.create(conn, current_user, chat_user.chat, params["message"]) do
+    case AwesomeApiV2.Web.MessageFactory.create(conn, conn.assigns.current_user, chat_user.chat, params["message"]) do
       { :ok, %{message: message} } ->
         conn
         |> put_status(:created)
-        # |> put_resp_header("location", message_path(conn, :show))
+        # |> put_resp_header("location", message_path(conn, :show)) # isnt needed for api actually
         |> render("show.json", message: message)
       {:error, :message, changeset, %{}} ->
         conn
