@@ -18,7 +18,7 @@
 
 ## 0.0.14 :tada:
 
-First entrie
+First entry
 
 Sorry about missing versions :(
 
