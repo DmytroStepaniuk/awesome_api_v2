@@ -19,6 +19,10 @@ Now you can visit [`localhost:4000`](http://localhost:4000) from your browser.
 
 Ready to run in production? Please [check our deployment guides](http://www.phoenixframework.org/docs/deployment).
 
+## Contribution
+
+Feel free to pull request everything u want
+
 ## Learn more
 
   * Official website: http://www.phoenixframework.org/
@@ -38,3 +42,4 @@ Find out more [here][mlsdev] and don't hesitate to [contact us][contact]!
 
 [mlsdev]: http://mlsdev.com
 [contact]: http://mlsdev.com/contact_us
+
