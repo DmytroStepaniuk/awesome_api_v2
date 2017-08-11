@@ -160,6 +160,9 @@ defmodule AwesomeApiV2.Repo.Migrations.InitialMigration do
         {:updated_at,  :updated_at}
       ])
     end
+
+    create index :recoveries, [:user_id]
+    create index :recoveries, [:code]
   end
 end
 
