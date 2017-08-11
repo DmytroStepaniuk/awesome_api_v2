@@ -1,5 +1,13 @@
 # AwesomeApiV2
 
+## Achtung!
+
+  This project just holds ideas, tools, approaches to build real phoenix-based API.
+
+_
+
+# How to dance with it
+
 To start your Phoenix app:
 
   * Install elixir and phoenix, more details on [`https://elixir-lang.org/install.html#mac-os-x `](https://elixir-lang.org/install.html#mac-os-x ) and [`https://hexdocs.pm/phoenix/installation.html`](https://hexdocs.pm/phoenix/installation.html)
