@@ -78,7 +78,7 @@ defmodule AwesomeApiV2.Repo.Migrations.InitialMigration do
     # chats
     #
     create_if_not_exists table(:chats) do
-      add :last_message_at,     :datetime
+      add :last_message_at,     :naive_datetime
       add :name,                :string
       add :is_private,          :boolean, default: true
       add :avatar_file_name,    :string
@@ -153,7 +153,7 @@ defmodule AwesomeApiV2.Repo.Migrations.InitialMigration do
     create_if_not_exists table(:recoveries) do
       add :code,       :string
       add :user_id,    :serial
-      add :expires_at, :datetime
+      add :expires_at, :naive_datetime
 
       timestamps([
         {:inserted_at, :created_at},
