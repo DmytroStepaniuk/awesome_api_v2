@@ -1,3 +1,6 @@
+## 0.1.4 :tada:
+  * now u can perform phoenix migrations :tada:
+
 ## 0.1.3
   * first `policy` implementation
 
