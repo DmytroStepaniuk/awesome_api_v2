@@ -165,7 +165,3 @@ defmodule AwesomeApiV2.Repo.Migrations.InitialMigration do
     create index :recoveries, [:code]
   end
 end
-
-
-
-
