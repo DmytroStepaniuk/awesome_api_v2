@@ -33,3 +33,5 @@ cover/
 
 # Ignore ex_doc stuff
 doc/
+
+.idea/
