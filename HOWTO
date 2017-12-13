@@ -79,3 +79,21 @@ AwesomeApiV2.Web.User.Avatar.url({ current_user.avatar_file_name, current_user},
 
 
 
+
+
+
+# ---------------------------------------------------------------------------
+
+
+curl -X POST --header "Content-Type: application/json" --header "Authorization: Token token=\"fGcE9sCnD7yd5Q7JWetH89xz\""  --header "Accept: application/json" -d "{
+  \"user\": {
+    \"password\": \"123123123\",
+    \"first_name\": \"string\",
+    \"email\": \"test1@example.com\"
+  }
+}" "http://localhost:3000/api/motor/orders" | jq .
+
+
+
+curl -X POST --header "Content-Type: application/json" --header "Authorization: Token token=\"fGcE9sCnD7yd5Q7JWetH89xz\""  --header "Accept: application/json" "http://localhost:3000/api/external/availability?manufacturer_code=ASD&part_number=123" | jq .
+
