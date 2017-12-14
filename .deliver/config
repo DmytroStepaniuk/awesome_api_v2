@@ -14,6 +14,8 @@ AUTO_VERSION="git-revision+branch-unless-master"
 
 RELEASE_STORE="www-data@chat.mlsdev.com:/srv/nginx/awesome_api_v2/releases"
 
+RELEASE_DIR="/srv/nginx/awesome_api_v2/release"
+
 GIT_CLEAN_PATHS="_build rel priv/generated"
 
 # For *Phoenix* projects, symlink prod.secret.exs to our tmp source
