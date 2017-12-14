@@ -18,13 +18,15 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 
 
 
-curl -X PATCH --header "Content-Type: application/json" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\""  --header "Accept: application/json" -d "{
+curl -X PATCH --header "Content-Type: application/json" --header "Authorization: Token token=\"WEUvbU94UTF2Vm9QSkZvRkMzcjQ3Zz09\""  --header "Accept: application/json" -d "{
   \"user\": {
     \"password\": \"123123123\",
     \"first_name\": \"string\",
     \"email\": \"test1@example.com\"
   }
 }" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
+
+curl -X GET --header "Content-Type: application/json" --header "Authorization: Token token=\"WEUvbU94UTF2Vm9QSkZvRkMzcjQ3Zz09\""  --header "Accept: application/json" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
 
 
@@ -39,7 +41,7 @@ curl -X GET --header "Content-Type: application/json" --header "Accept: applicat
 
 
 
-curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"QzB5QUViMDdtU2c2ZzNNRFk0bGtadz09\"" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
+curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"dnI4M0tnVWdqZXN4ZDlEdE1TaS9vdz09\"" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
 
 curl -X DELETE --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"WmwweXVwUUt6OXp5ajk5MVhRY2Vhdz09\"" "http://localhost:400/api/phoenix/session" | jq .

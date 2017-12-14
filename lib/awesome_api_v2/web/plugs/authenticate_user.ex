@@ -43,6 +43,8 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
   defp parse_token(_no_token_provided),        do: :error
 
   defp find_session_by_token(token) do
+    Logger.info(token)
+
     case AuthToken |> where([auth_tokens], auth_tokens.value == ^token) |> Repo.one do
       nil     -> :error
       session -> {:ok, session}
@@ -50,6 +52,8 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
   end
 
   defp find_user_by_session(session) do
+    Logger.info(session)
+
     case Repo.get(User, session.user_id) do
       nil  -> :error
       user -> {:ok, user, session}
