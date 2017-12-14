@@ -3,3 +3,6 @@
 mix edeliver build upgrade --verbose
 mix edeliver upgrade production --verbose
 # mix edeliver migrate production --verbose
+mix edeliver restart production --verbose
+mix edeliver version production
+mix edeliver ping production
