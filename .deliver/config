@@ -3,8 +3,9 @@
 APP="awesome_api_v2"
 
 BUILD_HOST="chat.mlsdev.com"
-BUILD_USER="www-data"
-BUILD_AT="/srv/nginx/awesome_api_v2/builds"
+# BUILD_USER="www-data"
+BUILD_USER="$USER"
+BUILD_AT="/srv/nginx/$APP/builds"
 
 PRODUCTION_HOSTS="chat.mlsdev.com"     # deploy / production hosts separated by space
 PRODUCTION_USER="www-data"             # local user at deploy hosts

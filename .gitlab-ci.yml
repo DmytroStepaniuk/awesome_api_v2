@@ -1,0 +1,24 @@
+stages:
+  - deploy
+
+staging:
+  type: deploy
+  tags:
+  - frontend
+  script:
+   - ssh -T www-data@chat.mlsdev.com << EOF
+   - cd /srv/nginx/awesome_api_v2
+   - mkdir sources
+   - cd sources
+   - >
+     if ! [ -d .git ]; then
+       git init;
+       git remote add origin git@git.mlsdev.com:smr/awesome_api_v2.git;
+     fi
+   - git fetch
+   - git checkout master
+   - git pull origin master
+   - MIX_ENV=prod mix coveralls
+   - EOF
+  only:
+  - master
