@@ -19,20 +19,26 @@ staging:
    - git fetch
    - git checkout master
    - git pull origin master
-   - mix deps.clean --all && mix deps.get
-   - MIX_ENV=prod mix release --env=prod
    - >
-      if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 restart) then
-        echo Restarted!
-      else
-        if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 start) then
-          echo awesome_api_v2 wasnt up. Started!
+      if (mix deps.clean --all && mix deps.get) then
+        MIX_ENV=prod mix release --env=prod
+
+        if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 restart) then
+          echo Restarted!
         else
-          echo There was some problem with server starting
-          exit 1;
+          if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 start) then
+            echo awesome_api_v2 wasnt up. Started!
+          else
+            echo There was some problem with server starting
+            exit 1;
+          fi
         fi
+
+        ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 describe
+      else
+        echo 'Failed';
+        exit 1;
       fi
-   - _build/prod/rel/awesome_api_v2/bin/awesome_api_v2 describe
    - EOF
   only:
   - master
