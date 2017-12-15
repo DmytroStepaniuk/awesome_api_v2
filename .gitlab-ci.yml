@@ -19,6 +19,7 @@ staging:
    - git fetch
    - git checkout master
    - git pull origin master
+   - cp ../secrets/prod.secret.exs ./config/prod.secret.exs
    - >
       if (mix deps.clean --all && mix deps.get) then
         MIX_ENV=prod mix release --env=prod
@@ -34,6 +35,10 @@ staging:
           fi
         fi
 
+        echo '---> PING'
+        ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 ping
+
+        echo '---> DESCRIBE'
         ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 describe
       else
         echo 'Failed';
