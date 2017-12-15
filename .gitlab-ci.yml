@@ -20,9 +20,8 @@ staging:
    - git fetch
    - git checkout master
    - git pull origin master
-   - cp ./secrets/prod.secret.exs ./config/
    - mix deps.get
-   - mix edeliver -h
+   - mix edeliver version production
    - EOF
   only:
   - master
