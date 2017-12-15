@@ -19,7 +19,7 @@ staging:
    - git fetch
    - git checkout master
    - git pull origin master
-   - mix do deps.get, compile
+   - mix deps.clean --all && mix deps.get
    - MIX_ENV=prod mix release --env=prod
    - >
       if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 restart) then
