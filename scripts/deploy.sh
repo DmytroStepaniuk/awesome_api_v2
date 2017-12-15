@@ -10,10 +10,10 @@ _environment="$1"
 
 if [ "$_environment" = "production" ]; then
   # mix deps.clean --all && mix deps.get
-  mix edeliver build release
-  mix edeliver deploy release to production
-  mix edeliver restart production
-  # mix edeliver migrate production
+  mix edeliver build release --branch=master --verbose
+  mix edeliver deploy release to production --verbose
+  mix edeliver restart production --verbose
+  # mix edeliver migrate production  --verbose
   mix edeliver restart production
   mix edeliver version production
   mix edeliver ping production
