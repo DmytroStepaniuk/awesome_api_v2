@@ -4,7 +4,7 @@ stages:
 staging:
   type: deploy
   tags:
-  - elixir
+  - frontend
   script:
    - ssh -T www-data@chat.mlsdev.com << EOF
    - cd /srv/nginx/awesome_api_v2/sources
