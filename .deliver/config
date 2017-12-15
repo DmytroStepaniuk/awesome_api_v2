@@ -2,18 +2,19 @@
 
 APP="awesome_api_v2"
 
-BUILD_HOST="chat.mlsdev.com"
+BUILD_HOST="localhost"
 # BUILD_USER="www-data"
 BUILD_USER="$USER"
 BUILD_AT="/srv/nginx/$APP/builds"
 
-PRODUCTION_HOSTS="chat.mlsdev.com"     # deploy / production hosts separated by space
-PRODUCTION_USER="www-data"             # local user at deploy hosts
-DELIVER_TO="/srv/nginx/awesome_api_v2"
+PRODUCTION_HOSTS="localhost"
+PRODUCTION_USER="$USER"
+DELIVER_TO="/srv/nginx/$APP/deliver"
 
 AUTO_VERSION="git-revision+branch-unless-master"
 
-RELEASE_STORE="www-data@chat.mlsdev.com:/srv/nginx/awesome_api_v2/releases"
+# RELEASE_STORE="www-data@chat.mlsdev.com:/srv/nginx/awesome_api_v2/releases"
+RELEASE_STORE="/srv/nginx/awesome_api_v2/releases"
 
 # RELEASE_DIR="/srv/nginx/awesome_api_v2/release"
 

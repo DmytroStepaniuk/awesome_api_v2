@@ -7,6 +7,8 @@ staging:
   - frontend
   script:
    - ssh -T www-data@chat.mlsdev.com << EOF
+   - cd /srv/nginx/awesome_api_v2/releases
+   - rm *
    - cd /srv/nginx/awesome_api_v2
    - mkdir sources
    - cd sources
@@ -18,7 +20,9 @@ staging:
    - git fetch
    - git checkout master
    - git pull origin master
-   - MIX_ENV=prod mix coveralls
+   - cp ./secrets/prod.secret.exs ./config/
+   - mix deps.get
+   - mix edeliver -h
    - EOF
   only:
   - master
