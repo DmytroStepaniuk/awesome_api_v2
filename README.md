@@ -1,3 +1,6 @@
+[![build status](https://git.mlsdev.com/smr/awesome_api_v2/badges/master/build.svg)](https://git.mlsdev.com/smr/awesome_api_v2/commits/master)
+[![coverage report](https://git.mlsdev.com/smr/awesome_api_v2/badges/master/build.svg)](https://git.mlsdev.com/smr/awesome_api_v2/commits/master)
+
 # AwesomeApiV2
 
 ## Achtung!
