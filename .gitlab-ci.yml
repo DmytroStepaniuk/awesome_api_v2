@@ -4,7 +4,7 @@ stages:
 staging:
   type: deploy
   tags:
-  - frontend
+  - elixir
   script:
    - ssh -T www-data@chat.mlsdev.com << EOF
    - cd /srv/nginx/awesome_api_v2/sources
@@ -13,10 +13,10 @@ staging:
        git init;
        git remote add origin git@git.mlsdev.com:smr/awesome_api_v2.git;
      fi
-   |
-     git fetch
-     git checkout master
-     git pull origin master
+   - |
+       git fetch
+       git checkout master
+       git pull origin master
    - cp ../secrets/prod.secret.exs ./config/prod.secret.exs
    - >
       if (mix deps.clean --all && mix deps.get) then
@@ -44,10 +44,6 @@ staging:
         exit 1;
       fi
    - EOF
-
-  # mix:
-  #   script:
-  #     - mix coveralls
 
   only:
   - master
