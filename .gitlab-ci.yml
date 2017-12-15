@@ -7,9 +7,8 @@ staging:
   - frontend
   script:
    - ssh -T www-data@chat.mlsdev.com << EOF
-   - export APP_NAME="awesome_api_v2"
-   - cd /srv/nginx/$APP_NAME/releases
-   - cd /srv/nginx/$APP_NAME
+   - cd /srv/nginx/awesome_api_v2/releases
+   - cd /srv/nginx/awesome_api_v2
    - mkdir sources
    - cd sources
    - >
@@ -23,17 +22,17 @@ staging:
    - mix do deps.get
    - MIX_ENV=prod mix release --env=prod
    - >
-      if (_build/prod/rel/$APP_NAME/bin/$APP_NAME restart) then
+      if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 restart) then
         echo Restarted!
       else
-        if (_build/prod/rel/$APP_NAME/bin/$APP_NAME start) then
-          echo $APP_NAME wasnt up. Started!
+        if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 start) then
+          echo awesome_api_v2 wasnt up. Started!
         else
           echo There was some problem with server starting
           exit 1;
         fi
       fi
-   - _build/prod/rel/$APP_NAME/bin/$APP_NAME describe
+   - _build/prod/rel/awesome_api_v2/bin/awesome_api_v2 describe
    - EOF
   only:
   - master
