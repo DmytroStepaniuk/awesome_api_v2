@@ -7,8 +7,9 @@ staging:
   - frontend
   script:
    - ssh -T www-data@chat.mlsdev.com << EOF
-   - cd /srv/nginx/awesome_api_v2/releases
-   - cd /srv/nginx/awesome_api_v2
+   - export APP_NAME="awesome_api_v2"
+   - cd /srv/nginx/$APP_NAME/releases
+   - cd /srv/nginx/$APP_NAME
    - mkdir sources
    - cd sources
    - >
@@ -19,7 +20,25 @@ staging:
    - git fetch
    - git checkout master
    - git pull origin master
-   - mix edeliver version production
+   - >
+      if (mix deps.get) then
+        echo "got more deps";
+      else
+        echo "cannot retrieve deps";
+        exit 1;
+      fi
+   - MIX_ENV=prod mix release --env=prod
+   - >
+      if (_build/prod/rel/$APP_NAME/bin/$APP_NAME restart) then
+        echo Restarted!
+      else
+        if (_build/prod/rel/$APP_NAME/bin/$APP_NAME start) then
+          echo $APP_NAME wasnt up. Started!
+        else
+          echo There was some problem with server starting
+          exit 1;
+        fi
+      fi
    - EOF
   only:
   - master
