@@ -7,10 +7,7 @@ staging:
   - frontend
   script:
    - ssh -T www-data@chat.mlsdev.com << EOF
-   - cd /srv/nginx/awesome_api_v2/releases
-   - cd /srv/nginx/awesome_api_v2
-   - mkdir sources
-   - cd sources
+   - cd /srv/nginx/awesome_api_v2/sources
    - >
      if ! [ -d .git ]; then
        git init;
