@@ -26,20 +26,18 @@ staging:
 
         if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 restart) then
           echo Restarted!
-
-          echo '---> PING'
-          ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 ping
         else
           if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 start) then
             echo awesome_api_v2 wasnt up. Started!
-
-            echo '---> PING'
-            ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 ping
           else
             echo There was some problem with server starting
             exit 1;
           fi
         fi
+
+        echo '---> PING'
+        sleep 5
+        ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 ping
 
         echo '---> DESCRIBE'
         ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 describe
