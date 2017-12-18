@@ -1,49 +1,16 @@
+before_script:
+  - rvm use 2.3.3@awesome_api_v2 --create
+  - gem install bundler --no-document
+  - bundle install
+
 stages:
   - deploy
 
 staging:
   type: deploy
   tags:
-  - frontend
+  - shell-ruby
   script:
-   - ssh -T www-data@chat.mlsdev.com << EOF
-   - cd /srv/nginx/awesome_api_v2/current
-   - >
-     if ! [ -d .git ]; then
-       git init;
-       git remote add origin git@git.mlsdev.com:smr/awesome_api_v2.git;
-     fi
-   - |
-       git fetch
-       git checkout master
-       git pull origin master
-   - cp ../secrets/prod.secret.exs ./config/prod.secret.exs
-   - >
-      if (mix deps.clean --all && mix deps.get) then
-        MIX_ENV=prod mix release --env=prod
-
-        if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 restart) then
-          echo Restarted!
-        else
-          if (_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 start) then
-            echo awesome_api_v2 wasnt up. Started!
-          else
-            echo There was some problem with server starting
-            exit 1;
-          fi
-        fi
-
-        echo '---> PING'
-        sleep 5
-        ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 ping
-
-        echo '---> DESCRIBE'
-        ./_build/prod/rel/awesome_api_v2/bin/awesome_api_v2 describe
-      else
-        echo 'Failed';
-        exit 1;
-      fi
-   - EOF
-
+    cap staging deploy
   only:
   - master
