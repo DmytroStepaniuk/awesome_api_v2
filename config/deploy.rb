@@ -182,7 +182,8 @@ namespace :deploy do
     # invoke('phoenix:digest')
     invoke('phoenix:release')
     invoke('phoenix:describe')
-    invoke('phoenix:restart')
+    invoke('phoenix:stop')
+    invoke('phoenix:start')
   end
 
   before :publishing, :build
