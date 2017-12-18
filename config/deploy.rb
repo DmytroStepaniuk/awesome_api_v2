@@ -180,9 +180,9 @@ namespace :deploy do
     # invoke('dependencies:npm')
     # invoke('phoenix:brunch')
     # invoke('phoenix:digest')
+    invoke('phoenix:stop')
     invoke('phoenix:release')
     invoke('phoenix:describe')
-    invoke('phoenix:stop')
     invoke('phoenix:start')
   end
 
