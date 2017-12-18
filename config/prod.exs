@@ -14,7 +14,7 @@ use Mix.Config
 
 config :awesome_api_v2, AwesomeApiV2.Web.Endpoint,
   # http:                  [port: {:system, "PORT"}],
-  # http:                  [ip: {127, 0, 0, 1}, port: 4000],
+  http:                  [ip: {127, 0, 0, 1}, port: 4000],
   url:                   [host: "localhost", port: 4000],
   cache_static_manifest: "priv/static/cache_manifest.json",
   server:                true,
