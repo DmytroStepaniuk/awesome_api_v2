@@ -36,4 +36,4 @@ doc/
 
 .idea/
 
-./log
+log/
