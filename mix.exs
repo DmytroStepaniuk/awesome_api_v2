@@ -123,7 +123,7 @@ defmodule AwesomeApiV2.Mixfile do
       # ==> Release failed, during .boot generation:
       #   Duplicated modules:
       #     unicode_util specified in stdlib and unicode_util_compat
-      {:hackney,             "== 1.8.0", override: true}, # workaround for some problem TODO: check me later
+      {:hackney,             ">= 0.0.0" }, # workaround for some problem TODO: check me later
       #
       # ATTENTION! overrided!
       #
