@@ -3,9 +3,13 @@ defmodule AwesomeApiV2.Web.BaseController do
 
   defmacro __using__(_) do
     quote do
-      defp resource_name,   do: __MODULE__ |> Module.split |> Enum.at(-1) |> String.replace("Controller", "") |> String.downcase
+      defp resource_name do
+        __MODULE__ |> Module.split |> Enum.at(-1) |> String.replace("Controller", "") |> String.downcase
+      end
 
-      defp resource_view,   do: AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
+      defp resource_view do
+        AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
+      end
 
       def show(conn, _opt) do
         render(conn, resource_view(), 'show.json', resource: resource(conn))
