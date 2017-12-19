@@ -16,7 +16,11 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
-      defoverridable [show: 2, resource_view: 0]
+      def assign_resource(conn, _opt) do
+        # implement me
+      end
+
+      defoverridable [show: 2, resource_view: 0, assign_resource: 2]
     end
   end
 end
