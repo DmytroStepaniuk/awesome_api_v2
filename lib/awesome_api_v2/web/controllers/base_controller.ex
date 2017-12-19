@@ -6,8 +6,6 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       @resource_name opts
 
-      plug :assign_resource when action in [:show]
-
       defp resource_name do
         @resource_name || (__MODULE__ |> Module.split |> List.last |> String.replace("Controller", "") |> String.downcase)
       end

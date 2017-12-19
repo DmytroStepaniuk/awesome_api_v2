@@ -7,6 +7,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
 
   action_fallback AwesomeApiV2.Web.FallbackController
 
+  plug :assign_resource when action in [:show]
   def assign_resource(conn, _opt), do: conn |> assign(:resource, conn.assigns.current_user)
 
   def create(conn, %{ "user" => profile_params }) do
