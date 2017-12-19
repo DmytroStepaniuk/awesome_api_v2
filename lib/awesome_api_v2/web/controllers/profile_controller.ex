@@ -1,6 +1,4 @@
 defmodule AwesomeApiV2.Web.ProfileController do
-  use AwesomeApiV2.Web, :controller
-
   use AwesomeApiV2.Web.BaseController, "profile"
 
   plug AwesomeApiV2.Web.AuthenticateUser when action in [:show, :update]
@@ -9,7 +7,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
 
   action_fallback AwesomeApiV2.Web.FallbackController
 
-  defp resource(conn), do: conn.assigns.current_user
+  def assign_resource(conn, _opt), do:conn |> assign(:resource, conn.assigns.current_user)
 
   def create(conn, %{ "user" => profile_params }) do
     case AwesomeApiV2.Web.Profile.create(conn, profile_params) do

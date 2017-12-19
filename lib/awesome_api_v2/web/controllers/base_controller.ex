@@ -1,7 +1,12 @@
 defmodule AwesomeApiV2.Web.BaseController do
   defmacro __using__(opts) do
     quote bind_quoted: [opts: opts] do
+      use AwesomeApiV2.Web, :controller
+      import Plug.Conn
+
       @resource_name opts
+
+      plug :assign_resource when action in [:show]
 
       defp resource_name do
         @resource_name || (__MODULE__ |> Module.split |> List.last |> String.replace("Controller", "") |> String.downcase)
@@ -9,7 +14,7 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       defp resource_view, do: AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
 
-      def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: resource(conn))
+      def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
       defoverridable [show: 2, resource_view: 0]
     end
