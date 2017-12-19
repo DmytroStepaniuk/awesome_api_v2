@@ -1,7 +1,7 @@
 defmodule AwesomeApiV2.Web.ProfileController do
-  use AwesomeApiV2.Web, 'profile'
+  use AwesomeApiV2.Web, :controller
 
-  use AwesomeApiV2.Web.BaseController, :controller
+  use AwesomeApiV2.Web.BaseController, 'profile'
 
   plug AwesomeApiV2.Web.AuthenticateUser when action in [:show, :update]
 
