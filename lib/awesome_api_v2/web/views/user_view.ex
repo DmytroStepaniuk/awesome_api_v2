@@ -31,7 +31,7 @@ defmodule AwesomeApiV2.Web.UserView do
     }
   end
 
-  def render("profile.json", %{ user: user }) do
+  def render("profile.json", %{ resource: user }) do
     %{
       id:                   user.id,
       email:                user.email,
@@ -53,7 +53,7 @@ defmodule AwesomeApiV2.Web.UserView do
     }
   end
 
-  defp render_user_avatar(user) do
+  def render_user_avatar(user) do
     case user.avatar_file_name do
       nil     -> nil
       ""      -> nil

@@ -1,32 +1,24 @@
 defmodule AwesomeApiV2.Web.BaseController do
-  defmacro __using__(_opts) do
+  # use AwesomeApiV2.Web, :controller
+
+  defmacro __using__(head) when is_atom(head) do
+
     quote do
-      def create(conn, %{ "session" => resource_params }) do
-        user = Repo.get_by(User, email: resource_params["email"])
+      def resource_name_atom, do: quote do: head
 
-        cond do
-          user && checkpw(resource_params["password"], user.password_digest) ->
-            auth_token_params = %{ user_id: user.id }
-
-            {:ok, session} = \
-              AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder.build(auth_token_params) |> Repo.insert
-
-            conn
-              |> put_status(:created)
-              |> render("show.json", session: session)
-          user ->
-            conn
-              |> put_status(:unauthorized)
-              |> render("error.json", resource_params)
-          true ->
-            dummy_checkpw()
-            conn
-              |> put_status(:unauthorized)
-              |> render("error.json", resource_params)
-        end
+      defp view do
+        AwesomeApiV2.Web |> Module.concat("#{ resource_name_atom |> Atom.to_string |> String.capitalize }View")
       end
 
-      defoverridable [create: 2]
+      defp template_name_for_show do
+        #{ resource_name_atom |> Atom.to_string }.json"
+      end
+
+      def show(conn, _opt) do
+        render(conn, view(), template_name_for_show(), resource: resource(conn))
+      end
+
+      defoverridable [show: 2, view: 0, template_name_for_show: 0]
     end
   end
 end
