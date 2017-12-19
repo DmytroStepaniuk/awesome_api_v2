@@ -10,12 +10,11 @@ defmodule AwesomeApiV2.Web.BaseController do
       end
 
       defp resource_view do
-        # AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
-        AwesomeApiV2.Web.ProfileView
+        AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
       end
 
       def show(conn, _opt) do
-        render(conn, resource_view(), 'show.json', resource: resource(conn))
+        render(resource_view(), 'show.json', resource: resource(conn))
       end
 
       defoverridable [show: 2, resource_view: 0]
