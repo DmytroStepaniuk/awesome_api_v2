@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.Web.BaseController do
 
   defmacro __using__(opts) do
     quote bind_quoted: [opts: opts] do
-      use AwesomeApiV2.Web, :controller
+      use Phoenix.Controller
 
       @resource_name opts
 
@@ -15,7 +15,7 @@ defmodule AwesomeApiV2.Web.BaseController do
       end
 
       def show(conn, _opt) do
-        Phoenix.Controller.render(conn, 'show.json', resource: resource(conn))
+        render(conn, 'show.json', resource: resource(conn))
       end
 
       defoverridable [show: 2, resource_view: 0]
