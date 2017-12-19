@@ -12,7 +12,7 @@ defmodule AwesomeApiV2.Web.BaseController do
       end
 
       defp template_name_for_show do
-        #{ resource_name |> Atom.to_string }.json"
+        #{ resource_name }.json"
       end
 
       def show(conn, _opt) do
