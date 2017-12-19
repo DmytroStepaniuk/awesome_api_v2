@@ -7,9 +7,9 @@ defmodule AwesomeApiV2.Web.SessionController do
 
   plug AwesomeApiV2.Web.AuthenticateUser when action in [:update, :delete]
 
-  # plug :scrub_params, "session"          when action in [:update] # have to be used
+  plug :scrub_params, "session"          when action in [:create] # have to be used
 
-  def create(conn, %{"user" => user_params}) do
+  def create(conn, %{ "session" => user_params }) do
     user = Repo.get_by(User, email: user_params["email"])
 
     cond do
@@ -39,7 +39,7 @@ defmodule AwesomeApiV2.Web.SessionController do
       AwesomeApiV2.Web.Builders.Changesets.UpdateSessionChangesetBuilder.build(conn.assigns.current_session, session_params)
         |> Repo.update \
     do
-      {:ok, _session}      -> send_resp(conn, :ok, "")
+      {:ok, _session }    -> send_resp(conn, :ok, "")
       {:error, changeset} ->
         conn
         |> put_status(:unprocessable_entity)
