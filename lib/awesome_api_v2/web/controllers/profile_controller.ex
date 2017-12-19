@@ -1,5 +1,5 @@
 defmodule AwesomeApiV2.Web.ProfileController do
-  # use AwesomeApiV2.Web, :controller
+  use AwesomeApiV2.Web, :controller
 
   use AwesomeApiV2.Web.BaseController, :controller
 

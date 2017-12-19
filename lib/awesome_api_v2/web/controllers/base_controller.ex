@@ -1,10 +1,12 @@
 defmodule AwesomeApiV2.Web.BaseController do
-  use AwesomeApiV2.Web, :controller
+  # use AwesomeApiV2.Web, :controller
 
   defmacro __using__(opts) do
     quote bind_quoted: [opts: opts] do
+      @resource_name opts
+
       defp resource_name do
-        opts || (__MODULE__ |> Module.split |> Enum.at(-1) |> String.replace("Controller", "") |> String.downcase)
+        @resource_name || (__MODULE__ |> Module.split |> Enum.at(-1) |> String.replace("Controller", "") |> String.downcase)
       end
 
       defp resource_view do
