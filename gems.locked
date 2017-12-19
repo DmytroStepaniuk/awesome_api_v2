@@ -15,6 +15,8 @@ GEM
       net-ssh (>= 2.6.5)
     net-ssh (4.2.0)
     rake (12.3.0)
+    slackistrano (3.8.2)
+      capistrano (>= 3.8.1)
     sshkit (1.15.1)
       net-scp (>= 1.1.2)
       net-ssh (>= 2.8.0)
@@ -24,6 +26,7 @@ PLATFORMS
 
 DEPENDENCIES
   capistrano
+  slackistrano
 
 BUNDLED WITH
    1.15.3

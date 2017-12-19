@@ -43,6 +43,12 @@ set :keep_releases, 3
 # Uncomment the following to require manually verifying the host key before first deploy.
 # set :ssh_options, verify_host_key: :secure
 
+set :slackistrano, {
+  channel: '#awesome_api_v2',
+  webhook: ENV['WEBHOOK_URL'],
+  con_emoji: ':thumbsup:'
+}
+
 # --->
 
 namespace :dependencies do
