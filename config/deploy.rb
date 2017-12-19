@@ -44,9 +44,9 @@ set :keep_releases, 3
 # set :ssh_options, verify_host_key: :secure
 
 set :slackistrano, {
-  channel: '#awesome_api_v2',
+  channel: ENV['SLACK_CHANNEL_NAME'],
   webhook: ENV['WEBHOOK_URL'],
-  con_emoji: ':thumbsup:'
+  icon_emoji: ':thumbsup:'
 }
 
 # --->
