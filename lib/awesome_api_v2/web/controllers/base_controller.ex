@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.Web.BaseController do
 
   defmacro __using__(opts) do
     quote bind_quoted: [opts: opts] do
-      use Phoenix.Controller
+      use Phoenix.Controller, namespace: AwesomeApiV2.Web
 
       @resource_name opts
 
