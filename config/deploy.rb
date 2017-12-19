@@ -43,8 +43,9 @@ set :keep_releases, 3
 # Uncomment the following to require manually verifying the host key before first deploy.
 # set :ssh_options, verify_host_key: :secure
 
-namespace :dependencies do
+# --->
 
+namespace :dependencies do
   # --force is used to try and force the install.
   # If this 'takes too long' try manually first on server as deploy.
   task :phoenix do
@@ -64,22 +65,24 @@ namespace :dependencies do
   # end
 end
 
-namespace :phoenix do
-  task :brunch do
-    on roles(:app) do |host|
-      within(release_path) do
-        execute(:brunch, 'build', "--production")
-      end
-    end
-  end
+# --->
 
-  task :digest do
-    on roles(:app) do |host|
-      within(release_path) do
-        execute(:mix, 'phoenix.digest')
-      end
-    end
-  end
+namespace :phoenix do
+  # task :brunch do
+  #   on roles(:app) do |host|
+  #     within(release_path) do
+  #       execute(:brunch, 'build', '--production')
+  #     end
+  #   end
+  # end
+
+  # task :digest do
+  #   on roles(:app) do |host|
+  #     within(release_path) do
+  #       execute(:mix, 'phoenix.digest')
+  #     end
+  #   end
+  # end
 
   #Requires use of exrm!
   task :release do
@@ -131,65 +134,107 @@ namespace :phoenix do
     end
   end
 
+  # task :stop do
+  #   on roles(:app) do |host|
+  #     within("#{ current_path }/_build/prod/rel/awesome_api_v2/bin") do
+  #       begin
+  #         execute('./awesome_api_v2', 'stop')
+  #       rescue
+  #         puts "?"*25
+  #         puts "#{ host } was not serving Phoenix |> sad"
+  #         puts "-"*25
+  #       end
+  #     end
+  #   end
+  # end
+
+  # task :start do
+  #   on roles(:app) do |host|
+  #     within("#{ current_path }/_build/prod/rel/awesome_api_v2/bin") do
+  #       begin
+  #         execute('./awesome_api_v2', 'start')
+  #       rescue
+  #         puts "!"*25
+  #         puts "#{ host } didn't start serving Phoenix |> concern"
+  #         puts "-"*25
+  #       end
+  #     end
+  #   end
+  # end
+
+  # task :restart do
+  #   on roles(:app) do |host|
+  #     within("#{ current_path }/_build/prod/rel/awesome_api_v2/bin") do
+  #       begin
+  #         execute('./awesome_api_v2', 'restart')
+  #       rescue
+  #         puts "!"*25
+  #         puts "#{ host } didn't start serving Phoenix |> concern"
+  #         puts "-"*25
+  #       end
+  #     end
+  #   end
+  # end
+end
+
+#
+# --->
+#
+
+namespace :systemd do
+  desc 'Stop backend'
   task :stop do
-    on roles(:app) do |host|
-      within("#{ current_path }/_build/prod/rel/awesome_api_v2/bin") do
-        begin
-          execute('./awesome_api_v2', 'stop')
-        rescue
-          puts "?"*25
-          puts "#{ host } was not serving Phoenix |> sad"
-          puts "-"*25
-        end
+    on roles(:app), in: :sequence, wait: 5 do
+      within current_path do
+        execute 'sudo service awesome-api stop'
       end
     end
   end
 
+  desc 'Start backend'
   task :start do
-    on roles(:app) do |host|
-      within("#{ current_path }/_build/prod/rel/awesome_api_v2/bin") do
-        begin
-          execute('./awesome_api_v2', 'start')
-        rescue
-          puts "!"*25
-          puts "#{ host } didn't start serving Phoenix |> concern"
-          puts "-"*25
-        end
+    on roles(:app), in: :sequence, wait: 5 do
+      within current_path do
+        execute 'sudo service awesome-api start'
       end
     end
   end
 
+  desc 'Restart backend'
   task :restart do
-    on roles(:app) do |host|
-      within("#{ current_path }/_build/prod/rel/awesome_api_v2/bin") do
-        begin
-          execute('./awesome_api_v2', 'restart')
-        rescue
-          puts "!"*25
-          puts "#{ host } didn't start serving Phoenix |> concern"
-          puts "-"*25
-        end
+    on roles(:app), in: :sequence, wait: 5 do
+      within current_path do
+        execute 'sudo service awesome-api stop'
+        execute 'sudo service awesome-api start'
       end
     end
   end
 end
 
+#
+# --->
+#
+
 namespace :deploy do
+  before :starting, 'systemd:stop'
+
   task :build do
     invoke('dependencies:phoenix')
     # invoke('dependencies:npm')
     # invoke('phoenix:brunch')
     # invoke('phoenix:digest')
-    invoke('phoenix:stop')
+    # invoke('phoenix:stop')
     invoke('phoenix:release')
     invoke('phoenix:describe')
-    invoke('phoenix:start')
+    # invoke('phoenix:start')
   end
 
   before :publishing, :build
 
   #Restart, hopefully not a restart in the future.
   # after :published, 'phoenix:serve'
+
+  after :finishing, 'systemd:start'
 
   #cleandups
   after :finishing, 'phoenix:cleanup'
