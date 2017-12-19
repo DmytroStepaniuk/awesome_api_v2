@@ -1,38 +1,16 @@
 defmodule AwesomeApiV2.Web.SessionController do
   use AwesomeApiV2.Web, :controller
+  use AwesomeApiV2.Web.BaseController
 
   alias AwesomeApiV2.Web.{ User, AuthToken }
 
   import Comeonin.Bcrypt, only: [checkpw: 2, dummy_checkpw: 0]
 
+  import AwesomeApiV2.Web.BaseController
+
   plug AwesomeApiV2.Web.AuthenticateUser when action in [:update, :delete]
 
   plug :scrub_params, "session"          when action in [:create] # have to be used
-
-  def create(conn, %{ "session" => user_params }) do
-    user = Repo.get_by(User, email: user_params["email"])
-
-    cond do
-      user && checkpw(user_params["password"], user.password_digest) ->
-        auth_token_params = %{ user_id: user.id }
-
-        {:ok, session} = \
-          AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder.build(auth_token_params) |> Repo.insert
-
-        conn
-          |> put_status(:created)
-          |> render("show.json", session: session)
-      user ->
-        conn
-          |> put_status(:unauthorized)
-          |> render("error.json", user_params)
-      true ->
-        dummy_checkpw()
-        conn
-          |> put_status(:unauthorized)
-          |> render("error.json", user_params)
-    end
-  end
 
   def update(conn, session_params) do
     case \
