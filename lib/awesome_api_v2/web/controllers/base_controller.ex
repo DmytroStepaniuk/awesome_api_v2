@@ -1,17 +1,14 @@
 defmodule AwesomeApiV2.Web.BaseController do
   # use AwesomeApiV2.Web, :controller
 
-  defmacro __using__(head) when is_atom(head) do
-
+  defmacro __using__(_) do
     quote do
-      def resource_name_atom, do: quote do: head
-
       defp view do
-        AwesomeApiV2.Web |> Module.concat("#{ resource_name_atom |> Atom.to_string |> String.capitalize }View")
+        AwesomeApiV2.Web |> Module.concat("#{ @resource_name |> Atom.to_string |> String.capitalize }View")
       end
 
       defp template_name_for_show do
-        #{ resource_name_atom |> Atom.to_string }.json"
+        #{ @resource_name |> Atom.to_string }.json"
       end
 
       def show(conn, _opt) do
