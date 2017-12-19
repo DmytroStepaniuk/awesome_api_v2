@@ -10,7 +10,8 @@ defmodule AwesomeApiV2.Web.BaseController do
       end
 
       defp resource_view do
-        AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
+        # AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
+        AwesomeApiV2.Web.ProfileView
       end
 
       def show(conn, _opt) do
