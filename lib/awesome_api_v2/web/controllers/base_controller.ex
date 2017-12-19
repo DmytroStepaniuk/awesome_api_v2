@@ -9,7 +9,7 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       def show(conn, _opt), do: render(conn, resource_view(), 'show.json', resource: resource(conn))
 
-      defoverridable [show: 2, resource_view: 0, template_name_for_show: 0]
+      defoverridable [show: 2, resource_view: 0]
     end
   end
 end
