@@ -1,5 +1,5 @@
 defmodule AwesomeApiV2.Web.BaseController do
-  # use AwesomeApiV2.Web, :controller
+  use AwesomeApiV2.Web, :controller
 
   defmacro __using__(_) do
     quote do
