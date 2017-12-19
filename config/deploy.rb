@@ -46,7 +46,8 @@ set :keep_releases, 3
 set :slackistrano, {
   channel: ENV['SLACK_CHANNEL_NAME'],
   webhook: ENV['WEBHOOK_URL'],
-  icon_emoji: ENV['SLACKISTRANO_ICON_EMOJI']
+  icon_emoji: ENV['SLACKISTRANO_ICON_EMOJI'],
+  username: ENV['SLACKISTRANO_USERNAME']
 }
 
 # --->
