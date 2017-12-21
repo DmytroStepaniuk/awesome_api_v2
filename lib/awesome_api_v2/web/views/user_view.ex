@@ -46,7 +46,7 @@ defmodule AwesomeApiV2.Web.UserView do
 
   def render("profile_with_session.json", %{ user: user }) do
     %{
-      user:    render("profile.json", %{ user: user }),
+      user:    AwesomeApiV2.Web.ProfileView.render("show.json", %{ resource: user }),
       session: %{
         value: List.first(user.auth_tokens).value
       }
