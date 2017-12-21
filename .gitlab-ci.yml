@@ -7,7 +7,6 @@ after_script:
   - bundle clean --force
 
 stages:
-  # - test
   - deploy
 
 test:
