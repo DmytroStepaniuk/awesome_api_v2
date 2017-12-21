@@ -9,11 +9,11 @@ after_script:
 stages:
   - deploy
 
-test:
-  tags:
-    - shell-ruby
-  script:
-    - MIX_ENV=test mix coveralls.html
+# test:
+#   tags:
+#     - shell-ruby
+#   script:
+#     - MIX_ENV=test mix coveralls.html
 
 staging:
   type: deploy
