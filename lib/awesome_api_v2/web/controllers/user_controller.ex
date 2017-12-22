@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.Web.UserController do
   use AwesomeApiV2.Web.BaseController, :profile
 
   plug AwesomeApiV2.Web.AuthenticateUser
-  plug :set_resource   when action in [:show]
+  # plug :set_resource   when action in [:show]
   plug :set_collection when action in [:index]
 
   # use AwesomeApiV2.Web.UsersSwagger # disabled because of it wasnt implemented yet
