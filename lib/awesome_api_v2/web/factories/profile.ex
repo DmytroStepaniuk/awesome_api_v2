@@ -9,7 +9,7 @@ defmodule AwesomeApiV2.Web.Profile do
 
     multi =
       Ecto.Multi.new                                                |>
-      Ecto.Multi.insert(:resource, user_changeset)                      |>
+      Ecto.Multi.insert(:resource, user_changeset)                  |>
       Ecto.Multi.run(:send_welcome_email, &send_welcome_email(&1))
 
     AwesomeApiV2.Repo.transaction multi
@@ -26,7 +26,7 @@ defmodule AwesomeApiV2.Web.Profile do
   # RPIVATE METHODS
   #
 
-  def send_welcome_email(%{ user: user }) do
+  def send_welcome_email(%{ resource: user }) do
     # Exq.enqueue_in(Exq, "default", 15, "WelcomeJob", [user.email, "#{ user.first_name } #{ user.last_name }"])
 
     Exq.enqueue(Exq, "default", WelcomeJob, [user.email, "#{ user.first_name } #{ user.last_name }"])
