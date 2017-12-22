@@ -19,7 +19,6 @@ defmodule AwesomeApiV2.Web.BaseController do
       def index(conn, _opts) do
         Phoenix.Controller.render(
           conn,
-          resource_view(),
           "index.json",
           collection:    conn.assigns.collection.entries,
           page_number:   conn.assigns.collection.page_number,
