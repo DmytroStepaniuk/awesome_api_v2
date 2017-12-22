@@ -17,10 +17,12 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
 
   def init(options), do: options
 
-  def call(conn, _opts) do
-    case find_user(conn) do
-      {:ok, user, session} -> conn |> assign(:current_user, user) |> assign(:current_session, session)
-      _otherwise           -> auth_error!(conn)
+  def call(conn, condition) do
+    if condition do
+      case find_user(conn) do
+        { :ok, user, session } -> conn |> assign(:current_user, user) |> assign(:current_session, session)
+        _otherwise             -> auth_error!(conn)
+      end
     end
   end
 

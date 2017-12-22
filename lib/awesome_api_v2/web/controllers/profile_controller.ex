@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.Web.ProfileController do
   # base controller logic
   use AwesomeApiV2.Web.BaseController, :profile
 
-  defp use_authenticate, do: action in [:show, :update]
+  def use_authenticate, do: action in [:show, :update]
 
   # require `user` key
   plug :scrub_params, "user"             when action in [:create, :update]
