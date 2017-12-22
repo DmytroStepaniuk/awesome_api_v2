@@ -31,7 +31,7 @@ defmodule AwesomeApiV2.Web.BaseController do
         # implement me
       end
 
-      def authenticate(args = nil), do: @authenticate_actions = args || @authenticate_actions
+      def authenticate(args = nil), do: @authenticate_actions = (args || @authenticate_actions)
 
       defoverridable [show: 2, resource_view: 0, assign_resource: 2, set_resource: 1]
     end
