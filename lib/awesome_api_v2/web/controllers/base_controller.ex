@@ -31,7 +31,7 @@ defmodule AwesomeApiV2.Web.BaseController do
         # implement me
       end
 
-      def authenticate(condition), do: condition
+      def authenticate(condition = true), do: condition
 
       defoverridable [show: 2, resource_view: 0, assign_resource: 2, set_resource: 1]
     end
