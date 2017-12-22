@@ -18,7 +18,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 
 
 
-curl -X PATCH --header "Content-Type: application/json" --header "Authorization: Token token=\"UC81QlUrQ3dmK3VocHRUZ1pOUHJ0dz09\""  --header "Accept: application/json" -d "{
+curl -X PATCH --header "Content-Type: application/json" --header "Authorization: Token token=\"SEhJbW5CN3M4MDQwQmNNaDJ2Y2hoZz09\""  --header "Accept: application/json" -d "{
   \"user\": {
     \"password\": \"123123123\",
     \"first_name\": \"string\",
@@ -36,6 +36,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 
 curl -X GET --header "Content-Type: application/json" --header "Authorization: Token token=\"WEUvbU94UTF2Vm9QSkZvRkMzcjQ3Zz09\""  --header "Accept: application/json" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
+curl -X GET --header "Content-Type: application/json" --header "Authorization: Token token=\"WEUvbU94UTF2Vm9QSkZvRkMzcjQ3Zz09\""  --header "Accept: application/json" "https://chat.mlsdev.com/phoenix/api/chats" | jq .
 
 
 curl -X PATCH --header "Content-Type: application/json" --header "Authorization: Token token=\"NEcydTBXY2gwS3dVc041TTRVL3NTUT09\""  --header "Accept: application/json" -d "{

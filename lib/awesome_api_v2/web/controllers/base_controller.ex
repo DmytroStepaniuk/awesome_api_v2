@@ -17,7 +17,15 @@ defmodule AwesomeApiV2.Web.BaseController do
       def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
       def index(conn, _opts) do
-        # something
+        Phoenix.Controller.render(
+          conn,
+          "index.json",
+          collection:    conn.assigns.collection.entries,
+          page_number:   conn.assigns.collection.page_number,
+          page_size:     conn.assigns.collection.page_size,
+          total_pages:   conn.assigns.collection.total_pages,
+          total_entries: conn.assigns.collection.total_entries
+        )
       end
 
       def create(conn, params) do
@@ -43,8 +51,8 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       def update(conn, params) do
         case updater(conn, params) do
-          { :ok, user } ->
-            render(conn, "show.json", resource: user)
+          { :ok, resource } ->
+            render(conn, "show.json", resource: resource)
           { :error, changeset } ->
             conn
             |> put_status(:unprocessable_entity)

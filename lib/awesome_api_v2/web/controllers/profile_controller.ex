@@ -1,10 +1,8 @@
 defmodule AwesomeApiV2.Web.ProfileController do
   use AwesomeApiV2.Web.BaseController, :profile
 
-  @required_key "user"
-
   plug AwesomeApiV2.Web.AuthenticateUser when action in [:show, :update, :delete]
-  plug :scrub_params, @required_key      when action in [:create, :update]
+  plug :scrub_params, "user"             when action in [:create, :update]
   plug :set_resource                     when action in [:show, :delete]
 
   # GET    api/profile
