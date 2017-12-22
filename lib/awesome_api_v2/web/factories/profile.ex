@@ -9,7 +9,7 @@ defmodule AwesomeApiV2.Web.Profile do
 
     multi =
       Ecto.Multi.new                                                |>
-      Ecto.Multi.insert(:user, user_changeset)                      |>
+      Ecto.Multi.insert(:resource, user_changeset)                      |>
       Ecto.Multi.run(:send_welcome_email, &send_welcome_email(&1))
 
     AwesomeApiV2.Repo.transaction multi
