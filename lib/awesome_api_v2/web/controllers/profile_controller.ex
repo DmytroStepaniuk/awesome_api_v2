@@ -1,6 +1,6 @@
 defmodule AwesomeApiV2.Web.ProfileController do
-  plug AwesomeApiV2.Web.AuthenticateUser, when action in [:show, :update]
-  plug :scrub_params, "user"              when action in [:create, :update]
+  plug AwesomeApiV2.Web.AuthenticateUser when action in [:show, :update]
+  plug :scrub_params, "user"             when action in [:create, :update]
 
   use AwesomeApiV2.Web.BaseController, :profile
 
