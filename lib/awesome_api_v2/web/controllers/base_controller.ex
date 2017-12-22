@@ -6,9 +6,9 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       @resource_name Atom.to_string(opts)
 
-      @authenticate_actions [:show, :index, :create, :update, :destroy]
+      @authenticate [:show, :index, :create, :update, :destroy]
 
-      plug AwesomeApiV2.Web.AuthenticateUser when action in @authenticate_actions
+      plug AwesomeApiV2.Web.AuthenticateUser when action in @authenticate
       plug :assign_resource
 
       action_fallback AwesomeApiV2.Web.FallbackController
@@ -31,7 +31,7 @@ defmodule AwesomeApiV2.Web.BaseController do
         # implement me
       end
 
-      def authenticate(args = nil), do: @authenticate_actions = (args || @authenticate_actions)
+      # def authenticate(args = nil), do: @authenticate_actions = (args || @authenticate_actions)
 
       defoverridable [show: 2, resource_view: 0, assign_resource: 2, set_resource: 1]
     end
