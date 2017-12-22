@@ -6,6 +6,8 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       @resource_name opts
 
+      plug :assign_resource when action in [:show]
+
       defp resource_name do
         @resource_name || (__MODULE__ |> Module.split |> List.last |> String.replace("Controller", "") |> String.downcase)
       end
@@ -15,10 +17,14 @@ defmodule AwesomeApiV2.Web.BaseController do
       def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
       def assign_resource(conn, _opt) do
+        conn |> set_resource
+      end
+
+      def set_resource(conn) do
         # implement me
       end
 
-      defoverridable [show: 2, resource_view: 0, assign_resource: 2]
+      defoverridable [show: 2, resource_view: 0, assign_resource: 2, set_resource: 1]
     end
   end
 end
