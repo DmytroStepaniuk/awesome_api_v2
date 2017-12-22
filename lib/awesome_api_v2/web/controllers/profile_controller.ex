@@ -1,13 +1,9 @@
 defmodule AwesomeApiV2.Web.ProfileController do
-  # base controller logic
+  plug AwesomeApiV2.Web.AuthenticateUser, when action in [:show, :update]
+  plug :scrub_params, "user"              when action in [:create, :update]
+
   use AwesomeApiV2.Web.BaseController, :profile
 
-  def use_authenticate, do: action in [:show, :update]
-
-  # require `user` key
-  plug :scrub_params, "user"             when action in [:create, :update]
-
-  # assing resource
   def set_resource(conn), do: conn |> assign(:resource, conn.assigns.current_user)
 
   def create(conn, %{ "user" => profile_params }) do
@@ -18,13 +14,12 @@ defmodule AwesomeApiV2.Web.ProfileController do
       { :ok, %{ user: user } } ->
         conn
         |> put_status(:created)
-        |> put_resp_header("location", profile_path(conn, :show))
         |> render(AwesomeApiV2.Web.UserView, "profile_with_session.json", user: user)
-      {:error, :user, changeset, %{}} ->
+      { :error, :user, changeset, %{} } ->
         conn
         |> put_status(:unprocessable_entity)
         |> render(AwesomeApiV2.Web.ChangesetView, "error.json", changeset: changeset)
-      {:error, :send_welcome_email, changeset, %{}} ->
+      { :error, :send_welcome_email, changeset, %{} } ->
         conn
         |> put_status(:unprocessable_entity)
         |> json(%{errors: %{ welcome_email: ["sending failed"] } })
@@ -39,9 +34,9 @@ defmodule AwesomeApiV2.Web.ProfileController do
     user = conn.assigns.current_user
 
     case AwesomeApiV2.Web.Profile.update(conn, user, user_params) do
-      {:ok, user} ->
+      { :ok, user } ->
         render(conn, "show.json", user: user)
-      {:error, changeset} ->
+      { :error, changeset } ->
         conn
         |> put_status(:unprocessable_entity)
         |> render(AwesomeApiV2.Web.ChangesetView, "error.json", changeset: changeset)
