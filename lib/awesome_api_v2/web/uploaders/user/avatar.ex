@@ -30,7 +30,7 @@ defmodule AwesomeApiV2.Web.User.Avatar do
   def default_url(:original),do: "https://placehold.it/1000x1000"
 
   def __storage do
-    case Mix.env do
+    case Application.get_env(:awesome_api_v2, :environment) do
       :dev  -> Arc.Storage.Local
       :prod -> Arc.Storage.S3
       :test -> Arc.Storage.Local

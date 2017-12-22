@@ -19,6 +19,8 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   pool:             Ecto.Adapters.SQL.Sandbox,
   migration_source: "phoenix_schema_migrations"
 
+config :awesome_api_v2, :environment, :test
+
 # comeonin allows us to speed up our tests by turning down the encryption
 config :comeonin, :bcrypt_log_rounds, 4
 config :comeonin, :pbkdf2_rounds, 1

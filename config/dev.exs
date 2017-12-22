@@ -55,3 +55,6 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
 
 config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter: Bamboo.LocalAdapter
+
+
+config :awesome_api_v2, :environment, :dev

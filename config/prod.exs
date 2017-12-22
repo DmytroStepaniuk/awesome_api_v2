@@ -46,6 +46,8 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   hostname: "localhost"
   # extensions: [{Postgrex.Extensions.JSON, [library: nil]}],
 
+config :awesome_api_v2, :environment, :prod
+
 # ## SSL Support
 #
 # To get SSL working, you will need to add the `https` key
