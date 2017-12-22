@@ -37,6 +37,10 @@ defmodule AwesomeApiV2.Web.BaseController do
         end
       end
 
+      defp creator do
+        # implement me if u need
+      end
+
       defoverridable [show: 2, create: 2, resource_view: 0, creator: 0]
     end
   end
