@@ -16,6 +16,10 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
+      def index(conn, _opts) do
+        # something
+      end
+
       def create(conn, params) do
         case creator(conn, params) do
           { :ok, %{ resource: resource } } ->
@@ -37,11 +41,34 @@ defmodule AwesomeApiV2.Web.BaseController do
         end
       end
 
+      def update(conn, params) do
+        case updater(conn, params) do
+          { :ok, user } ->
+            render(conn, "show.json", resource: user)
+          { :error, changeset } ->
+            conn
+            |> put_status(:unprocessable_entity)
+            |> render(AwesomeApiV2.Web.ChangesetView, "error.json", changeset: changeset)
+        end
+      end
+
+      def delete(conn, _opt) do
+        # Here we use delete! (with a bang) because we expect
+        # it to always work (and if it does not, it will raise).
+        AwesomeApiV2.Repo.delete! conn.assigns.resource
+
+        Phoenix.Controller.send_resp conn, :no_content, ""
+      end
+
       defp creator do
         # implement me if u need
       end
 
-      defoverridable [show: 2, create: 2, resource_view: 0, creator: 0]
+      defp updater do
+        #
+      end
+
+      defoverridable [show: 2, index: 2, create: 2, update: 2, delete: 2, resource_view: 0, creator: 0, updater: 0]
     end
   end
 end
