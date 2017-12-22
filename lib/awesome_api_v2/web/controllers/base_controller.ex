@@ -68,15 +68,15 @@ defmodule AwesomeApiV2.Web.BaseController do
         Phoenix.Controller.send_resp conn, :no_content, ""
       end
 
-      defp creator do
+      defp creator(conn, params) do
         # implement me if u need
       end
 
-      defp updater do
+      defp updater(conn, params) do
         #
       end
 
-      defoverridable [show: 2, index: 2, create: 2, update: 2, delete: 2, resource_view: 0, creator: 0, updater: 0]
+      defoverridable [show: 2, index: 2, create: 2, update: 2, delete: 2, resource_view: 0, creator: 2, updater: 2]
     end
   end
 end
