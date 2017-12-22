@@ -6,9 +6,11 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       @resource_name Atom.to_string(opts)
 
+      @use_authenticate false
+
       # @authenticate [:show, :index, :create, :update, :destroy]
 
-      plug AwesomeApiV2.Web.AuthenticateUser when authenticate()
+      plug AwesomeApiV2.Web.AuthenticateUser when @use_authenticate
       plug :assign_resource
 
       action_fallback AwesomeApiV2.Web.FallbackController
@@ -31,7 +33,7 @@ defmodule AwesomeApiV2.Web.BaseController do
         # implement me
       end
 
-      defp authenticate(condition = true), do: condition
+      defp authenticate(condition = true), do: @use_authenticate = condition
 
       defoverridable [show: 2, resource_view: 0, assign_resource: 2, set_resource: 1]
     end
