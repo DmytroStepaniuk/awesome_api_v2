@@ -16,7 +16,28 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
-      defoverridable [show: 2, resource_view: 0, assign_resource: 2, set_resource: 1, use_authenticate: 0]
+      def create(conn, params) do
+        case creator(conn, params) do
+          { :ok, %{ resource: resource } } ->
+            conn
+            |> put_status(:created)
+            |> render(resource_view(), "create.json", resource: resource)
+          { :error, :resource, changeset, %{} } ->
+            conn
+            |> put_status(:unprocessable_entity)
+            |> render(resource_view(), "error.json", changeset: changeset)
+          { :error, other_action, changeset, %{} } ->
+            conn
+            |> put_status(:unprocessable_entity)
+            |> json(%{ errors: %{ base: [ Atom.to_string(other_action) ] } })
+          { :error, changeset } ->
+            conn
+            |> put_status(:unprocessable_entity)
+            |> render(AwesomeApiV2.Web.ChangesetView, "error.json", changeset: changeset)
+        end
+      end
+
+      defoverridable [show: 2, create: 2, resource_view: 0, creator: 0]
     end
   end
 end

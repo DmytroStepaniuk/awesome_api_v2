@@ -15,4 +15,13 @@ defmodule AwesomeApiV2.Web.ProfileView do
       created_at:           Ecto.DateTime.to_iso8601(user.created_at)
     }
   end
+
+  def render("create.json", %{ resource: user }) do
+    %{
+      user:    AwesomeApiV2.Web.ProfileView.render("show.json", %{ resource: user }),
+      session: %{
+        value: List.first(user.auth_tokens).value
+      }
+    }
+  end
 end
