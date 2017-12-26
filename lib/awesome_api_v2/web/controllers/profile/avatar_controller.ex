@@ -16,6 +16,6 @@ defmodule AwesomeApiV2.Web.Profile.AvatarController do
   end
 
   defp destroyer(conn, params) do
-    AwesomeApiV2.Web.Profile.AvatarDestroyer.destroy conn, params
+    AwesomeApiV2.Web.Profile.AvatarDestroyer.destroy conn, conn.assigns.current_user, params
   end
 end
