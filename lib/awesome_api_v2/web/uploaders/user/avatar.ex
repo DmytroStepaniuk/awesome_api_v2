@@ -71,7 +71,7 @@ defmodule AwesomeApiV2.Web.User.Avatar do
             # |> _encode
             |> String.downcase
 
-    "https://chat.mlsdev.com/#{ coded }"
+    "#{ coded }"
   end
 
   defp _storage_dir(hash, legacy), do: "system/users/avatars/#{ id_partition_part(legacy) }/#{ hash }"
