@@ -32,7 +32,7 @@ defmodule AwesomeApiV2.Web.User.Avatar do
   def __storage do
     case Application.get_env(:awesome_api_v2, :environment) do
       :dev  -> Arc.Storage.Local
-      :prod -> Arc.Storage.S3
+      :prod -> Arc.Storage.Local
       :test -> Arc.Storage.Local
     end
   end
