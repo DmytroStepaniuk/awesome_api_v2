@@ -74,7 +74,7 @@ defmodule AwesomeApiV2.Web.User.Avatar do
     "#{ coded }"
   end
 
-  defp _storage_dir(hash, legacy), do: "/srv/nginx/mlsdev-chat-backend/current/public/system/users/avatars/#{ id_partition_part(legacy) }/#{ hash }"
+  defp _storage_dir(hash, legacy), do: "system/users/avatars/#{ id_partition_part(legacy) }/#{ hash }"
 
   # def filename(_version, _arc_file), do: :os.system_time(:seconds)
 
