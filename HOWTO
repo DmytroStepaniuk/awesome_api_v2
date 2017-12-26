@@ -107,3 +107,6 @@ curl -X POST --header "Content-Type: application/json" --header "Authorization: 
 
 curl -X POST --header "Content-Type: application/json" --header "Authorization: Token token=\"fGcE9sCnD7yd5Q7JWetH89xz\""  --header "Accept: application/json" "http://localhost:3000/api/external/availability?manufacturer_code=ASD&part_number=123" | jq .
 
+
+
+curl -X DELETE --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"SEhJbW5CN3M4MDQwQmNNaDJ2Y2hoZz09\"" "https://chat.mlsdev.com/phoenix/api/profile/avatar"
