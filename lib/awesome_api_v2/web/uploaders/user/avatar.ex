@@ -63,6 +63,9 @@ defmodule AwesomeApiV2.Web.User.Avatar do
   #   "users/#{ hash }/#{ legacy.id }/#{ style }"
   # end
 
+  #
+  #
+  #
   def paperclip_url(style, legacy) do
     coded = _storage_dir(style, legacy)
             # |> _encode
