@@ -14,4 +14,8 @@ defmodule AwesomeApiV2.Web.Profile.AvatarController do
   defp creator(conn, %{ "attachment" => resource_params }) do
     AwesomeApiV2.Web.Profile.AvatarFactory.create conn, conn.assigns.current_user, resource_params
   end
+
+  defp destroyer(conn, params) do
+    AwesomeApiV2.Web.Profile.AvatarDestroyer.destroy conn, params
+  end
 end
