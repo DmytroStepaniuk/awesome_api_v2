@@ -17,7 +17,7 @@ defmodule AwesomeApiV2.Web.Profile.AvatarFactory do
     AwesomeApiV2.Repo.transaction multi
   end
 
-  defp generate_avatar(%{ profile: resource }, avatar_params) do
+  defp generate_avatar(%{ resource: profile }, avatar_params) do
     AwesomeApiV2.Web.User.Avatar.store({ avatar_params, profile })
   end
 
