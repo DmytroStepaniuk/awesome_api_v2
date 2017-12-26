@@ -3,7 +3,7 @@ defmodule AwesomeApiV2.Web.Profile.AvatarController do
 
   plug AwesomeApiV2.Web.AuthenticateUser
 
-  defp resource_view, do: AwesomeApiV2.Web.ProfileView
+  defp resource_view, do: AwesomeApiV2.Web.UserView
 
   defp creator(conn, %{ "attachment" => resource_params }) do
     AwesomeApiV2.Web.Profile.AvatarFactory.create conn, conn.assigns.current_user, resource_params
