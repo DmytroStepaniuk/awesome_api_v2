@@ -19,7 +19,7 @@ defmodule AwesomeApiV2.Web.UserView do
 
   def render("show.json", %{ user: user }), do: render_one(user, AwesomeApiV2.Web.UserView, "user.json")
 
-  def render("user.json", %{ resource: user }), do: render("user.json", %{ user: user }) do
+  def render("user.json", %{ resource: user }), do: render("user.json", %{ user: user })
 
   def render("user.json", %{ user: user }) do
     %{
