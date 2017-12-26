@@ -19,7 +19,7 @@ defmodule AwesomeApiV2.Web.Profile.AvatarDestroyer do
     }
   end
 
-  defp remove_avatar(%{ resource: profile }, avatar_params) do
+  defp remove_avatar(%{ resource: profile }) do
     AwesomeApiV2.Web.User.Avatar.delete(profile.avatar_file_name)
   end
 
