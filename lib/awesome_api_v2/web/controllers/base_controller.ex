@@ -62,10 +62,8 @@ defmodule AwesomeApiV2.Web.BaseController do
         end
       end
 
-      def delete(conn, _opt) do
-        # Here we use delete! (with a bang) because we expect
-        # it to always work (and if it does not, it will raise).
-        AwesomeApiV2.Repo.delete! conn.assigns.resource
+      def delete(conn, params) do
+        destroyer(conn, params)
 
         Phoenix.Controller.send_resp conn, :no_content, ""
       end
@@ -78,15 +76,20 @@ defmodule AwesomeApiV2.Web.BaseController do
         #
       end
 
+      defp destroyer(conn, params) do
+        AwesomeApiV2.Repo.delete! conn.assigns.resource
+      end
+
       defoverridable [
-        show: 2,
-        index: 2,
-        create: 2,
-        update: 2,
-        delete: 2,
-        resource_view: 0,
-        creator: 2,
-        updater: 2,
+        show:                 2,
+        index:                2,
+        create:               2,
+        update:               2,
+        delete:               2,
+        creator:              2,
+        updater:              2,
+        destroyer:            2,
+        resource_view:        0,
         resource_view_create: 0
       ]
     end

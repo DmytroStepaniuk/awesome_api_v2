@@ -6,11 +6,10 @@ defmodule AwesomeApiV2.Web.Profile.AvatarFactory do
 
     user_changeset = _user_changeset(current_user, avatar_params)
 
-    Logger.info '--->'
     Logger.info inspect user_changeset
 
     multi =
-      Ecto.Multi.new                                             |>
+      Ecto.Multi.new                                              |>
       Ecto.Multi.update(:resource, user_changeset)                |>
       Ecto.Multi.run(:file, &generate_avatar(&1, avatar_params))
 

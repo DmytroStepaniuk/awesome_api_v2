@@ -3,7 +3,10 @@ defmodule AwesomeApiV2.Web.Profile.AvatarController do
 
   plug AwesomeApiV2.Web.AuthenticateUser
 
-  import AwesomeApiV2.Web.UserView
+  #
+  # POST   /phoenix/api/avatar
+  # DELETE /phoenix/api/avatar
+  #
 
   defp resource_view,        do: AwesomeApiV2.Web.UserView
   defp resource_view_create, do: "user.json"
