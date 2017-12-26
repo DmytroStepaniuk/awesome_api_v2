@@ -34,7 +34,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
   }
 }" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
-curl -X GET --header "Content-Type: application/json" --header "Authorization: Token token=\"WEUvbU94UTF2Vm9QSkZvRkMzcjQ3Zz09\""  --header "Accept: application/json" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
+curl -X GET --header "Content-Type: application/json" --header "Authorization: Token token=\"SEhJbW5CN3M4MDQwQmNNaDJ2Y2hoZz09\"  --header "Accept: application/json" "https://chat.mlsdev.com/phoenix/api/profile" | jq .
 
 curl -X GET --header "Content-Type: application/json" --header "Authorization: Token token=\"WEUvbU94UTF2Vm9QSkZvRkMzcjQ3Zz09\""  --header "Accept: application/json" "https://chat.mlsdev.com/phoenix/api/chats" | jq .
 
@@ -73,7 +73,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 ATTACHMENTS!!
 
 (example in Mac)
-curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Desktop/veslo2.png" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\"" "http://localhost:4000/phoenix/api/profile/avatar"
+curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Downloads/avatars/anonymous_mask_by_muhammadabdulbasit-d6yi879-2.jpg" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\"" "https://chat.mlsdev.com/phoenix/api/profile/avatar"
 
 curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"631a07e6-d483-4bef-9d22-bc13a2da9aaa\"" "http://localhost:4000/phoenix/api/profile" | jq .
 

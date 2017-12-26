@@ -61,21 +61,21 @@ config :awesome_api_v2, AwesomeApiV2.Mailer,
   ssl:      false, # can be `true`
   retries:  String.to_integer(System.get_env("SMTP_RETRIES_COUNT") || "1")
 
-config :arc,
-  storage:    Arc.Storage.S3, # or Arc.Storage.Local
-  # storage:    Arc.Storage.Local,
-  bucket:     {:system, "AWS_S3_BUCKET"}, # if using Amazon S3
-  asset_host: {:system, "ASSET_HOST"},    # For a value not known until runtime
-  region:     {:system, "ASSET_REGION"},  # "eu-central-1",
-  s3: [
-    scheme: "https://",
-    host:   "s3.eu-central-1.amazonaws.com",
-    region: "eu-central-1"
-  ]
+# config :arc,
+#   storage:    Arc.Storage.S3, # or Arc.Storage.Local
+#   # storage:    Arc.Storage.Local,
+#   bucket:     {:system, "AWS_S3_BUCKET"}, # if using Amazon S3
+#   asset_host: {:system, "ASSET_HOST"},    # For a value not known until runtime
+#   region:     {:system, "ASSET_REGION"},  # "eu-central-1",
+#   s3: [
+#     scheme: "https://",
+#     host:   "s3.eu-central-1.amazonaws.com",
+#     region: "eu-central-1"
+#   ]
 
-config :ex_aws,
-  access_key_id:     [{ :system, "AWS_ACCESS_KEY_ID" },     :instance_role],
-  secret_access_key: [{ :system, "AWS_SECRET_ACCESS_KEY" }, :instance_role]
+# config :ex_aws,
+#   access_key_id:     [{ :system, "AWS_ACCESS_KEY_ID" },     :instance_role],
+#   secret_access_key: [{ :system, "AWS_SECRET_ACCESS_KEY" }, :instance_role]
 
 # Import environment specific config. This must remain at the bottom
 # of this file so it overrides the configuration defined above.

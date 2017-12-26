@@ -56,5 +56,7 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
 config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter: Bamboo.LocalAdapter
 
+config :arc,
+  storage:    Arc.Storage.Local
 
 config :awesome_api_v2, :environment, :dev

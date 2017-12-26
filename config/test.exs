@@ -29,3 +29,6 @@ config :comeonin, :pbkdf2_rounds, 1
 config :awesome_api_v2, AwesomeApiV2.Mailer,
   adapter:  Bamboo.TestAdapter
 
+# ARC
+config :arc,
+  storage:    Arc.Storage.Local
