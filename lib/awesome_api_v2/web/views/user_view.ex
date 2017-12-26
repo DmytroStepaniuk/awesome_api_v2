@@ -58,9 +58,9 @@ defmodule AwesomeApiV2.Web.UserView do
       nil     -> nil
       ""      -> nil
       _       -> %{
-        original: "https://chat.mlsdev.com/#{ AwesomeApiV2.Web.User.Avatar.url({ user.avatar_file_name, user }, :original) }",
-        medium:   "https://chat.mlsdev.com/#{ AwesomeApiV2.Web.User.Avatar.url({ user.avatar_file_name, user }, :medium) }",
-        thumb:    "https://chat.mlsdev.com/#{ AwesomeApiV2.Web.User.Avatar.url({ user.avatar_file_name, user }, :thumb) }"
+        original: "https://chat.mlsdev.com#{ AwesomeApiV2.Web.User.Avatar.url({ user.avatar_file_name, user }, :original) }",
+        medium:   "https://chat.mlsdev.com#{ AwesomeApiV2.Web.User.Avatar.url({ user.avatar_file_name, user }, :medium) }",
+        thumb:    "https://chat.mlsdev.com#{ AwesomeApiV2.Web.User.Avatar.url({ user.avatar_file_name, user }, :thumb) }"
       }
     end
   end
