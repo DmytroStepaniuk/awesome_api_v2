@@ -46,3 +46,5 @@ end
 # r = AwesomeApiV2.Web.User |> where([users], users.id == ^1) |> AwesomeApiV2.Repo.one
 
 # r = AwesomeApiV2.Web.User |> limit(1) |> AwesomeApiV2.Repo.one
+
+# current_user = AwesomeApiV2.Web.User |> limit(1) |> AwesomeApiV2.Repo.one

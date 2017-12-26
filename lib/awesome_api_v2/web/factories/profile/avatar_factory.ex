@@ -11,13 +11,13 @@ defmodule AwesomeApiV2.Web.Profile.AvatarFactory do
 
     multi =
       Ecto.Multi.new                                             |>
-      Ecto.Multi.update(:profile, user_changeset)                |>
+      Ecto.Multi.update(:resource, user_changeset)                |>
       Ecto.Multi.run(:file, &generate_avatar(&1, avatar_params))
 
     AwesomeApiV2.Repo.transaction multi
   end
 
-  defp generate_avatar(%{ profile: profile }, avatar_params) do
+  defp generate_avatar(%{ profile: resource }, avatar_params) do
     AwesomeApiV2.Web.User.Avatar.store({ avatar_params, profile })
   end
 
