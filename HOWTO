@@ -73,7 +73,7 @@ curl -X POST --header "Content-Type: application/json" --header "Accept: applica
 ATTACHMENTS!!
 
 (example in Mac)
-curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Downloads/avatars/anonymous_mask_by_muhammadabdulbasit-d6yi879-2.jpg" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\"" "https://chat.mlsdev.com/phoenix/api/profile/avatar"
+curl -X POST -F "attachment=@/Users/dmytrostepaniuk/Downloads/avatars/anonymous_mask_by_muhammadabdulbasit-d6yi879-2.jpg" --header "Content-Type: multipart/form-data" --header "Accept: application/json" --header "Authorization: Token token=\"RGtBSWpsZnRZYUVNdWpESDNjSStudz09\"" "https://chat.mlsdev.com/phoenix/api/profile/avatar"
 
 curl -X GET --header "Content-Type: application/json" --header "Accept: application/json" --header "Authorization: Token token=\"631a07e6-d483-4bef-9d22-bc13a2da9aaa\"" "http://localhost:4000/phoenix/api/profile" | jq .
 
@@ -94,7 +94,6 @@ AwesomeApiV2.Web.User.Avatar.url({ current_user.avatar_file_name, current_user},
 
 
 # ---------------------------------------------------------------------------
-
 
 curl -X POST --header "Content-Type: application/json" --header "Authorization: Token token=\"fGcE9sCnD7yd5Q7JWetH89xz\""  --header "Accept: application/json" -d "{
   \"user\": {

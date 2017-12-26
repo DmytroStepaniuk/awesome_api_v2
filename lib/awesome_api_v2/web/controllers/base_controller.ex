@@ -14,6 +14,8 @@ defmodule AwesomeApiV2.Web.BaseController do
 
       defp resource_view, do: AwesomeApiV2.Web |> Module.concat("#{ resource_name() |> String.capitalize }View")
 
+      defp resource_view_create, do: "create.json"
+
       def show(conn, _opt), do: Phoenix.Controller.render(conn, resource_view(), "show.json", resource: conn.assigns.resource)
 
       def index(conn, _opts) do
@@ -33,7 +35,7 @@ defmodule AwesomeApiV2.Web.BaseController do
           { :ok, %{ resource: resource } } ->
             conn
             |> put_status(:created)
-            |> render(resource_view(), "create.json", resource: resource)
+            |> render(resource_view(), resource_view_create(), resource: resource)
           { :error, :resource, changeset, %{} } ->
             conn
             |> put_status(:unprocessable_entity)
@@ -76,7 +78,17 @@ defmodule AwesomeApiV2.Web.BaseController do
         #
       end
 
-      defoverridable [show: 2, index: 2, create: 2, update: 2, delete: 2, resource_view: 0, creator: 2, updater: 2]
+      defoverridable [
+        show: 2,
+        index: 2,
+        create: 2,
+        update: 2,
+        delete: 2,
+        resource_view: 0,
+        creator: 2,
+        updater: 2,
+        resource_view_create: 0
+      ]
     end
   end
 end
