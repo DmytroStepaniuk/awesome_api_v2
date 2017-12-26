@@ -1,16 +1,16 @@
 defmodule AwesomeApiV2.Web.Profile.AvatarController do
   use AwesomeApiV2.Web, :controller
 
-  # plug AwesomeApiV2.Web.AuthenticateUser
+  plug AwesomeApiV2.Web.AuthenticateUser
 
   import Logger
 
   def create(conn, %{ "attachment" => avatar_params }) do
     IO.inspect avatar_params
 
-    # current_user = conn.assigns.current_user
+    current_user = conn.assigns.current_user
 
-    current_user = AwesomeApiV2.Web.User |> limit(1) |> AwesomeApiV2.Repo.one
+    # current_user = AwesomeApiV2.Web.User |> limit(1) |> AwesomeApiV2.Repo.one
 
     Logger.info '---->'
     Logger.info inspect current_user
