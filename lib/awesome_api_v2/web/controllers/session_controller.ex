@@ -16,14 +16,12 @@ defmodule AwesomeApiV2.Web.SessionController do
 
     cond do
       user && checkpw(user_params["password"], user.password_digest) ->
-        auth_token_params = %{ user_id: user.id }
-
         {:ok, session} = \
-          AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder.build(auth_token_params) |> Repo.insert
+          AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder.build(%{ user_id: user.id }) |> Repo.insert
 
         conn
           |> put_status(:created)
-          |> render("show.json", session: session)
+          |> render("show.json", session: session, user: user)
       user ->
         conn
           |> put_status(:unauthorized)
