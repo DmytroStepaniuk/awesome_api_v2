@@ -19,7 +19,7 @@ defmodule AwesomeApiV2.Web.SessionController do
         {:ok, session} = \
           AwesomeApiV2.Web.Builders.Changesets.AuthToken.CreateChangesetBuilder.build(%{ user_id: user.id }) |> Repo.insert
 
-        session = Repo.preload :user
+        session = Repo.preload session, :user
 
         conn
           |> put_status(:created)
