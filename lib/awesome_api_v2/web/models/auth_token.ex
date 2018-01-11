@@ -4,7 +4,7 @@ defmodule AwesomeApiV2.Web.AuthToken do
   schema "api_sessions" do
     belongs_to :user,       AwesomeApiV2.Web.User
 
-    field      :value,       :string
+    field      :token,       :string
     field      :push_token,  :string
     field      :device_type, :string
     field      :online,      :boolean, default: false
