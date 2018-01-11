@@ -3,14 +3,18 @@ defmodule AwesomeApiV2.Web.SessionView do
 
   def render("show.json", %{session: session}) do
     %{
-      token: session.value,
+      session: %{
+        token: session.token,
+      },
       user:  render_one(session.user, AwesomeApiV2.Web.UserView, "show.json")
     }
   end
 
   def render("session.json", %{session: session}) do
     %{
-      token: session.value,
+      session: %{
+        token: session.token,
+      },
       user:  render_one(session.user, AwesomeApiV2.Web.UserView, "show.json")
     }
   end
