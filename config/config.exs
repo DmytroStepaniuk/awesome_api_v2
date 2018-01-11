@@ -61,6 +61,9 @@ config :awesome_api_v2, AwesomeApiV2.Mailer,
   ssl:      false, # can be `true`
   retries:  String.to_integer(System.get_env("SMTP_RETRIES_COUNT") || "1")
 
+config :awesome_api_v2,
+  jwt_secret: "awesome_secret"
+
 # config :arc,
 #   storage:    Arc.Storage.S3, # or Arc.Storage.Local
 #   # storage:    Arc.Storage.Local,
