@@ -1,7 +1,7 @@
 defmodule AwesomeApiV2.Web.AuthToken do
   use AwesomeApiV2.Web, :model
 
-  schema "sessions" do
+  schema "api_sessions" do
     belongs_to :user,       AwesomeApiV2.Web.User
 
     field      :value,       :string
