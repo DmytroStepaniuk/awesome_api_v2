@@ -29,7 +29,7 @@ defmodule AwesomeApiV2.Web.Builders.Changesets.CreateUserChangesetBuilder do
           changeset,
           :auth_tokens,
           [
-            %AwesomeApiV2.Web.AuthToken{ value: SecureRandom.urlsafe_base64 }
+            %AwesomeApiV2.Web.AuthToken{ token: SecureRandom.urlsafe_base64 }
           ]
         )
       _ -> changeset
