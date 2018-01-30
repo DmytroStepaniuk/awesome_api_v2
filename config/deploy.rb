@@ -4,7 +4,7 @@ lock '~> 3.10.1'
 set :default_env,   { MIX_ENV: 'prod', PORT: 4000 }
 
 set :application, 'awesome_api_v2'
-set :repo_url, 'git@git.mlsdev.com:smr/awesome_api_v2.git'
+set :repo_url, `git config --get remote.origin.url`.chomp
 
 set :log_level, :info
 
