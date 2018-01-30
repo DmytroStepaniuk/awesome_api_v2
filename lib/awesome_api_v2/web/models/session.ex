@@ -2,7 +2,7 @@ defmodule AwesomeApiV2.Web.Session do
   use AwesomeApiV2.Web, :model
 
   schema "api_sessions" do
-    field      :value, :string
+    field      :token, :string
     belongs_to :user,  AwesomeApiV2.Web.User
 
     timestamps([
