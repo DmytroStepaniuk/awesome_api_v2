@@ -52,7 +52,7 @@ defmodule AwesomeApiV2.Web.UserSocket do
   end
 
   defp find_session_by_token(token) do
-    case AwesomeApiV2.Repo.one(from s in AwesomeApiV2.Web.Session, where: s.value == ^token) do
+    case AwesomeApiV2.Repo.one(from s in AwesomeApiV2.Web.Session, where: s.token == ^token) do
       nil -> :error
       session -> {:ok, session}
     end
