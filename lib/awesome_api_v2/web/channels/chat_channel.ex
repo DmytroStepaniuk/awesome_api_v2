@@ -103,6 +103,14 @@ defmodule AwesomeApiV2.Web.ChatChannel do
     {:reply, {:ok, payload}, socket}
   end
 
+  def handle_in("new_msg", payload, socket) do
+    broadcast! socket, "new_msg", payload
+
+    Logger.info "broadcasted to #{ inspect socket }"
+
+    {:noreply, socket}
+  end
+
   def terminate(reason, _socket) do
     Logger.debug "> leave #{ inspect reason }"
 
