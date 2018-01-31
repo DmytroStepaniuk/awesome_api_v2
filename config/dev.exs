@@ -43,7 +43,7 @@ config :awesome_api_v2, AwesomeApiV2.Repo,
   adapter: Ecto.Adapters.Postgres,
   # username:       "postgres",
   # password:       "postgres",
-  database:         "mlsdev-chat_development",
+  database:         "mlsdev-chat_dev",
   hostname:         "localhost",
   pool_size:        10,
   #
