@@ -1,6 +1,7 @@
 before_script:
   - rvm use 2.3.3@awesome_api_v2 --create
   - gem install bundler --no-document
+  - gem update bundler --no-document
   - bundle install
 
 after_script:
