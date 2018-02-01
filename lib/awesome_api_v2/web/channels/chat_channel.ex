@@ -111,6 +111,14 @@ defmodule AwesomeApiV2.Web.ChatChannel do
     {:noreply, socket}
   end
 
+  def leave(socket, topic) do
+    Logger.info "SOMEBODY LEAVING"
+
+    broadcast socket, "user_left", %{ "body" => "SYSTEM: somebody is leaving" }
+
+    {:ok, socket}
+  end
+
   def terminate(reason, _socket) do
     Logger.debug "> leave #{ inspect reason }"
 
