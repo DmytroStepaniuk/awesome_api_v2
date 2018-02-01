@@ -20,7 +20,7 @@ config :awesome_api_v2, AwesomeApiV2.Web.Endpoint,
   server:                true,
   root:                  ".",
   version:               Mix.Project.config[:version],
-  check_origin: false
+  check_origin:          false
 
 # config :awesome_api_v2, AwesomeApiV2.Web.Endpoint,
 #   http: [
