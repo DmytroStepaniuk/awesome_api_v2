@@ -53,7 +53,7 @@ defmodule AwesomeApiV2.Web.ChatChannel do
   def handle_info(:after_join, socket) do
     Logger.info "handle_info AFTER JOIN started -----"
 
-    broadcast! socket, "user:entered", %{ user: "SYSTEM" }
+    broadcast! socket, "user_joined", %{ user: "SYSTEM" }
 
     Logger.debug inspect socket
 
@@ -91,17 +91,17 @@ defmodule AwesomeApiV2.Web.ChatChannel do
   #
   # is not used atually
   #
-  def handle_in(event = "new:msg", payload, socket) do
-    broadcast! socket, event, payload
+  # def handle_in(event = "new:msg", payload, socket) do
+  #   broadcast! socket, event, payload
 
-    Logger.info("payload: #{ inspect payload }")
+  #   Logger.info("payload: #{ inspect payload }")
 
-    # {:reply, {:ok, %{msg: payload["body"]}}, socket}
+  #   # {:reply, {:ok, %{msg: payload["body"]}}, socket}
 
-    # {:noreply, socket}
+  #   # {:noreply, socket}
 
-    {:reply, {:ok, payload}, socket}
-  end
+  #   {:reply, {:ok, payload}, socket}
+  # end
 
   def handle_in("new_msg", payload, socket) do
     broadcast! socket, "new_msg", payload
