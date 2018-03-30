@@ -1,11 +1,11 @@
 before_script:
-  - rvm use 2.5.0@awesome_api_v2 --create
+  - rvm use 2.5.1@awesome_api_v2 --create
   - gem install bundler --no-document
   - gem update bundler --no-document
   - bundle install
 
 after_script:
-  - rvm use 2.5.0@awesome_api_v2
+  - rvm use 2.5.1@awesome_api_v2
   - bundle clean --force
 
 stages:
