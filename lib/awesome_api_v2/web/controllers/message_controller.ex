@@ -19,7 +19,7 @@ defmodule AwesomeApiV2.Web.MessageController do
       params["message"]
     ) do
       { :ok, %{message: message} } ->
-        message |> Repo.preload(:author)
+        message = message |> Repo.preload(:author)
 
         conn
         |> put_status(:created)
