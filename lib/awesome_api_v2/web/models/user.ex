@@ -5,6 +5,7 @@ defmodule AwesomeApiV2.Web.User do
   schema "users" do
     has_many :messages,           AwesomeApiV2.Web.Message, foreign_key: :author_id
     has_many :chat_users,         AwesomeApiV2.Web.ChatUser
+    has_many :message_users,      AwesomeApiV2.Web.MessageUser
     has_many :chats,              through: [:chat_users, :chat]
 
     has_many :auth_tokens,        AwesomeApiV2.Web.AuthToken
