@@ -3,7 +3,7 @@ defmodule AwesomeApiV2.Web.MessageController do
 
   plug AwesomeApiV2.Web.AuthenticateUser
 
-  plug AwesomeApiV2.Web.Policies.MessagesPolicy when action in [:index]
+  plug AwesomeApiV2.Web.Policies.MessagesPolicy when action in [:index, :create]
 
   action_fallback AwesomeApiV2.Web.FallbackController
 
