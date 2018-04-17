@@ -20,7 +20,7 @@ defmodule AwesomeApiV2.Web.Builders.Changesets.CreateMessageChangesetBuilder do
         Ecto.Changeset.put_assoc(
           changeset,
           :message_users,
-          (for user <- chat.users, do: Ecto.build_assoc(chat, :message_users, user_id: user.id)) # array of %MessageUser{}
+          (for user <- chat.users, do: Ecto.build_assoc(user, :message_users)) # array of %MessageUser{}
         )
       _ -> changeset
     end
