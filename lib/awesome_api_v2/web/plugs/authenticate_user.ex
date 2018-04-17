@@ -45,7 +45,7 @@ defmodule AwesomeApiV2.Web.AuthenticateUser do
   defp find_session_by_token(token) do
     Logger.info(inspect(token))
 
-    case AuthToken |> where([auth_tokens], auth_tokens.value == ^token) |> Repo.one do
+    case AuthToken |> where([api_sessions], api_sessions.token == ^token) |> Repo.one do
       nil     -> :error
       session -> {:ok, session}
     end
