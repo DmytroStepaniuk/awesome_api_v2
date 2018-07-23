@@ -144,7 +144,8 @@ defmodule AwesomeApiV2.Mixfile do
       #
       # {:ex_machina,          ">= 0.0.0", only: :test} # ExMachina makes it easy to create test data and associations
       {:ex_doc,              ">= 0.0.0", only: :dev, runtime: false}, # ExDoc is a tool to generate documentation for your Elixir projects.
-      {:joken,               ">= 0.0.0"}
+      {:joken,               ">= 0.0.0"},
+      {:ranch_proxy_protocol, github: "heroku/ranch_proxy_protocol", override: true}, # (Mix) Could not compile dependency :ranch_proxy_protocol,
     ]
   end
 
