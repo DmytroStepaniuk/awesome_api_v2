@@ -33,7 +33,7 @@ defmodule AwesomeApiV2.Mixfile do
         test_task: "espec"
       ],
       preferred_cli_env: [
-        "coveralls":        :test,
+        coveralls:          :test,
         "coveralls.detail": :test,
         # "coveralls.post":   :test,
         "coveralls.html":   :test
@@ -166,11 +166,11 @@ defmodule AwesomeApiV2.Mixfile do
         "ecto.drop",
         "ecto.setup"
         ],
-      "test": [
+      test: [
         "ecto.create --quiet",
         "ecto.migrate", "test"
       ],
-      "swagger": ["phx.swagger.generate priv/static/swagger.json"]
+      swagger: ["phx.swagger.generate priv/static/swagger.json"]
     ]
   end
 end
