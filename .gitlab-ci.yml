@@ -3,7 +3,6 @@ before_script:
   - gem install bundler --no-document
   - gem update bundler --no-document
   - bundle install
-  - mix local.hex --force
 
 after_script:
   - rvm use 2.5.1@awesome_api_v2
