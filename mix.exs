@@ -105,7 +105,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:gettext,             ">= 0.0.0"},             #
       {:cowboy,              ">= 0.0.0"},             # SERVER
       {:comeonin,            ">= 0.0.0"},             #
-      {:crutches,            ">= 0.0.0"},             #
+      {:crutches, git: "https://github.com/mykewould/crutches.git", override: true}, # could not compile dependency :crutches, "mix compile" failed.
       {:cors_plug,           ">= 0.0.0"},             #
       {:secure_random,       ">= 0.0.0"},             # SecureRandom
       {:exq,                 ">= 0.0.0"},             # background processing
