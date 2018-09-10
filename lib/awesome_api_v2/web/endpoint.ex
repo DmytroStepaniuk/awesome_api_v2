@@ -29,7 +29,7 @@ defmodule AwesomeApiV2.Web.Endpoint do
       :json
     ],
     pass: ["*/*"],
-    json_decoder: Poison
+    json_decoder: Jason
 
   plug Plug.MethodOverride
   plug Plug.Head

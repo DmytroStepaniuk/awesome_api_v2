@@ -146,6 +146,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:ex_doc,              ">= 0.0.0", only: :dev, runtime: false}, # ExDoc is a tool to generate documentation for your Elixir projects.
       {:joken,               ">= 0.0.0"},
       {:ranch_proxy_protocol, github: "heroku/ranch_proxy_protocol", override: true}, # (Mix) Could not compile dependency :ranch_proxy_protocol,
+      {:jason,               ">= 0.0.0"}
     ]
   end
 
