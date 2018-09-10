@@ -17,7 +17,7 @@ defmodule AwesomeApiV2.Web.ChangesetView do
     # When encoded, the changeset returns its errors
     # as a JSON object. So we just pass it forward.
 
-    Logger.info inspect changeset
+    # Logger.info inspect changeset
 
     %{
       errors: translate_errors(changeset)
