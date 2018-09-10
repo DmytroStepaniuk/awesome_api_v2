@@ -43,7 +43,8 @@ defmodule AwesomeApiV2.Web.BaseController do
           { :error, other_action, changeset, %{} } ->
             conn
             |> put_status(:unprocessable_entity)
-            |> json(%{ errors: %{ base: [ Atom.to_string(other_action) ] } })
+            # |> json(%{ errors: %{ base: [ Atom.to_string(other_action) ] } })
+            |> render(AwesomeApiV2.Web.ErrorView, "422.json", errors: [ Atom.to_string(other_action) ])
           { :error, changeset } ->
             conn
             |> put_status(:unprocessable_entity)
