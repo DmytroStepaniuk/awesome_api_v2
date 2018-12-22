@@ -100,6 +100,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:phoenix, git: "https://github.com/phoenixframework/phoenix.git", override: true},
       {:phoenix_pubsub,      ">= 0.0.0"},             #
       {:phoenix_ecto,        ">= 0.0.0"},             #
+      {:ecto_sql,            ">= 0.0.0"},             #
       {:phoenix_html,        ">= 0.0.0"},             #
       {:phoenix_live_reload, ">= 0.0.0", only: :dev}, # recompile assets on files changin
       {:postgrex,            ">= 0.0.0"},             #
