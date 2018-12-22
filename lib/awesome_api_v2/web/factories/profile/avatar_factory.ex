@@ -29,7 +29,7 @@ defmodule AwesomeApiV2.Web.Profile.AvatarFactory do
       avatar_file_name:    avatar_params.filename,
       avatar_file_size:    AwesomeApiV2.Web.Uploaders.Helper.get_size!(avatar_params.path),
       avatar_content_type: AwesomeApiV2.Web.Uploaders.Helper.get_mime!(avatar_params.path),
-      avatar_updated_at:   Ecto.DateTime.utc
+      avatar_updated_at:   DateTime.utc_now
     }
   end
 

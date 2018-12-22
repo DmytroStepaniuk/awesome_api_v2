@@ -12,7 +12,7 @@ defmodule AwesomeApiV2.Web.ProfileView do
       username:             user.username,
       avatar:               render_user_avatar(user),
       unreaded_chats_count: 0,
-      created_at:           Ecto.DateTime.to_iso8601(user.created_at)
+      created_at:           DateTime.to_iso8601(user.created_at)
     }
   end
 

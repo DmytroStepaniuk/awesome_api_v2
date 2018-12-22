@@ -13,7 +13,7 @@ import Logger
       email:      Faker.Internet.email,
       first_name: Faker.Name.first_name,
       last_name:  Faker.Name.last_name,
-      created_at: Ecto.DateTime.utc
+      created_at: DateTime.utc
     }
   end
 

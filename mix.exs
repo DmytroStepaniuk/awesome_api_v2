@@ -106,6 +106,7 @@ defmodule AwesomeApiV2.Mixfile do
       {:postgrex,            ">= 0.0.0"},             #
       {:gettext,             ">= 0.0.0"},             #
       {:cowboy,              ">= 0.0.0"},             # SERVER
+      {:plug_cowboy,         ">= 0.0.0"},
       {:comeonin,            ">= 0.0.0"},             #
       {:crutches, git: "https://github.com/mykewould/crutches.git", override: true}, # could not compile dependency :crutches, "mix compile" failed.
       {:cors_plug,           ">= 0.0.0"},             #

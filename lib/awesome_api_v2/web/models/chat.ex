@@ -10,14 +10,14 @@ defmodule AwesomeApiV2.Web.Chat do
     has_many :chat_users,   AwesomeApiV2.Web.ChatUser
     has_many :users,        through: [:chat_users, :user]
 
-    field :last_message_at, Ecto.DateTime
+    field :last_message_at, :utc_datetime_usec
     field :name,            :string
     # field :private,         :boolean, default: false
 
     timestamps([
       {:inserted_at, :created_at},
       {:updated_at,  :updated_at},
-      {:type,        Ecto.DateTime}
+      {:type,        :utc_datetime_usec}
     ])
   end
 end

@@ -24,21 +24,21 @@ defmodule AwesomeApiV2.Web.User do
     field :avatar_file_name,      :string
     field :avatar_content_type,   :string
     field :avatar_file_size,      :integer
-    field :avatar_updated_at,     Ecto.DateTime
+    field :avatar_updated_at,     :utc_datetime_usec
 
     # https://github.com/elixir-ecto/ecto/blob/v2.1.6/lib/ecto/schema.ex#L470
     timestamps([
       {:inserted_at, :created_at},
       {:updated_at,  :updated_at},
-      {:type,        Ecto.DateTime}
+      {:type,        :utc_datetime_usec}
     ])
   end
 end
 
 # import Ecto.Query
 
-# convert Ecto.DateTime to unix timestamp
-# r.created_at |> Ecto.DateTime.to_erl |> :calendar.datetime_to_gregorian_seconds |> Kernel.-(62167219200)
+# convert DateTime to unix timestamp
+# r.created_at |> DateTime.to_erl |> :calendar.datetime_to_gregorian_seconds |> Kernel.-(62167219200)
 
 # r = AwesomeApiV2.Web.User |> where([users], users.id == ^1) |> preload([:chats]) |> AwesomeApiV2.Repo.one
 

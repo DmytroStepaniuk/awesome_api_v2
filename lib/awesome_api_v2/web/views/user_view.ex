@@ -29,7 +29,7 @@ defmodule AwesomeApiV2.Web.UserView do
       last_name:  user.last_name,
       username:   user.username,
       avatar:     render_user_avatar(user),
-      created_at: Ecto.DateTime.to_iso8601(user.created_at)
+      created_at: DateTime.to_iso8601(user.created_at)
     }
   end
 
@@ -42,7 +42,7 @@ defmodule AwesomeApiV2.Web.UserView do
       username:             user.username,
       avatar:               render_user_avatar(user),
       unreaded_chats_count: 0,
-      created_at:           Ecto.DateTime.to_iso8601(user.created_at)
+      created_at:           DateTime.to_iso8601(user.created_at)
     }
   end
 

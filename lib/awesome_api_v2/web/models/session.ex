@@ -8,7 +8,7 @@ defmodule AwesomeApiV2.Web.Session do
     timestamps([
       {:inserted_at, :created_at},
       {:updated_at,  :updated_at},
-      {:type,        Ecto.DateTime}
+      {:type,        :utc_datetime_usec}
     ])
   end
 end
